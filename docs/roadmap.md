@@ -30,6 +30,7 @@ any scoring (the full table and reasons are in the project report
 | Per-scenario model splitting | Reject (picking); defer `cases check --model REF` in Spock | Pilot bugs are too shallow to show a loss |
 | Trace validation against invariants | Already in Spock (trace exits 12/13) | |
 | 90% coverage target | Reject | A number agents will game |
+| Logging rules for agents writing mappers and instrumentation (from "What trace logs should record") | Spock: log-line reference doc, per-line ambiguity report, trace lints. Spockular: the full 12-rule playbook and the agent loop that adds missing log fields | The rules Spock can check stay in Spock; the playbook ships labelled unevidenced until the agent loop passes ablation.md |
 
 ## Skills to build
 
@@ -44,6 +45,14 @@ any scoring (the full table and reasons are in the project report
    internals. If fewer than 2 of 12 are bad, stop: there is nothing to audit.
    Otherwise the skill lists, per driver method, the target items it touches,
    flags internals and test-only items, and records the access class.
+
+## Guidance (unevidenced)
+
+- `playbooks/logging.md`: the 12 logging rules for an agent writing a mapper
+  or adding instrumentation. Guidance, not a measured skill. The agent loop
+  that reads Spock's per-line ambiguity report and lints, proposes missing
+  fields, edits instrumentation and re-runs on a rejecting log is a skill
+  candidate and goes through ablation.md like any other.
 
 ## Not building
 
