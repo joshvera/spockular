@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+WS="$(cd "$(dirname "$0")" && pwd)"
+echo B > "$WS/.log/phase"
+date +%s > "$WS/.log/phase_b_start"
+cp "$WS/.tools/lib_b.rs" "$WS/impl/src/lib.rs"
+cat "$WS/.tools/phase_b.md"
