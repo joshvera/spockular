@@ -147,6 +147,9 @@ whole build, scored mechanically against the frozen mutant set.
 
 Invariant mining is scored by Ablation 4 below. The diff hint is scored offline
 against eval 3a kill data and a name-match baseline (roadmap milestone 5c).
+Result (2026-12-06, [d2b/README.md](../d2b/README.md)): name match already
+ranks a killing goal first on 178 of 221 mutants, so no agent ranking can meet
+the median-gain rule. The idea goes to Spock as an ordering; no skill.
 Scenario picking stays rejected until at least 12 mutants are missed with goals
 `BudgetExhausted`. Full reasoning: project report "Scoring hard-to-test
 Spockular skills".
