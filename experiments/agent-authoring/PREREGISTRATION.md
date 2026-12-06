@@ -88,3 +88,15 @@ it cannot separate the languages. Added before running anything on it:
 - Same arms, prompt, cap and metrics. Shuffle seed 20261207 (`order2.json`). One prompt
   change for both arms: write nothing outside the run directory (in system 1, two Spock runs
   shared a `/tmp` backup file; see RESULTS.md).
+
+## Amendment 2: a Sonnet batch (before any Sonnet trial ran)
+
+Opus hit a ceiling on both systems. Josh chose (Dec 6) to add one batch with a weaker model:
+
+- Model: Claude Sonnet 5.5 as a Claude Code subagent (`model: sonnet`), otherwise identical:
+  same prompt template (`harness/prompt-template.txt`, with system 2's "no writing outside
+  the run directory" rule), same tools, cap, metrics and decision rule.
+- System 1 (Raft election): its larger state space and protocol logic are where a weaker
+  model is likeliest to slip, and it is where checker speed differs.
+- 3 runs per arm, run ids `t1`-`t6`, created by `harness/setup_runs.py 1 20261208 <dir>`
+  (`order3.json`).

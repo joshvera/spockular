@@ -4,12 +4,12 @@ lang = open(os.path.join(ws, ".tools/lang")).read().strip()
 phase = open(os.path.join(ws, ".log/phase")).read().strip()
 spec = os.path.join(ws, "spec")
 if lang == "tla":
-    cmd = ["java", "-XX:+UseParallelGC", "-cp", "/home/claude/tools/tla2tools.jar", "tlc2.TLC",
+    cmd = ["java", "-XX:+UseParallelGC", "-cp", os.environ.get("TLC_JAR", "/home/claude/tools/tla2tools.jar"), "tlc2.TLC",
            "-workers", "1", "-cleanup", "-metadir", "/tmp/tlc-" + os.path.basename(ws),
            "-config", "Inbox.cfg"] + args + ["Inbox.tla"]
 else:
     os.environ["SPOCK_CACHE_DIR"] = os.path.join(ws, ".cache")
-    cmd = ["/home/claude/tools/spock", "check", "--workers", "1", "inbox.spock"] + args
+    cmd = [os.environ.get("SPOCK_BIN", "/home/claude/tools/spock"), "check", "--workers", "1", "inbox.spock"] + args
 t = time.time()
 try:
     p = subprocess.run(cmd, cwd=spec, capture_output=True, text=True, timeout=900)

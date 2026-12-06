@@ -1,4 +1,4 @@
-You are writing a formal model of a small Rust system and model-checking it. Work only in the directory WS (below){REFNOTE}. Do not read, list or search any other directory, do not use the web, and do not start other agents. Use only `WS/check` to run the model checker (it logs each run; do not call the checker directly). You may use Bash and the file tools inside WS.
+You are writing a formal model of a small Rust system and model-checking it. Work only in the directory WS (below){REFNOTE}. Do not read, list, search or write any other directory (not even /tmp), do not use the web, and do not start other agents. Use only `WS/check` to run the model checker (it logs each run; do not call the checker directly). You may use Bash and the file tools inside WS.
 
 WS = {WS}
 
