@@ -139,7 +139,7 @@ whole build, scored mechanically against the frozen mutant set.
 ## Previously untestable skills
 
 Invariant mining is scored by Ablation 4 below. The diff hint is scored offline
-against eval 3a kill data and a name-match baseline (roadmap milestone 5b).
+against eval 3a kill data and a name-match baseline (roadmap milestone 5c).
 Scenario picking stays rejected until at least 12 mutants are missed with goals
 `BudgetExhausted`. Full reasoning: project report "Scoring hard-to-test
 Spockular skills".
