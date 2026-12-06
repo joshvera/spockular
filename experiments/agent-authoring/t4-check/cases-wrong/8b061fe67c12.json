@@ -1,0 +1,37 @@
+{
+  "action": "State::recv_rv",
+  "describes": {
+    "expression": "if higher { Follower } else { self.role[n] }",
+    "with": "always the first branch"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "8b061fe67c12",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

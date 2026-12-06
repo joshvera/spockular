@@ -1,0 +1,51 @@
+{
+  "action": "State::recv_vote",
+  "describes": {
+    "expression": "role == Candidate",
+    "with": "left out"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "da2b8b072180",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        2
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

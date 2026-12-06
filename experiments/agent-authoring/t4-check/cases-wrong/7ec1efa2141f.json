@@ -1,0 +1,44 @@
+{
+  "action": "State::recv_vote",
+  "describes": {
+    "expression": "m.term > self.term[n]",
+    "with": "<"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "7ec1efa2141f",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

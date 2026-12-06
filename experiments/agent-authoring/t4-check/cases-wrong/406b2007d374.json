@@ -1,0 +1,34 @@
+{
+  "action": "State::timeout",
+  "describes": "self.term[n] < 2",
+  "drivable": true,
+  "family": "guard",
+  "goal": "406b2007d374",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "refused"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

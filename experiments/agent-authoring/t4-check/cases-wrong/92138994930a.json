@@ -1,0 +1,44 @@
+{
+  "action": "State::recv_rv",
+  "describes": {
+    "expression": "if higher { {} } else { self.votes[n] }",
+    "with": "always the else branch"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "92138994930a",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

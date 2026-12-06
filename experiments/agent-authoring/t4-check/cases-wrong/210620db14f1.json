@@ -1,0 +1,34 @@
+{
+  "action": "State::recv_vote",
+  "describes": "m.to == n",
+  "drivable": true,
+  "family": "guard",
+  "goal": "210620db14f1",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        1
+      ],
+      "expect": "refused"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

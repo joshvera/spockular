@@ -1,0 +1,44 @@
+{
+  "action": "State::client_append",
+  "describes": {
+    "expression": "self.log[n].push(self.term[n])",
+    "with": "old value kept"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "2c17cef1e584",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::client_append",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

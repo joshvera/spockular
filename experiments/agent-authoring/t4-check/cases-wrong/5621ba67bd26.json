@@ -1,0 +1,30 @@
+{
+  "action": "State::recv_rv",
+  "describes": {
+    "expression": "(m.llt == last_term(self.log[n]) && m.lli >= self.log[n].len())",
+    "with": "left out"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "5621ba67bd26",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}
