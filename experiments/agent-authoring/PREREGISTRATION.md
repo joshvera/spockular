@@ -69,3 +69,22 @@ seen a spec of it in either language.
 Spock is "as writable as TLA+" on this system if Spock's successes are at least TLA+'s and
 Spock's median rounds_A is at most 1.5x TLA+'s plus 2. With 3 runs per arm the table can
 show a gap only if it is large; it cannot show equality. Any result is a pilot.
+
+## Amendment 1: a second, harder system (before any system-2 trial ran)
+
+System 1 hit a ceiling: all six runs were clean within 2 checks and found the bug in 1, so
+it cannot separate the languages. Added before running anything on it:
+
+- `harness2/impl/src/lib.rs`: an at-least-once broker plus a consumer with a 3-slot dedup
+  ring, a batch handler that loops and mutates state within one atomic step (the second id
+  must see the ring the first one updated), modular slot arithmetic, and an `AHEAD = 2`
+  publish window. Bound: ids 0..=4. Four invariants: NoDuplicateEffects, AckedWereApplied,
+  RingIsRecent, PublishWindow (`harness2/SYSTEM.md`).
+- Seeded bug for phase B: `seen` scans `0..RING - 1`, skipping the ring's last slot.
+  Success = NoDuplicateEffects violated (the others may fail too; any of the four counts if
+  its counterexample shows a duplicate effect or a missed dedup).
+- Reference (author's TLA+, hidden): 119 distinct states; the bug gives NoDuplicateEffects
+  in 8 states.
+- Same arms, prompt, cap and metrics. Shuffle seed 20261207 (`order2.json`). One prompt
+  change for both arms: write nothing outside the run directory (in system 1, two Spock runs
+  shared a `/tmp` backup file; see RESULTS.md).
