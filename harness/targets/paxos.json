@@ -1,0 +1,21 @@
+{
+  "name": "paxos",
+  "testbed_repo": "https://github.com/joshvera/conformance-testbed",
+  "testbed_commit": "0e2d55e99fadf5458aaa8f771c7bc10e916dd978",
+  "spock_repo": "https://github.com/joshvera/spock",
+  "spock_commit": "f1a3448749788875b7e7c477cd58e43aaafb2b36",
+  "impl": "crates/consensus/src/paxos.rs",
+  "driver": "crates/drivers/paxos/src/lib.rs",
+  "driver_crate": "crates/drivers/paxos",
+  "driver_package": "paxos-driver",
+  "spec_dir": "specs/paxos",
+  "spec": "specs/paxos/paxos.spock",
+  "model": "three_acceptors",
+  "impl_mutants": "eval/mutants/paxos.json",
+  "drop_tests": ["golden_pins_pass"],
+  "scrub": {
+    "crates/consensus/src/paxos.rs": [
+      [", as in Spock's\n//! `specs/paxos.spock`:", ":"]
+    ]
+  }
+}

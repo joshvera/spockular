@@ -17,14 +17,21 @@ design below before it is called evidenced.
 
 | Ablation | Screen | Runs | Drop the skill if |
 |---|---|---|---|
-| 1. Triage | 1 system (Raft), 6 units, 1 seed, both arms | 12 | The skill arm finds no more units and makes no fewer wrong fixes than the control, or costs over 2x the control |
-| 2. Driver audit | Base rate on 6 unskilled drivers (no audit arm yet) | 6 | 0 of 6 drivers are bad (kill fewer mutants than the reference driver, or write target internals) |
-| 3. Spock loop | 1 system (Raft), 1 seed, both arms, whole build | 2 | The skill arm kills at least 10% fewer of the frozen set than the docs-only arm, or fails to produce a suite that passes on the clean tree when docs-only does |
+| 1. Triage | 1 system (Paxos), 6 units (2 implementation, 2 driver, 2 model mutants), 1 seed, both arms | 12 | The skill arm finds no more units and makes no fewer wrong fixes than the control, or costs over 2x the control |
+| 2. Driver audit | Base rate on 6 unskilled Paxos drivers (seeds 0-5, no audit arm yet) | 6 | 0 of 6 drivers are bad (kill fewer mutants than the reference driver, or write target internals) |
+| 3. Spock loop | 1 system (Paxos), 1 seed, both arms, whole build | 2 | The skill arm kills at least 10% fewer of the frozen set than the docs-only arm, or fails to produce a suite that passes on the clean tree when docs-only does |
 
 If both arms of a screen find all units or none, the sample cannot tell the
 arms apart. Draw a new sample once, with a recorded seed, at a harder or easier
 mutant tier. If it happens again, stop and report that the testbed cannot
 measure the skill.
+
+The screen system changed from Raft to Paxos on 2026-12-06, before any run:
+the Raft target lives in raft-vote-testbed, which this project can't reach, while
+Paxos has its spec, driver and 32 frozen mutants in conformance-testbed and kill
+data from eval run 3a. Raft can join at stage 1. The harness that runs and
+scores the screen is [harness/](../harness/README.md); the drop rules are coded
+in `harness/screen.py`.
 
 Stage 0 is 20 runs. At the per-run estimates below, that is about $100-$600,
 mostly from the two loop builds. It also serves as the costing run: record the
