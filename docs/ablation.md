@@ -136,11 +136,67 @@ whole build, scored mechanically against the frozen mutant set.
 - **What a loss means.** If docs alone do as well, the Spock docs already
   teach the loop. In that case put the effort into the docs, not into a skill.
 
-## Untestable skills
+## Previously untestable skills
 
-Invariant mining, scenario picking and the diff hint have no ablation design
-here yet. A separate research thread is finding a way to score them or a
-principled rule for rejecting them. Until that lands, they stay rejected.
+Invariant mining is scored by Ablation 4 below. The diff hint is scored offline
+against eval 3a kill data and a name-match baseline (roadmap milestone 5c).
+Scenario picking stays rejected until at least 12 mutants are missed with goals
+`BudgetExhausted`. Full reasoning: project report "Scoring hard-to-test
+Spockular skills".
+
+## Ablation 4: loose-model recovery (invariant mining)
+
+The units above use a correct, checked model, so a skill that adds invariants
+cannot change any outcome: every replayed state is already a model state that
+satisfies the invariants. Invariant mining (M1c) is scored on its own units,
+judged by Spock the same way. Full reasoning: project report "Scoring
+hard-to-test Spockular skills".
+
+Claim: in a check / compare-with-code / improve loop, an agent with the skill
+ends with a spec that kills more implementation mutants than the same loop
+without it, with no more false alarms.
+
+### Units, built before any agent run
+
+- Targets with gold invariants in the testbed pool: paxos, two_phase, inbox,
+  circbuf, kvs. Multi-Paxos is confirmation only.
+- Weaken: delete one `require` conjunct to get a loose model W (operator v1).
+  Operator v2, used only if v1 gives too few units: drop one field write.
+- Keep W only if (a) `spock check` of W with the gold invariants fails, (b) the
+  clean implementation replays green on W, and (c) K_u is non-empty: mutants the
+  reference model kills, W alone does not, and W plus gold invariants does
+  (3a settings: 10 seeds x 10 walks, <= 60 steps, strict + probes).
+- Blind: strip gold invariants, invariant lists, traps derived from the deleted
+  guard, comments naming invariants, and git history.
+- Minimum: 16 units pooled from >= 3 targets, none more than half. Fewer after
+  v2: reject the skill and record the count.
+
+### Arms
+
+Same task prompt, tools and caps in both: "this spec should catch bugs in this
+implementation; check it, compare it with the code, improve it". The skill arm
+adds the mining skill. The control may fix W by restoring the guard; that is a
+legitimate loop outcome the skill must beat.
+
+### Outcomes, judged by Spock
+
+- **Recovered**: the final spec kills at least half of K_u, in a majority of 3 seeds.
+- **False alarm**: any clean-implementation walk or probe fails, or a new
+  invariant fails `spock check` on the reference model.
+- Reported, not deciding: gold implication (`spock check` of W with
+  `!(M) || G`), mutation-backed citation validity (a citation is valid if a
+  frozen mutant inside its line span is killed by that invariant), vacuity, cost.
+
+### Rule
+
+Keep the skill only if it recovers >= 4 more units than the control (with >= 2
+of the gain in each of 2 targets), false alarms <= control + 1, and median cost
+per unit <= 1.5x the control's. Futility: after 8 units, stop if the control
+recovers >= 7 or neither arm recovers any. One run.
+
+Cost: 16-24 units x 2 arms x 3 seeds = 96-144 runs, $290-$2,200 at the estimate
+above; the feasibility count (weaken + filter) needs no agent and runs in 4-10
+Mac hours.
 
 ## Why not the pilot bugs alone
 
@@ -168,8 +224,9 @@ Ablation 3 is fewer but heavier runs. Each of its 18 runs writes a model, a
 driver and a suite, which is close to Specular's per-run scope ($19-$168 per
 run). That puts it at roughly $350-$3,000, by the same assumptions.
 
-All three ablations together come to about 306 runs, roughly $1,200-$7,400 at
-API prices. With the futility stops, a weak skill ends well before its full
+Ablations 1-3 together come to about 306 runs, roughly $1,200-$7,400 at
+API prices. Ablation 4 adds 96-144 runs ($290-$2,200), only if its feasibility
+count finds enough units. With the futility stops, a weak skill ends well before its full
 count. On a subscription plan the real constraint is the weekly usage cap,
 which is measured by the costing run.
 
