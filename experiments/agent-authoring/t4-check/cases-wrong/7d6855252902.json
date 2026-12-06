@@ -1,0 +1,41 @@
+{
+  "action": "State::client_append",
+  "describes": "State::client_append",
+  "drivable": true,
+  "family": "action",
+  "goal": "7d6855252902",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::client_append",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

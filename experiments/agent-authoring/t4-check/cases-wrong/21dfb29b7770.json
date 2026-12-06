@@ -1,0 +1,37 @@
+{
+  "action": "State::recv_rv",
+  "describes": {
+    "expression": "(vf == None || vf == Some(m.from))",
+    "with": "left out"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "21dfb29b7770",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

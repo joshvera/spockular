@@ -1,0 +1,20 @@
+{
+  "action": "State::client_append",
+  "describes": "self.role[n] == Leader",
+  "drivable": true,
+  "family": "guard",
+  "goal": "b496b58b80a3",
+  "inputs": [
+    {
+      "action": "State::client_append",
+      "args": [
+        0
+      ],
+      "expect": "refused"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

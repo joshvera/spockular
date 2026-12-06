@@ -1,0 +1,8 @@
+[package]
+name = "sim"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+raft_election = { path = "../../harness/impl" }
+serde_json = "1"

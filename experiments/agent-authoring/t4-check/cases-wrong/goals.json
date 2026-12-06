@@ -1,0 +1,1211 @@
+{
+  "complete": true,
+  "goals": [
+    {
+      "action": "State::timeout",
+      "case": "dc57fa8637ab.json",
+      "describes": "State::timeout",
+      "family": "action",
+      "id": "dc57fa8637ab",
+      "status": "reached"
+    },
+    {
+      "action": "State::client_append",
+      "case": "7d6855252902.json",
+      "describes": "State::client_append",
+      "family": "action",
+      "id": "7d6855252902",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "60afdb37cee0.json",
+      "describes": "State::recv_rv",
+      "family": "action",
+      "id": "60afdb37cee0",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "b06354a13155.json",
+      "describes": "State::recv_vote",
+      "family": "action",
+      "id": "b06354a13155",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "406b2007d374.json",
+      "describes": "self.term[n] < 2",
+      "family": "guard",
+      "id": "406b2007d374",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "291a3f31391e.json",
+      "describes": "self.role[n] != Leader",
+      "family": "guard",
+      "id": "291a3f31391e",
+      "status": "reached"
+    },
+    {
+      "action": "State::client_append",
+      "case": "b496b58b80a3.json",
+      "describes": "self.role[n] == Leader",
+      "family": "guard",
+      "id": "b496b58b80a3",
+      "status": "reached"
+    },
+    {
+      "action": "State::client_append",
+      "case": "be0f7e5f958d.json",
+      "describes": "self.log[n].len() < 1",
+      "family": "guard",
+      "id": "be0f7e5f958d",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "4fb508ae3365.json",
+      "describes": "m.from != n",
+      "family": "guard",
+      "id": "4fb508ae3365",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "210620db14f1.json",
+      "describes": "m.to == n",
+      "family": "guard",
+      "id": "210620db14f1",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "9ec01cdeaeaf.json",
+      "describes": {
+        "expression": "self.term[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "9ec01cdeaeaf",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "c3d763d1091d.json",
+      "describes": {
+        "expression": "t",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "c3d763d1091d",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "7d01f90cade1.json",
+      "describes": {
+        "expression": "t",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "7d01f90cade1",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "c4d6bab266d7.json",
+      "describes": {
+        "expression": "Candidate",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "c4d6bab266d7",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": null,
+      "describes": {
+        "expression": "Candidate",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "94dacfea995c",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::timeout",
+      "case": "9e450920bb39.json",
+      "describes": {
+        "expression": "Some(n)",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "9e450920bb39",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "59386d144123.json",
+      "describes": {
+        "expression": "Some(n)",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "59386d144123",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "426b95476849.json",
+      "describes": {
+        "expression": "{n}",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "426b95476849",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": null,
+      "describes": {
+        "expression": "{n}",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "e574395be334",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::timeout",
+      "case": "1281c075efe6.json",
+      "describes": {
+        "expression": "self.rvs | {Rv { term: t, from: n, llt: last_term(self.log[n]), lli: self.log[n].len() }}",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "1281c075efe6",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "6f833118984d.json",
+      "describes": {
+        "expression": "self.rvs | {Rv { term: t, from: n, llt: last_term(self.log[n]), lli: self.log[n].len() }}",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "6f833118984d",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "32eee7f691c5.json",
+      "describes": {
+        "expression": "self.rvs | {Rv { term: t, from: n, llt: last_term(self.log[n]), lli: self.log[n].len() }}",
+        "with": "left side only"
+      },
+      "family": "write",
+      "id": "32eee7f691c5",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": "208568c97165.json",
+      "describes": {
+        "expression": "self.rvs",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "208568c97165",
+      "status": "reached"
+    },
+    {
+      "action": "State::timeout",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "61350134e086",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::timeout",
+      "case": null,
+      "describes": {
+        "expression": "if l.len() == 0 { 0 } else { l[l.len() - 1] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "c202bf87988b",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::timeout",
+      "case": null,
+      "describes": {
+        "expression": "if l.len() == 0 { 0 } else { l[l.len() - 1] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "cd7959678153",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::timeout",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "61350034e086",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::client_append",
+      "case": "2c17cef1e584.json",
+      "describes": {
+        "expression": "self.log[n].push(self.term[n])",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "2c17cef1e584",
+      "status": "reached"
+    },
+    {
+      "action": "State::client_append",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n].push(self.term[n])",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "1510244db54c",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::client_append",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "1b6f57ef3a61",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::client_append",
+      "case": "3f48a1117b83.json",
+      "describes": {
+        "expression": "self.term[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "3f48a1117b83",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "b4630f647514.json",
+      "describes": {
+        "expression": "m.term > self.term[n]",
+        "with": ">="
+      },
+      "family": "write",
+      "id": "b4630f647514",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "3bc6e6cdfdc3.json",
+      "describes": {
+        "expression": "m.term > self.term[n]",
+        "with": "<"
+      },
+      "family": "write",
+      "id": "3bc6e6cdfdc3",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "29803d2bf2b9.json",
+      "describes": {
+        "expression": "self.term[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "29803d2bf2b9",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "033b69dbc094.json",
+      "describes": {
+        "expression": "if higher { m.term } else { self.term[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "033b69dbc094",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "2b5b960fc25f.json",
+      "describes": {
+        "expression": "if higher { m.term } else { self.term[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "2b5b960fc25f",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "29803c2bf2b9.json",
+      "describes": {
+        "expression": "self.term[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "29803c2bf2b9",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "8b061fe67c12.json",
+      "describes": {
+        "expression": "if higher { Follower } else { self.role[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "8b061fe67c12",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "017af98b782a.json",
+      "describes": {
+        "expression": "if higher { Follower } else { self.role[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "017af98b782a",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "880d618592e9.json",
+      "describes": {
+        "expression": "self.role[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "880d618592e9",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "b9a45223f919.json",
+      "describes": {
+        "expression": "if higher { None } else { self.voted_for[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "b9a45223f919",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "85300ade10fc.json",
+      "describes": {
+        "expression": "if higher { None } else { self.voted_for[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "85300ade10fc",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "235f0a90363a.json",
+      "describes": {
+        "expression": "self.voted_for[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "235f0a90363a",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "173bbadda0fd.json",
+      "describes": {
+        "expression": "if higher { {} } else { self.votes[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "173bbadda0fd",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "92138994930a.json",
+      "describes": {
+        "expression": "if higher { {} } else { self.votes[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "92138994930a",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "17abc77108cb.json",
+      "describes": {
+        "expression": "self.votes[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "17abc77108cb",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "5621ba67bd26.json",
+      "describes": {
+        "expression": "(m.llt == last_term(self.log[n]) && m.lli >= self.log[n].len())",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "5621ba67bd26",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "m.llt > last_term(self.log[n])",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "70e822463ac2",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "m.llt > last_term(self.log[n])",
+        "with": ">="
+      },
+      "family": "write",
+      "id": "806929f64644",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "479429cfbe98.json",
+      "describes": {
+        "expression": "m.llt > last_term(self.log[n])",
+        "with": "<"
+      },
+      "family": "write",
+      "id": "479429cfbe98",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "13f7c1a36d39",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "if l.len() == 0 { 0 } else { l[l.len() - 1] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "f9297dd3f2ae",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "if l.len() == 0 { 0 } else { l[l.len() - 1] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "ef56f72d852c",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "m.lli >= self.log[n].len()",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "cec8dbab779c",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "m.llt == last_term(self.log[n])",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "7720d5a76420",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "13f7c0a36d39",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "if l.len() == 0 { 0 } else { l[l.len() - 1] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "f9297cd3f2ae",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "if l.len() == 0 { 0 } else { l[l.len() - 1] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "ef56f82d852c",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "bb2781f519be.json",
+      "describes": {
+        "expression": "m.lli >= self.log[n].len()",
+        "with": ">"
+      },
+      "family": "write",
+      "id": "bb2781f519be",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "m.lli >= self.log[n].len()",
+        "with": "<="
+      },
+      "family": "write",
+      "id": "ce0f32b0b064",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": null,
+      "describes": {
+        "expression": "self.log[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "13f7c3a36d39",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "9994202be1b4.json",
+      "describes": {
+        "expression": "utd",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "9994202be1b4",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "cab892a6029c.json",
+      "describes": {
+        "expression": "m.term == term && (vf == None || vf == Some(m.from))",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "cab892a6029c",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "21dfb29b7770.json",
+      "describes": {
+        "expression": "(vf == None || vf == Some(m.from))",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "21dfb29b7770",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "11052854c59a.json",
+      "describes": {
+        "expression": "m.term == term",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "11052854c59a",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "460e07b55247.json",
+      "describes": {
+        "expression": "vf == Some(m.from)",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "460e07b55247",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "7608340bdee7.json",
+      "describes": {
+        "expression": "vf == None",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "7608340bdee7",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "8ceb8fb2db04.json",
+      "describes": {
+        "expression": "if granted { Some(m.from) } else { vf }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "8ceb8fb2db04",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "78097483a998.json",
+      "describes": {
+        "expression": "if granted { Some(m.from) } else { vf }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "78097483a998",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "cfe374a097ed.json",
+      "describes": {
+        "expression": "term",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "cfe374a097ed",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "56072a44bbe6.json",
+      "describes": {
+        "expression": "term",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "56072a44bbe6",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "809c87c8a34b.json",
+      "describes": {
+        "expression": "role",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "809c87c8a34b",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "d32d67bdf255.json",
+      "describes": {
+        "expression": "role",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "d32d67bdf255",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "d1b926db2f8a.json",
+      "describes": {
+        "expression": "vf2",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "d1b926db2f8a",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "82503060c5c5.json",
+      "describes": {
+        "expression": "vf2",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "82503060c5c5",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "69ed70181356.json",
+      "describes": {
+        "expression": "votes",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "69ed70181356",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "96001515f455.json",
+      "describes": {
+        "expression": "votes",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "96001515f455",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "8532df0418b8.json",
+      "describes": {
+        "expression": "self.vts | {Vote { term: term, from: n, to: m.from, granted: granted }}",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "8532df0418b8",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "202edd866709.json",
+      "describes": {
+        "expression": "self.vts | {Vote { term: term, from: n, to: m.from, granted: granted }}",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "202edd866709",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "6c9752c00300.json",
+      "describes": {
+        "expression": "self.vts | {Vote { term: term, from: n, to: m.from, granted: granted }}",
+        "with": "left side only"
+      },
+      "family": "write",
+      "id": "6c9752c00300",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_rv",
+      "case": "a93f064fbc5e.json",
+      "describes": {
+        "expression": "self.vts",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "a93f064fbc5e",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "c0b0997af6f3.json",
+      "describes": {
+        "expression": "m.term > self.term[n]",
+        "with": ">="
+      },
+      "family": "write",
+      "id": "c0b0997af6f3",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "7ec1efa2141f.json",
+      "describes": {
+        "expression": "m.term > self.term[n]",
+        "with": "<"
+      },
+      "family": "write",
+      "id": "7ec1efa2141f",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "acba250cfede.json",
+      "describes": {
+        "expression": "self.term[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "acba250cfede",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "a2cc7639e183.json",
+      "describes": {
+        "expression": "if higher { m.term } else { self.term[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "a2cc7639e183",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "aae8dbac3245.json",
+      "describes": {
+        "expression": "if higher { m.term } else { self.term[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "aae8dbac3245",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "acba240cfede.json",
+      "describes": {
+        "expression": "self.term[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "acba240cfede",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "ccad7fd3f563.json",
+      "describes": {
+        "expression": "if higher { Follower } else { self.role[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "ccad7fd3f563",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "4370686bd0de.json",
+      "describes": {
+        "expression": "if higher { Follower } else { self.role[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "4370686bd0de",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "2fa8e5006e08.json",
+      "describes": {
+        "expression": "self.role[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "2fa8e5006e08",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "b958875bf622.json",
+      "describes": {
+        "expression": "if higher { {} } else { self.votes[n] }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "b958875bf622",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "5de8196b9a54.json",
+      "describes": {
+        "expression": "if higher { {} } else { self.votes[n] }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "5de8196b9a54",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "4f3c8c904884.json",
+      "describes": {
+        "expression": "self.votes[n]",
+        "with": "its initial value"
+      },
+      "family": "write",
+      "id": "4f3c8c904884",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "4e5d76bfa2fa.json",
+      "describes": {
+        "expression": "m.granted",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "4e5d76bfa2fa",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "6e9445e3bed9.json",
+      "describes": {
+        "expression": "role == Candidate && m.term == term",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "6e9445e3bed9",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "1721748472fa.json",
+      "describes": {
+        "expression": "m.term == term",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "1721748472fa",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "da2b8b072180.json",
+      "describes": {
+        "expression": "role == Candidate",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "da2b8b072180",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "cd469ead4ef2.json",
+      "describes": {
+        "expression": "if count { votes | {m.from} } else { votes }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "cd469ead4ef2",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "53b5c3260825.json",
+      "describes": {
+        "expression": "if count { votes | {m.from} } else { votes }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "53b5c3260825",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "ea1d96a707be.json",
+      "describes": {
+        "expression": "votes | {m.from}",
+        "with": "left side only"
+      },
+      "family": "write",
+      "id": "ea1d96a707be",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "9f8253509f64.json",
+      "describes": {
+        "expression": "if count && 2 * votes2.len() > 3 { Leader } else { role }",
+        "with": "always the first branch"
+      },
+      "family": "write",
+      "id": "9f8253509f64",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "3cfe0407d8bd.json",
+      "describes": {
+        "expression": "if count && 2 * votes2.len() > 3 { Leader } else { role }",
+        "with": "always the else branch"
+      },
+      "family": "write",
+      "id": "3cfe0407d8bd",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": null,
+      "describes": {
+        "expression": "2 * votes2.len() > 3",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "4a460624f959",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": null,
+      "describes": {
+        "expression": "count",
+        "with": "left out"
+      },
+      "family": "write",
+      "id": "4acd4cc9b1ff",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": null,
+      "describes": {
+        "expression": "2 * votes2.len() > 3",
+        "with": ">="
+      },
+      "family": "write",
+      "id": "e3cab190c8f6",
+      "status": "unreachable"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "e2b833eae9f2.json",
+      "describes": {
+        "expression": "2 * votes2.len() > 3",
+        "with": "<"
+      },
+      "family": "write",
+      "id": "e2b833eae9f2",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "91ad221798c7.json",
+      "describes": {
+        "expression": "term",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "91ad221798c7",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "b7e3733bae51.json",
+      "describes": {
+        "expression": "term",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "b7e3733bae51",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "b03edd9049fd.json",
+      "describes": {
+        "expression": "role2",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "b03edd9049fd",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "06b40e697c2b.json",
+      "describes": {
+        "expression": "role2",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "06b40e697c2b",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "4906a6d317b1.json",
+      "describes": {
+        "expression": "votes2",
+        "with": "old value kept"
+      },
+      "family": "write",
+      "id": "4906a6d317b1",
+      "status": "reached"
+    },
+    {
+      "action": "State::recv_vote",
+      "case": "2b178328d820.json",
+      "describes": {
+        "expression": "votes2",
+        "with": "old value kept once set"
+      },
+      "family": "write",
+      "id": "2b178328d820",
+      "status": "reached"
+    }
+  ],
+  "model": "m",
+  "spec": "wrong.spock",
+  "truncated": [],
+  "version": 1
+}

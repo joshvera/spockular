@@ -183,7 +183,9 @@ the subagent harness and are not in the repo.
 
 ## Next, if wanted
 
-1. The cheap test above: does trace validation or a generated test catch t4's mistake?
+1. Done: `t4-check/README.md`. Trace validation of random code runs catches t4's mistake in
+   about 1 run in 7 (voted_for logged), and tests generated with `--cover writes` catch it
+   (5 of 79 write cases); actions and guards cases alone don't.
 2. A larger system where the agent picks bounds, environment and invariants, scored on
    fidelity directly (model traces replayed against the code), with runs isolated.
 

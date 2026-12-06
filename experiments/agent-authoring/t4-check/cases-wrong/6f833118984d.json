@@ -1,0 +1,30 @@
+{
+  "action": "State::timeout",
+  "describes": {
+    "expression": "self.rvs | {Rv { term: t, from: n, llt: last_term(self.log[n]), lli: self.log[n].len() }}",
+    "with": "old value kept once set"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "6f833118984d",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

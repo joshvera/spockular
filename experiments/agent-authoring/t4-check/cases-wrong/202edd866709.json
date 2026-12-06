@@ -1,0 +1,37 @@
+{
+  "action": "State::recv_rv",
+  "describes": {
+    "expression": "self.vts | {Vote { term: term, from: n, to: m.from, granted: granted }}",
+    "with": "old value kept once set"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "202edd866709",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        2
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

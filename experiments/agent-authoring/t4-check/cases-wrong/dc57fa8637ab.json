@@ -1,0 +1,20 @@
+{
+  "action": "State::timeout",
+  "describes": "State::timeout",
+  "drivable": true,
+  "family": "action",
+  "goal": "dc57fa8637ab",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

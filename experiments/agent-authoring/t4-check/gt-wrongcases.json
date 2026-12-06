@@ -1,0 +1,714 @@
+[
+ {
+  "case": "017af98b782a.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "033b69dbc094.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "06b40e697c2b.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "11052854c59a.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 4,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "1281c075efe6.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "1721748472fa.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "173bbadda0fd.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "17abc77108cb.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "202edd866709.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "208568c97165.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "210620db14f1.json",
+  "family": "guard",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "21dfb29b7770.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "235f0a90363a.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "291a3f31391e.json",
+  "family": "guard",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "29803c2bf2b9.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "29803d2bf2b9.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "2b178328d820.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "2b5b960fc25f.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "2c17cef1e584.json",
+  "family": "write",
+  "action": "State::client_append",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "2fa8e5006e08.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "32eee7f691c5.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "3bc6e6cdfdc3.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "3cfe0407d8bd.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "3f48a1117b83.json",
+  "family": "write",
+  "action": "State::client_append",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "406b2007d374.json",
+  "family": "guard",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "426b95476849.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "4370686bd0de.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 1,
+  "good_rejects": 0
+ },
+ {
+  "case": "460e07b55247.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "479429cfbe98.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "4906a6d317b1.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "4e5d76bfa2fa.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "4f3c8c904884.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "4fb508ae3365.json",
+  "family": "guard",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "53b5c3260825.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "56072a44bbe6.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "5621ba67bd26.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "59386d144123.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "5de8196b9a54.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 1,
+  "good_rejects": 0
+ },
+ {
+  "case": "60afdb37cee0.json",
+  "family": "action",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "69ed70181356.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "6c9752c00300.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "6e9445e3bed9.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "6f833118984d.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "7608340bdee7.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "78097483a998.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "7d01f90cade1.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "7d6855252902.json",
+  "family": "action",
+  "action": "State::client_append",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "7ec1efa2141f.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "809c87c8a34b.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "82503060c5c5.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "85300ade10fc.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "8532df0418b8.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "880d618592e9.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "8b061fe67c12.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "8ceb8fb2db04.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "91ad221798c7.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 1,
+  "good_rejects": 0
+ },
+ {
+  "case": "92138994930a.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "96001515f455.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "9994202be1b4.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "9e450920bb39.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "9ec01cdeaeaf.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "9f8253509f64.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "a2cc7639e183.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "a93f064fbc5e.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "aae8dbac3245.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 1,
+  "good_rejects": 0
+ },
+ {
+  "case": "acba240cfede.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "acba250cfede.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "b03edd9049fd.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "b06354a13155.json",
+  "family": "action",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "b4630f647514.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "b496b58b80a3.json",
+  "family": "guard",
+  "action": "State::client_append",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "b7e3733bae51.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 1,
+  "good_rejects": 0
+ },
+ {
+  "case": "b958875bf622.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "b9a45223f919.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "bb2781f519be.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "be0f7e5f958d.json",
+  "family": "guard",
+  "action": "State::client_append",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "c0b0997af6f3.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "c3d763d1091d.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "c4d6bab266d7.json",
+  "family": "write",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "cab892a6029c.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "ccad7fd3f563.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "cd469ead4ef2.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "cfe374a097ed.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "d1b926db2f8a.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "d32d67bdf255.json",
+  "family": "write",
+  "action": "State::recv_rv",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "da2b8b072180.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 2,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "dc57fa8637ab.json",
+  "family": "action",
+  "action": "State::timeout",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "e2b833eae9f2.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ },
+ {
+  "case": "ea1d96a707be.json",
+  "family": "write",
+  "action": "State::recv_vote",
+  "resolutions": 1,
+  "wrong_rejects": 0,
+  "good_rejects": 0
+ }
+]

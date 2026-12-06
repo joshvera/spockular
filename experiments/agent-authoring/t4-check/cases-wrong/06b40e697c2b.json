@@ -1,0 +1,37 @@
+{
+  "action": "State::recv_vote",
+  "describes": {
+    "expression": "role2",
+    "with": "old value kept once set"
+  },
+  "drivable": true,
+  "family": "write",
+  "goal": "06b40e697c2b",
+  "inputs": [
+    {
+      "action": "State::timeout",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_rv",
+      "args": [
+        1
+      ],
+      "expect": "taken"
+    },
+    {
+      "action": "State::recv_vote",
+      "args": [
+        0
+      ],
+      "expect": "taken"
+    }
+  ],
+  "model": "m",
+  "source": "generated",
+  "spec": "wrong.spock",
+  "version": 1
+}

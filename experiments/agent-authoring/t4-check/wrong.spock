@@ -1,0 +1,135 @@
+// Raft leader election, as in impl/src/lib.rs.
+
+type Node = 0..3;
+type Term = 0..=2;
+type Role = | Follower | Candidate | Leader
+
+struct Rv { term: Term, from: Node, llt: Term, lli: Int }
+struct Vote { term: Term, from: Node, to: Node, granted: Bool }
+
+struct State {
+    role: Map<Node, Role>,
+    term: Map<Node, Term>,
+    voted_for: Map<Node, Option<Node>>,
+    votes: Map<Node, Set<Node>>,
+    log: Map<Node, Seq<Term>>,
+    rvs: Set<Rv>,
+    vts: Set<Vote>,
+}
+
+fn last_term(l: Seq<Term>) -> Term {
+    if l.len() == 0 { 0 } else { l[l.len() - 1] }
+}
+
+impl State {
+    action init() -> State {
+        State {
+            role: { n -> Follower for n: Node },
+            term: { n -> 0 for n: Node },
+            voted_for: { n -> None for n: Node },
+            votes: { n -> {} for n: Node },
+            log: { n -> [] for n: Node },
+            rvs: {},
+            vts: {},
+        }
+    }
+
+    action timeout(self, n: Node) -> State {
+        require self.term[n] < 2;
+        require self.role[n] != Leader;
+        let t = self.term[n] + 1;
+        Self {
+            ..self,
+            term: self.term.update(n, t),
+            role: self.role.update(n, Candidate),
+            voted_for: self.voted_for.update(n, Some(n)),
+            votes: self.votes.update(n, {n}),
+            rvs: self.rvs | {Rv { term: t, from: n, llt: last_term(self.log[n]), lli: self.log[n].len() }},
+        }
+    }
+
+    action client_append(self, n: Node) -> State {
+        require self.role[n] == Leader;
+        require self.log[n].len() < 1;
+        Self { ..self, log: self.log.update(n, self.log[n].push(self.term[n])) }
+    }
+
+    action recv_rv(self, n: Node) -> State {
+        any m in self.rvs {
+            require m.from != n;
+            let higher = m.term > self.term[n];
+            let term = if higher { m.term } else { self.term[n] };
+            let role = if higher { Follower } else { self.role[n] };
+            let vf = if higher { None } else { self.voted_for[n] };
+            let votes = if higher { {} } else { self.votes[n] };
+            let utd = m.llt > last_term(self.log[n])
+                || (m.llt == last_term(self.log[n]) && m.lli >= self.log[n].len());
+            let granted = m.term == term && (vf == None || vf == Some(m.from)) && utd;
+            let vf2 = if granted { Some(m.from) } else { vf };
+            Self {
+                ..self,
+                term: self.term.update(n, term),
+                role: self.role.update(n, role),
+                voted_for: self.voted_for.update(n, vf2),
+                votes: self.votes.update(n, votes),
+                vts: self.vts | {Vote { term: term, from: n, to: m.from, granted: granted }},
+            }
+        }
+    }
+
+    action recv_vote(self, n: Node) -> State {
+        any m in self.vts {
+            require m.to == n;
+            let higher = m.term > self.term[n];
+            let term = if higher { m.term } else { self.term[n] };
+            let role = if higher { Follower } else { self.role[n] };
+            let vf = if higher { None } else { self.voted_for[n] };
+            let votes = if higher { {} } else { self.votes[n] };
+            let count = role == Candidate && m.term == term && m.granted;
+            let votes2 = if count { votes | {m.from} } else { votes };
+            let role2 = if count && 2 * votes2.len() > 3 { Leader } else { role };
+            Self {
+                ..self,
+                term: self.term.update(n, term),
+                role: self.role.update(n, role2),
+                votes: self.votes.update(n, votes2),
+            }
+        }
+    }
+
+    action next(self) -> State {
+        any n: Node {
+            any { self.timeout(n), self.client_append(n), self.recv_rv(n), self.recv_vote(n) }
+        }
+    }
+
+    fn election_safety(self) -> Bool {
+        all a: Node, b: Node {
+            (a != b && self.role[a] == Leader && self.role[b] == Leader) ==> self.term[a] != self.term[b]
+        }
+    }
+
+    fn one_vote_per_term(self) -> Bool {
+        all v1 in self.vts, v2 in self.vts {
+            (v1.granted && v2.granted && v1.from == v2.from && v1.term == v2.term) ==> v1.to == v2.to
+        }
+    }
+
+    fn votes_backed(self) -> Bool {
+        all c: Node, n: Node {
+            (self.role[c] != Follower && n != c && n in self.votes[c]) ==>
+                (Vote { term: self.term[c], from: n, to: c, granted: true } in self.vts)
+        }
+    }
+
+    fn leader_majority(self) -> Bool {
+        all c: Node { self.role[c] == Leader ==> 2 * self.votes[c].len() > 3 }
+    }
+}
+
+model m {
+    init = State::init;
+    next = State::next;
+    invariants = [State::election_safety, State::one_vote_per_term, State::votes_backed, State::leader_majority];
+    deadlock = false;
+}
