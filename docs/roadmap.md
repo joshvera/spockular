@@ -46,6 +46,12 @@ any scoring (the full table and reasons are in the project report
    Otherwise the skill lists, per driver method, the target items it touches,
    flags internals and test-only items, and records the access class.
 
+3. **Spock loop.** It teaches an agent to compose Spock's own features: spec,
+   check, guard-goal cases, typed driver, `trace --strict`, then reflect. It
+   bundles the ideas rejected as "Spock already does this" into the workflow
+   an agent actually needs. It is scored as a whole build against the frozen
+   mutant sets, with only Spock's docs as the control (ablation.md, Ablation 3).
+
 ## Guidance (unevidenced)
 
 - `playbooks/logging.md`: the 12 logging rules for an agent writing a mapper
@@ -72,6 +78,7 @@ can be adopted for taste later, labelled unevidenced.
 | 3 | Triage skill + its ablation run | Passes or is killed under ablation.md; result checked in |
 | 4 | Driver-audit base rate | 12 unskilled drivers scored; go or stop recorded |
 | 5 | Driver audit ablation, only if milestone 4 says go | Passes or is killed; result checked in |
+| 5b | Spock loop skill + Ablation 3 (18 build runs) | Passes or is killed; if killed, improve the Spock docs instead |
 | 6 | Blind pilot (eliben/raft two leaders, raft-rs, rabbitmq/ra pre-vote) | Reported only, never counted; checks external validity |
 
 ## Dependencies on Spock

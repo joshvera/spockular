@@ -55,6 +55,54 @@ Keep a skill only if both hold:
 
 One run. No re-tuning against the sampled units.
 
+## Ablation 3: the Spock loop skill
+
+Josh's point (2026-12-06): an idea rejected because Spock already does it
+still leaves an agent question. Does an agent know how to compose those Spock
+features? This ablation tests one bundled skill that teaches the loop:
+write spec, `spock check`, generate cases with `--cover guards`, drive them
+through the typed driver, validate traces with `trace --strict`, then reflect
+on what failed and decide whether to fix the model, the driver or the system.
+
+The two per-mutant ablations above cannot test it. This skill writes the model
+and the driver itself, so nothing is frozen per system. Instead the unit is a
+whole build, scored mechanically against the frozen mutant set.
+
+- **Task.** The agent gets the clean implementation of a testbed system and a
+  prose description of its intended behaviour. It does not get the testbed's
+  spec, cases, driver or mutant list. It must produce a spec, a driver and a
+  case suite within a fixed token and wall-clock cap.
+- **Arms.** The agent with the Spock loop skill against the agent with only
+  Spock's own docs (README, CLI help, RFDs, exit-codes.md). Same model, tools
+  and caps.
+- **Systems and seeds.** At least 3 systems (Multi-Paxos and Raft with frozen
+  mutant sets, plus one more frozen before the run), 3 seeds per arm per
+  system. That is 18 runs in total.
+- **Outcomes, judged by Spock and the testbed, not the agent:**
+  - Kills: frozen-set mutants on which the produced suite fails, using
+    majority over seeds and paired by mutant across arms.
+  - False alarms: a suite that fails on the clean tree. This counts against
+    the arm even if it kills mutants.
+  - Convergence: wall-clock and tokens to the first suite that passes on the
+    clean tree.
+  - Cost per arm.
+- **Scoring rule.** Keep the skill only if, in at least 2 of 3 systems, it
+  meets either condition below without adding false alarms:
+  - it kills at least 10% more of the frozen set than the docs-only arm, or
+  - it reaches equal kills at no more than 0.67 times the docs-only
+    convergence time or tokens.
+- **Kill criteria.** The scoring rule fails. Or the per-seed spread inside
+  either arm is larger than the gap between the arms, which means the effect
+  is noise.
+- **What a loss means.** If docs alone do as well, the Spock docs already
+  teach the loop. In that case put the effort into the docs, not into a skill.
+
+## Untestable skills
+
+Invariant mining, scenario picking and the diff hint have no ablation design
+here yet. A separate research thread is finding a way to score them or a
+principled rule for rejecting them. Until that lands, they stay rejected.
+
 ## Why not the pilot bugs alone
 
 The unit is the bug, not the seed. With 4 bugs per arm, a one-sided Fisher
@@ -76,6 +124,15 @@ models and drivers are frozen per system. A costing run of 4 units measures
 the real figure before the first ablation. The futility rule ends a weak skill
 at 48 runs. Do not swap in a cheaper model to save cost: Specular found 10 of
 62 bugs with Sonnet 4.6 and 0 with Haiku 4.5.
+
+Ablation 3 is fewer but heavier runs. Each of its 18 runs writes a model, a
+driver and a suite, which is close to Specular's per-run scope ($19-$168 per
+run). That puts it at roughly $350-$3,000, by the same assumptions.
+
+All three ablations together come to about 306 runs, roughly $1,200-$7,400 at
+API prices. With the futility stops, a weak skill ends well before its full
+count. On a subscription plan the real constraint is the weekly usage cap,
+which is measured by the costing run.
 
 If that is unaffordable, the skill ships labelled unevidenced. A four-bug pilot is not
 evidence.
