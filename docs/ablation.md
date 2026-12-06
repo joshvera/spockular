@@ -65,8 +65,19 @@ all-or-nothing effect, and they leak.
 
 ## Cost
 
-12 units x 2 systems x 2 arms x 3 seeds = 144 agent runs per skill. If that is
-unaffordable, the skill ships labelled unevidenced. A four-bug pilot is not
+12 units x 2 systems x 2 arms x 3 seeds = 144 agent runs per skill.
+
+Estimate (2026-12-06, assumptions, not measured): with the model and driver
+frozen per system, one run is about 30-60 agent turns, roughly 3M cached input,
+0.3M cache-write and 50k output tokens. At Opus 5.5 API prices that is about
+$3 per run ($15 high end), so $430-$2,200 per skill. If each run also writes
+its own model, Specular's $19-$168 per run puts it at $3k-$24k, which is why
+models and drivers are frozen per system. A costing run of 4 units measures
+the real figure before the first ablation. The futility rule ends a weak skill
+at 48 runs. Do not swap in a cheaper model to save cost: Specular found 10 of
+62 bugs with Sonnet 4.6 and 0 with Haiku 4.5.
+
+If that is unaffordable, the skill ships labelled unevidenced. A four-bug pilot is not
 evidence.
 
 ## Limit
