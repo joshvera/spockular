@@ -57,11 +57,13 @@ any scoring (the full table and reasons are in the project report
 
 ## Guidance (unevidenced)
 
-- `playbooks/logging.md`: the 12 logging rules for an agent writing a mapper
-  or adding instrumentation. Guidance, not a measured skill. The agent loop
-  that reads Spock's per-line ambiguity report and lints, proposes missing
-  fields, edits instrumentation and re-runs on a rejecting log is a skill
-  candidate and goes through ablation.md like any other.
+- [`playbooks/logging.md`](../playbooks/logging.md): the 12 logging rules,
+  the trace-and-fix loop for logging, and the judgment calls the agent owns
+  (check-only fields, logging a choice or lifting it into the spec, benign
+  ambiguity). It is part of the Spock loop skill's drive and trace stages, and
+  Ablation 3 tests it as part of that bundle. It gets no ablation of its own,
+  because the bundle's mutant kills already measure whether the logging
+  detects anything.
 
 ## Not building
 
