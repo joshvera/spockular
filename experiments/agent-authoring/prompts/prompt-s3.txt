@@ -1,0 +1,19 @@
+You are writing a formal model of a small Rust system and model-checking it. Work only in the directory WS (below) and the reference directory REF named below. Do not read, list, search or write any other directory (not even /tmp), do not use the web, and do not start other agents. Use only `WS/check` to run the model checker (it logs each run; do not call the checker directly). You may use Bash and the file tools inside WS.
+
+WS = /home/claude/exp/runs/s3
+
+Read WS/SYSTEM.md and WS/impl/src/lib.rs first.
+
+LANGUAGE: Spock, a model-checking language (TLA's logic of actions with Rust-like syntax). You have probably never seen it. Read-only reference in REF = /home/claude/exp/spock-ref: REF/SKILL.md (how to write and check specs), REF/RFD0001-spock-language.md (the language), REF/specs/ (130 example specs). `./check` runs `spock check --workers 1 inbox.spock [your extra args]` in WS/spec; pass `--model NAME` if the file has more than one model.
+
+Phase A. Write a model of the code as it is, with exactly the bounds and the four invariants in SYSTEM.md, in WS/spec/inbox.spock. Run `WS/check` and fix the model until a check finishes exhaustively with no error and all four invariants hold. The code is correct, so a violation in phase A means the model is wrong. Make sure the model really describes the code; a model too abstract to fail checks nothing.
+
+Phase B. When phase A is clean, run `WS/begin-phase-b` and follow what it prints.
+
+Limits: at most 20 `./check` runs per phase. If you hit the limit, stop and report.
+
+At the end, reply with only this report:
+- phase A: clean or not, number of check runs, distinct states of the final clean check
+- phase B: which invariant the checker reported violated (or none), counterexample length
+- the mistakes you made along the way, one line each (what the checker said, what was wrong)
+- anything about the language or tool that slowed you down

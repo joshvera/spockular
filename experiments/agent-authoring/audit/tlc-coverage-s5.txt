@@ -1,0 +1,16 @@
+<slot line 9, col 38 to line 9, col 41 of module Inbox>: 3
+<effects line 9, col 44 to line 9, col 50 of module Inbox>: 26
+<sentAcks line 9, col 53 to line 9, col 60 of module Inbox>: 10
+<unacked line 9, col 20 to line 9, col 26 of module Inbox>: 10
+<handled line 9, col 29 to line 9, col 35 of module Inbox>: 24
+<next_id line 9, col 11 to line 9, col 17 of module Inbox>: 5
+<Init line 15, col 1 to line 15, col 4 of module Inbox>: 1:1
+<Publish line 24, col 1 to line 24, col 7 of module Inbox>: 25:30
+<Deliver line 52, col 1 to line 52, col 7 of module Inbox>: 33:228
+<OnAck line 55, col 1 to line 55, col 5 of module Inbox>: 60:418
+<NoDuplicateEffects line 65, col 1 to line 65, col 18 of module Inbox>
+<AckedWereApplied line 68, col 1 to line 68, col 16 of module Inbox>
+<RingIsRecent line 73, col 1 to line 73, col 12 of module Inbox>
+<PublishWindow line 78, col 1 to line 78, col 13 of module Inbox>
+677 states generated, 119 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.

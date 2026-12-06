@@ -1,194 +1,201 @@
 # Results: can an agent write Spock as well as TLA+?
 
-Run Dec 6 2026 to the plan in `PREREGISTRATION.md` (and its Amendment 1). 12 trials with Claude
-Opus 5.5 (3 per language per system), then 6 with Claude Sonnet 5.5 on Raft (Amendment 2),
-fresh context each.
+Run Dec 6 2026 to the plan in `PREREGISTRATION.md` and its Amendments 1 and 2: 12 trials
+with Claude Opus 5.5 (3 per language on each of two systems), then 6 with Claude Sonnet 5.5
+on Raft. Fresh context each. Reviewed adversarially (Fable, graded 3/5) before merge; this
+version addresses that review's findings.
 
 ## Answer
 
-Yes for Opus on both systems, and yes for Sonnet on Raft. All 18 runs got a clean check and
-caught the seeded bug; 17 of 18 models were faithful. The one unfaithful model was a Sonnet
-TLA+ run that checked clean anyway (see the Sonnet section), which is the more useful
-finding: a clean check plus a caught seeded bug does not prove the model matches the code.
+**No difference detected, in a pilot that hit a ceiling.** This is not evidence that the
+languages are equivalent for agents.
 
-Opus detail: on these two systems, yes. Every Spock run and every TLA+ run wrote a faithful model, got
-it clean, and caught the seeded bug in its first phase-B check. Spock runs got to a clean
-check in fewer rounds (median 1 against 2), mostly because every TLA+ run's first check
-failed on a syntax or scope error. The pre-registered rule ("Spock's successes at least
-TLA+'s, median rounds at most 1.5x TLA+'s + 2") is met.
+- All 18 runs reached a clean check and caught the seeded bug on their first phase-B check.
+- Opus reached its first clean check in fewer checks with Spock (median 1 against 2),
+  because every Opus TLA+ run's first check failed on a syntax, scope or type slip. Sonnet:
+  median 2 in both languages.
+- 17 of 18 final models match the reference model's distinct-state count; 16 of those also
+  match its transition count and depth. The odd one of the 17 (r1) models no-op calls as
+  stutter steps, which changes the transition count but not the reachable states.
+- The 18th (t4, Sonnet, TLA+) is a wrong model that still checked clean and caught the
+  seeded bug. That is the most useful observation here: a clean check plus a caught seeded
+  bug did not show that the model matched the code.
 
-That is a weak result. Both systems hit a ceiling: no run in either language made a
-modelling mistake, so the experiment shows that Opus reads and writes Spock without
-trouble given `spock skill`, RFD0001 and the corpus. It does not show where the two
-languages part ways on harder systems or with a weaker model.
+Why the pilot can't say more: n = 3 per cell, every cell at ceiling, runs within an arm are
+not independent (t3/t4/t5 share text and even the same name clash at the same line), both
+systems are ~110-135 lines of Rust with bounds, environment and invariants handed over, and
+phase B mirrors a one-token diff the agent is shown.
+
+## Pre-registered decision rule
+
+"Spock's successes at least TLA+'s, and Spock's median rounds_A at most 1.5x TLA+'s + 2."
+
+| Cell | Successes Spock / TLA+ | Median rounds_A Spock / TLA+ | Rule |
+|---|---|---|---|
+| Opus, Raft | 3 / 3 | 1 / 2 | met |
+| Opus, inbox | 3 / 3 | 1 / 2 | met |
+| Opus, both (pooled; pooling was not pre-registered) | 6 / 6 | 1 / 2 | met |
+| Sonnet, Raft | 3 / 3 | 2 / 2 | met |
+
+Success here is as pre-registered: both phases met and the agent's report names the
+failing invariant (`reports.md`). It does not require a faithful model, so t4 counts as a
+success.
 
 ## Table
 
-| | Spock (n=6) | TLA+ (n=6) |
-|---|---|---|
-| Phase A clean | 6/6 | 6/6 |
-| Seeded bug caught | 6/6 (1 check each) | 6/6 (1 check each) |
-| rounds_A, checks to first clean, per run | 1, 1, 1, 1, 1, 2 | 2, 2, 2, 2, 2, 3 |
-| rounds_A median | 1 | 2 |
-| Failed checks before clean (H1-H4) | 1 | 7 |
-| Modelling errors (S: a wrong model the checker caught) | 0 | 0 |
-| Final model = reference state count | 6/6 | 6/6 |
-| Tokens per run, mean (range) | 67k (61-73k) | 47k (45-50k) |
-| Tool calls per run, mean | 10.5 | 6.0 |
-| Agent wall time per run, median | 51 s | 64 s |
+| | Opus Spock | Opus TLA+ | Sonnet Spock | Sonnet TLA+ |
+|---|---|---|---|---|
+| Runs | r1 r3 r6 s2 s3 s4 | r2 r4 r5 s1 s5 s6 | t1 t2 t6 | t3 t4 t5 |
+| Phase A clean | 6/6 | 6/6 | 3/3 | 3/3 |
+| Seeded bug caught on first phase-B check | 6/6 | 6/6 | 3/3 | 3/3 |
+| rounds_A per run | 1,1,1,1,1,2 | 2,2,2,2,2,3 | 1,2,2 | 2,2,1 |
+| Failed checks before first clean | 1 | 7 | 2 | 2 runs |
+| Matches reference distinct states | 6/6 | 6/6 | 3/3 | 2/3 |
+| Also matches transitions and depth | 5/6 (r1 stutters) | 6/6 | 3/3 | 2/3 |
+| Tokens per run, mean (reported) | 67k | 47k | 59k | 45k |
+| Tool calls per run, mean (reported) | 10.5 | 6.0 | 7.0 | 5.3 |
 
-Systems: r1-r6 = Raft leader election (reference: 326,997 distinct states); s1-s6 = inbox
-with a 3-slot dedup ring (119 states). Run-to-language mapping: `order.json`,
-`order2.json`.
+References: Raft 326,997 distinct states, 5,058,832 generated, depth 21; inbox 119 states,
+677 generated, depth 14 (`reference/`). Run-to-arm mapping: `order*.json`. Agent wall times
+are left out: on Raft they are mostly TLC's own 45-95 s check (six agents shared four cores),
+so they measure the checker, not the authoring.
 
-Every final phase-A model, in both languages, has exactly the reference model's distinct
-state count, so all twelve describe the same state graph. Every phase-B check reported the
-pre-registered invariant: VotesBacked (Raft, 5 states) or NoDuplicateEffects (inbox, 8
-states), the same depths as the reference.
+Phase B reruns: t3, s5 and s6 each ran a second phase-B check only to read the invariant
+name their output filter had cut; rounds_B counts the first, which already reported it.
 
-## Hygiene errors
-
-Every failed check, classified as pre-registered:
+## Failed checks, by class
 
 | Run | Class | What | Caught |
 |---|---|---|---|
-| r2, r5 (TLA+) | H2 name | `None == -1` with only `Naturals`, which has no unary minus | parse, <1 s |
-| r4 (TLA+) | H3 type | `Nil == "none"` compared with integer node ids | during search, at state 24 |
-| s1, s5, s6 (TLA+) | H2 scope | `{<<a,b>> : a \in S, b \in S \ {a}}`, a set-map bound naming an earlier bound variable | parse, <1 s |
-| s5 (TLA+) | H1 syntax | `A \cup B \ C` without parentheses (TLC's error had no line number) | parse |
-| s4 (Spock) | H1 syntax | a set comprehension with two `for` binders | parse |
+| r2, r5 (Opus TLA+) | H2 | `None == -1` with only `Naturals` (no unary minus) | parse |
+| r4 (Opus TLA+) | H3 | `Nil == "none"` compared with integer ids | during search, state 24 |
+| s1, s5, s6 (Opus TLA+) | H2 | set map whose bound names an earlier bound variable | parse |
+| s5 (Opus TLA+) | H1 | `A \cup B \ C` precedence conflict (TLC gave line 50, col 36) | parse |
+| s4 (Opus Spock) | H1 | set comprehension with two `for` binders | parse |
+| t2 (Sonnet Spock) | H3 | `require let P = one_of(...)`; `one_of` must be bound by `let` first | compile |
+| t6 (Sonnet Spock) | H3 | `any m: Msg {..}` over an infinite type; must be `any m in self.msgs` | compile |
+| t3, t4 (Sonnet TLA+) | H2 | action named `Append` clashes with `Sequences!Append` | parse |
+| t4 (Sonnet TLA+) | H1/H2 | `\E n` scoping across a `Next` disjunction (same run) | parse |
+| t4 (Sonnet TLA+) | S, never caught | see below | audit only |
 
-- **H4 frame errors (missing UNCHANGED, double assignment): zero in all twelve runs.** The
-  class Specular's CFA `vav` check targets never arose, so this experiment can't say whether
-  Spock's struct-update form saves those rounds. The final-state counts matching the
-  reference also rule out a silent one (a double assignment would disable a branch and
-  shrink the graph).
-- TLA+'s untyped sentinel is the one place a type system would have helped: r4's
-  string-vs-int mix only surfaced during search, and r2/r5's `-1` sentinel needed `Integers`.
-  Spock runs wrote `Option<Node>` and never met the issue.
-- Every other TLA+ error was cheap: SANY reports it in under a second. Each costs one round.
-- One near-miss neither checker would catch (s4, Spock): its RingIsRecent invariant first
+- **H4 (unassigned variable, double assignment): none in 18 runs.** The class Specular's
+  CFA `vav` check targets never arose, so this pilot says nothing about whether Spock's
+  struct-update form saves those rounds.
+- **t4's wrong model.** Its `HandleV` ends with `UNCHANGED <<votedFor, log, msgs>>`, but the
+  code's `observe_term` resets `voted_for` when a Vote carries a higher term. With that one
+  update added the model has exactly the reference's 326,997 states and 5,058,832
+  transitions. Effect: a node that moves to a newer term on a Vote still thinks it voted,
+  so the model refuses votes the code grants. Reclassified from H4 to S: the variable is
+  framed, just wrongly. Hypotheses, not tested here: CFA's `vav` would not flag it (every
+  variable is assigned or UNCHANGED); a Spock author could make the same mistake by leaving
+  a field out of `Self { ..self, ... }`; trace validation or tests generated from the model
+  and run against the code would catch it, since the code can grant a vote the model can't.
+- **Coverage audit (pre-registered metric 4, run after the review).** TLC `-coverage` on all
+  nine TLA+ finals: every action and every sub-expression has a nonzero count
+  (`audit/tlc-coverage-*.txt`). `spock check --cover actions` on all nine Spock finals:
+  every action has a step. t4 passes this audit too, so coverage can't catch its error;
+  only the state count did.
+- One near miss caught by the agent itself (s4, Spock): its RingIsRecent invariant first
   called the model's own `seen`, so phase B's change to `seen` would have changed the
-  invariant too. The agent noticed and fixed it before running. Language-neutral.
+  invariant. Language-neutral.
 
 ## Checker time (final phase-A models, 3 runs each, 1 worker)
 
-| System | Spock median | TLC median |
+| Model | Spock median | TLC median |
 |---|---|---|
-| Raft (327k states) | 2.27 s, 0.97 s, 1.25 s | 42.4 s, 35.4 s, 42.2 s |
-| Inbox (119 states) | 0.02 s each | 0.69-0.74 s (JVM start) |
+| Opus, Raft | 2.27, 0.97, 1.25 s | 42.4, 35.4, 42.2 s |
+| Sonnet, Raft | 1.70, 1.82, 2.38 s | 87.0, 45.2 (t4, wrong model), 42.2 s |
+| Opus, inbox (119 states) | 0.02 s each | 0.69-0.74 s (JVM start) |
 
-On Raft Spock is 16-44x faster per run (median ~34x). The spread inside Spock (0.97 to
-2.27 s) comes from how each agent wrote the model, so writing style matters about 2x.
-Times: `timing.json`; script: `harness/timing.py`.
-
-
-## Sonnet batch (Amendment 2): Raft, 3 runs per language
-
-| | Spock (Sonnet) | TLA+ (Sonnet) |
-|---|---|---|
-| Phase A clean | 3/3 | 3/3 |
-| Seeded bug caught (VotesBacked) | 3/3, 1 check each | 3/3, 1 check each (t3 re-ran once to read the name) |
-| rounds_A per run | 1, 2, 2 | 2, 2, 1 |
-| rounds_A median | 2 | 2 |
-| Failed checks before clean | 2 (both compile errors) | 2 runs (name clashes, scoping) |
-| Final model = reference state count | 3/3 | **2/3** |
-| Tokens per run, mean | 59k | 45k |
-| Agent wall time per run, median | 34 s | 79 s |
-
-Run ids `t1`-`t6` (`order3.json`). The pre-registered rule is met (Spock 3/3 successes,
-median rounds 2 vs 2), so on this system Sonnet writes Spock as well as TLA+ too.
-
-**The one wrong model was TLA+ (t4).** It checked clean and caught the seeded bug, but has
-341,421 states instead of 326,997. Its `HandleV` ends with `UNCHANGED <<votedFor, log,
-msgs>>`, but the code's `observe_term` resets `voted_for` when a Vote carries a higher term.
-Adding that one update gives exactly 326,997 states. The effect: a node that moves to a
-newer term on a Vote still thinks it voted, so the model refuses votes the code grants, and
-a bug that needs those grants would be missed. Neither TLC nor Specular's CFA `vav` check
-would flag this: every variable is assigned or UNCHANGED, just wrongly. Only comparing
-with the reference state count found it. Spock would not have stopped it either; an agent
-can leave a field out of `Self { ..self, ... }` the same way. A run's own phase-B result
-didn't reveal it, because the seeded bug doesn't need those grants.
-
-Failed checks, Sonnet:
-
-| Run | Class | What | Caught |
-|---|---|---|---|
-| t2 (Spock) | H3 | `require let P = one_of(...)`: `one_of` must be bound with `let` first | compile |
-| t6 (Spock) | H3 | `any m: Msg { .. }` over an infinite type; must be `any m in self.msgs` | compile |
-| t3, t4 (TLA+) | H2 | an action named `Append` clashes with `Sequences!Append` | parse |
-| t4 (TLA+) | H1/H2 | `\E n` scoping across a `Next` disjunction | parse (same run) |
-| t4 (TLA+) | H4, silent | `UNCHANGED votedFor` where the code writes it (above) | never; audit only |
-
-Both Spock compile errors are Spock-specific rules a newcomer can't guess, and both
-messages said exactly what to write instead; each cost one round.
-
-Checker time on the Sonnet Raft models (same method, `timing-sonnet.json`): Spock 1.70 s,
-1.82 s, 2.38 s; TLC 87.0 s (t3), 45.2 s (t4, the unfaithful model), 42.2 s (t5). t3's TLC
-model is twice as slow as the others for the same state graph, so writing style moves TLC
-time about 2x too.
+On Raft Spock is roughly 20-40x faster for the same state graph; that gap held in the
+reviewer's re-runs. Within one checker, how the agent wrote the model moves the time by
+about 2x (t3's TLC model vs the others), but Spock times also vary 40-50% between sessions
+(the reviewer measured r3 at 1.33-1.55 s), so treat within-checker differences as noise-level.
+Data: `timing.json`, `timing-sonnet.json`; script: `harness/timing.py`.
 
 ## Cost
 
-Opus, 12 trials: 684,736 subagent tokens (Spock 401,789; TLA+ 282,947), about 13 minutes of
-agent time. Sonnet, 6 trials: 313,007 tokens (Spock 176,714; TLA+ 136,293), about 6.5
-minutes. Spock runs read more (SKILL.md, the RFD, example specs), which is the
-~20k-token premium per run. Building the harness, reference models and write-up were extra,
-in the coordinating session.
+Opus, 12 trials: 684,736 subagent tokens (Spock 401,789; TLA+ 282,947). Sonnet, 6 trials:
+313,007 (Spock 176,714; TLA+ 136,293). Spock runs read SKILL.md, the RFD and examples: about
+20k more tokens per run for Opus and 13.5k for Sonnet. Token and tool-call counts come from
+the subagent harness and are not in the repo.
 
-## Deviations and caveats
+## Deviations from the plan
 
-- **n = 3 per arm per system, and a ceiling.** The table can't show a small gap, and with
-  zero modelling errors anywhere it can't show a large one either.
-- **Two models.** Opus on both systems, Sonnet on Raft only. Nothing here speaks to Haiku.
-- **State count as the fidelity check.** It catches a wrong model only when the error
-  changes the reachable state count; a wrong model with the same count would pass.
-- **Asymmetric reference.** Spock runs got `spock skill`, RFD0001 and 130 example specs;
-  TLA+ runs got nothing. That is how each would be used, but it means "as writable as TLA+"
-  is "as writable as TLA+ given its docs".
-- **Specified environment.** SYSTEM.md fixed the bounds, network semantics and invariants.
-  Choosing those is a large part of real modelling and was not tested.
-- **Cross-run leak (system 1).** r1 and r6 (both Spock) each backed up their spec to
-  `/tmp/raft_good.spock`; r6's third check ran r1's file. r6's rounds_A is unaffected (its
-  own first check was clean) and its timing uses its own run-1 snapshot. System 2's prompt
-  forbade writing outside the run directory.
-- **Extra checks.** Several runs spent a check on a self-chosen sanity mutation, and Spock
-  re-checks of an unchanged file were answered from the cache. rounds_A counts only up to
-  the first clean check, so neither affects it; both appear in `runs/*/runs.jsonl`.
-- **TLC version.** tla2tools v1.8.0 release jar, not a nightly.
+- **Coverage audit** was run only after the review, not before writing results. Its outcome
+  is above.
+- **Agent transcripts were not saved.** `reports.md` keeps the report fields the success
+  criterion needs; the check logs are complete and match the experimenter's local copies
+  byte for byte (the reviewer verified this).
+- **Pooling** of Opus over both systems was not pre-registered; the rule holds per cell.
+- **t4's error** is classified S, not H4 (H4 was defined as unassigned or doubly assigned).
+- **Wrapper edit:** after the first 12 trials `check.py` gained `TLC_JAR`/`SPOCK_BIN`
+  environment overrides; the defaults are the paths the trials used.
+- **Prompt change:** Amendment 1 added "write nothing outside the run directory, not even
+  /tmp" for system 2 and the Sonnet batch. The Opus Raft prompts lacked it
+  (`harness/prompt-template-v1.txt`; every rendered prompt is in `prompts/`).
 
-## What this means for Spockular
+## Caveats and confounds
 
-- **Authoring isn't the blocker.** Given `spock skill`, RFD0001 and the corpus, Opus and
-  Sonnet write Spock as reliably as TLA+, in as few or fewer checks. The extra cost is
-  10-20k tokens of reading per run. Spock as Spockular's backend doesn't need a
-  "translate from TLA+" step for agents.
-- **The risk is fidelity, in either language.** The only wrong model in 18 runs checked
-  clean and caught the seeded bug. A seeded bug and a clean check don't prove a faithful
-  model. What would have caught it: comparing the model's behaviors with the code's, which
-  is what Spock's trace validation and generated tests do (run tests from the model against
-  the code). Spockular's loop should keep that step, and an agent's model should not be
-  trusted on "clean plus one seeded bug" alone.
-- **Docs-only controls may hit this ceiling.** An ablation whose control is "agent with
-  Spock docs and no skill" should expect the control to write good models on small
-  systems; skills will have to show their value on larger ones or on fidelity.
-- **Cheap doc fixes for Spock** (agents guessed or tripped on these): match syntax for
-  variants with named fields, which methods `Seq` has, comprehensions take one binder,
-  ranges may have non-constant bounds, `one_of` must be bound with `let` before matching,
-  quantify over a set not an infinite type, and a re-check of an unchanged spec is answered
-  from the cache.
+- **Writes outside the run directory (Opus Raft batch).** r1, r3 and r6 (Spock) all used
+  `/tmp/raft_good.spock`; it ended up holding r3's model, and r6's third check ran r1's file.
+  r4 (TLA+) wrote `/tmp/r4bak.tla`, and one run wrote `/tmp/lib_a.rs`. rounds_A is
+  unaffected (r6's first, own check was clean) and r6's timing uses its own snapshot. Without
+  transcripts nobody can show that runs didn't read each other's directories. Future batches
+  should give each run its own TMPDIR or container.
+- **Asymmetric reference.** Spock runs got `spock skill`, RFD0001 and 130 example specs; TLA+
+  runs got nothing. The corpus was screened only for `raft|requestvote`; it still holds
+  Paxos, Multi-Paxos, voting, Chang-Roberts, a replicated log and a retrying-delivery spec,
+  which are close in structure to both tasks. Nothing was screened for system 2.
+- **Spock's check cache** answers a repeated check instantly; TLC has none. rounds_A doesn't
+  count repeats after the first clean check, so it is unaffected.
+- **The seeded change was readable early:** `.tools/lib_b.rs` and `phase_b.md` sat inside each
+  run directory during phase A. No log shows an agent using them, but without transcripts
+  that can't be ruled out.
+- **The 20-check cap** was only in the prompt; no run came near it.
+- **Fidelity check = state count.** It catches a wrong model only when the error changes the
+  reachable states (or, with the transition count, the edges). The reference models are the
+  experimenter's own; the reviewer read both against the Rust and found no discrepancy, but
+  neither was validated against the code mechanically.
+- **Versions.** TLC: the jar fetched from the tlaplus v1.8.0 release URL reports `TLC2 Version
+  2026.12.06.053005 (rev: ee917f6)`, sha256
+  `28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b`. Spock: built from
+  joshvera/spock `ce67439e9a3a81f7e4326c0ec773253829f7780a` (`spock 0.13.0`), binary sha256
+  `3bafdf4a89a2d245549418a58a3169888bd42c3c682270c75d6d8a577c9dd141`.
 
-## Next experiment, if wanted
+## What this means for Spockular (provisional)
 
-A larger system with an unspecified environment, where the agent picks bounds, network and
-invariants, would test modelling judgement rather than syntax. Score fidelity there by
-comparing each model's behaviors with the code (or a reference) directly, not by state
-count alone.
+- **On small, fully specified systems, writing Spock was not the bottleneck** for Opus or
+  Sonnet given Spock's docs. Whether that holds for larger systems, or when the agent has to
+  choose bounds, environment and invariants itself, is untested.
+- **The risk this pilot did surface is fidelity.** A clean check and a caught seeded bug
+  did not show that t4's model matched the code. Spockular should keep a model-vs-code step
+  (trace validation, or tests generated from the model and run against the code) rather than
+  accept a model on those two signals alone. That this step would have caught t4 is a
+  hypothesis worth one cheap test: run Spock trace validation (or the generated tests) on a
+  Spock port of t4's mistake.
+- **Docs-only controls may hit this ceiling.** An ablation whose control is "agent with Spock
+  docs and no skill" should expect good models on small systems.
+- **Cheap Spock doc fixes** (agents guessed or tripped on these): match syntax for variants
+  with named fields; which methods `Seq` has; comprehensions take one binder; ranges may have
+  non-constant bounds; `one_of` must be bound with `let` before matching; quantify over a set,
+  not an infinite type; a re-check of an unchanged spec is answered from the cache.
+
+## Next, if wanted
+
+1. The cheap test above: does trace validation or a generated test catch t4's mistake?
+2. A larger system where the agent picks bounds, environment and invariants, scored on
+   fidelity directly (model traces replayed against the code), with runs isolated.
 
 ## Files
 
-- `harness/`, `harness2/`: what each agent saw (system 1 and 2), the check wrapper, the
-  phase-B diff, the prompt template.
-- `reference/`: the author's hidden TLA+ reference models.
-- `runs/<id>/`: language, every check with its output and a snapshot of the spec
-  (`runs.jsonl`), and the final phase-A and phase-B specs.
+- `PREREGISTRATION.md`; `reports.md` (agents' reported results).
+- `harness/`, `harness2/`: what each agent saw for system 1 and 2; `harness/setup_runs.py`
+  recreates a batch (run folders and prompts) given a reference directory from
+  `harness/build_spock_ref.sh`; `harness/timing.py` re-times final models.
+- `prompts/`: all 18 prompts as sent. System 2's were regenerated with `setup_runs.py`
+  (not kept at the time); system 1's and the Sonnet batch's regenerate byte for byte.
+- `reference/`: the experimenter's TLA+ reference models.
+- `audit/`: TLC coverage output for the TLA+ finals.
+- `runs/<id>/`: language, every check with output and spec snapshot (`runs.jsonl`), final
+  phase-A and phase-B specs.

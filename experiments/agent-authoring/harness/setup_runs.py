@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Recreate the run directories and prompts for one batch.
 
-usage: setup_runs.py SYSTEM SEED OUT [--per-arm N]
+usage: setup_runs.py SYSTEM SEED OUT [--per-arm N] [--prefix P] [--template FILE]
   SYSTEM  1 (Raft, harness/) or 2 (inbox, harness2/)
   SEED    shuffle seed (system 1 used 20261206, system 2 used 20261207)
   OUT     directory to create run folders and prompt-<run>.txt files in
+  --prefix   run-id prefix (default r for system 1, s for system 2; the Sonnet batch used t)
+  --template prompt template (default harness/prompt-template.txt; the Opus system-1 batch
+             used harness/prompt-template-v1.txt, which lacks the "not even /tmp" rule)
 
 Each run folder gets the agent-visible files (SYSTEM.md, impl/, check, begin-phase-b),
 the hidden .tools/ (check wrapper, phase-B diff and source, language) and an empty .log/.
 TLC and spock paths are set in check.py (TLC_JAR, SPOCK_BIN); edit them for your machine.
-The Spock arm's REF directory is built from a spock checkout: `spock skill > SKILL.md`,
-docs/rfds/RFD0001-spock-language.md, and specs/*.spock minus any file matching
-raft|requestvote.
+The Spock arm's REF directory is built by harness/build_spock_ref.sh; pass its path in
+SPOCK_REF.
 """
 import json, os, random, shutil, sys
 
@@ -20,8 +22,13 @@ system, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
 per_arm = int(sys.argv[sys.argv.index("--per-arm") + 1]) if "--per-arm" in sys.argv else 3
 src = here if system == "1" else os.path.join(os.path.dirname(here), "harness2")
 name = {"1": ("Raft", "raft"), "2": ("Inbox", "inbox")}[system]
-prefix = {"1": "r", "2": "s"}[system]
-ref = os.environ.get("SPOCK_REF", "/home/claude/exp/spock-ref")
+def opt(name, default):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+prefix = opt("--prefix", {"1": "r", "2": "s"}[system])
+template_path = opt("--template", os.path.join(here, "prompt-template.txt"))
+ref = os.environ.get("SPOCK_REF")
+if not ref:
+    sys.exit("set SPOCK_REF to the directory harness/build_spock_ref.sh made")
 
 arms = ["tla"] * per_arm + ["spock"] * per_arm
 random.seed(seed)
@@ -40,7 +47,7 @@ lang_text = {
               "more than one model.",
               f"WS/spec/{name[1]}.spock", " and the reference directory REF named below"),
 }
-template = open(os.path.join(here, "prompt-template.txt")).read()
+template = open(template_path).read()
 os.makedirs(out, exist_ok=True)
 order = []
 for i, lang in enumerate(arms, 1):
