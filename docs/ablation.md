@@ -55,6 +55,60 @@ Keep a skill only if both hold:
 
 One run. No re-tuning against the sampled units.
 
+## Ablation 3: loose-model recovery (invariant mining)
+
+The units above use a correct, checked model, so a skill that adds invariants
+cannot change any outcome: every replayed state is already a model state that
+satisfies the invariants. Invariant mining (M1c) is scored on its own units,
+judged by Spock the same way. Full reasoning: project report "Scoring
+hard-to-test Spockular skills".
+
+Claim: in a check / compare-with-code / improve loop, an agent with the skill
+ends with a spec that kills more implementation mutants than the same loop
+without it, with no more false alarms.
+
+### Units, built before any agent run
+
+- Targets with gold invariants in the testbed pool: paxos, two_phase, inbox,
+  circbuf, kvs. Multi-Paxos is confirmation only.
+- Weaken: delete one `require` conjunct to get a loose model W (operator v1).
+  Operator v2, used only if v1 gives too few units: drop one field write.
+- Keep W only if (a) `spock check` of W with the gold invariants fails, (b) the
+  clean implementation replays green on W, and (c) K_u is non-empty: mutants the
+  reference model kills, W alone does not, and W plus gold invariants does
+  (3a settings: 10 seeds x 10 walks, <= 60 steps, strict + probes).
+- Blind: strip gold invariants, invariant lists, traps derived from the deleted
+  guard, comments naming invariants, and git history.
+- Minimum: 16 units pooled from >= 3 targets, none more than half. Fewer after
+  v2: reject the skill and record the count.
+
+### Arms
+
+Same task prompt, tools and caps in both: "this spec should catch bugs in this
+implementation; check it, compare it with the code, improve it". The skill arm
+adds the mining skill. The control may fix W by restoring the guard; that is a
+legitimate loop outcome the skill must beat.
+
+### Outcomes, judged by Spock
+
+- **Recovered**: the final spec kills at least half of K_u, in a majority of 3 seeds.
+- **False alarm**: any clean-implementation walk or probe fails, or a new
+  invariant fails `spock check` on the reference model.
+- Reported, not deciding: gold implication (`spock check` of W with
+  `!(M) || G`), mutation-backed citation validity (a citation is valid if a
+  frozen mutant inside its line span is killed by that invariant), vacuity, cost.
+
+### Rule
+
+Keep the skill only if it recovers >= 4 more units than the control (with >= 2
+of the gain in each of 2 targets), false alarms <= control + 1, and median cost
+per unit <= 1.5x the control's. Futility: after 8 units, stop if the control
+recovers >= 7 or neither arm recovers any. One run.
+
+Cost: 16-24 units x 2 arms x 3 seeds = 96-144 runs, $290-$2,200 at the estimate
+above; the feasibility count (weaken + filter) needs no agent and runs in 4-10
+Mac hours.
+
 ## Why not the pilot bugs alone
 
 The unit is the bug, not the seed. With 4 bugs per arm, a one-sided Fisher
