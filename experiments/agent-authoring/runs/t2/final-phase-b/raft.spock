@@ -1,0 +1,134 @@
+// Leader election from Raft (impl/src/lib.rs), 3 nodes, terms 0..=2, logs of <= 1 entry.
+
+const N: Int;
+type Id = 0..N;
+type Term = 0..=2;
+
+type Role = | Follower | Candidate | Leader
+
+type Msg =
+    | RequestVote { term: Term, from: Id, llt: Term, lli: 0..=1 }
+    | Vote { term: Term, from: Id, to: Id, granted: Bool }
+
+struct Node {
+    role: Role,
+    term: Term,
+    voted_for: Option<Id>,
+    votes: Set<Id>,
+    log: Seq<Term>,
+}
+
+struct State {
+    nodes: Map<Id, Node>,
+    net: Set<Msg>,                    // every message ever sent (delivery may repeat, reorder, drop)
+    granted: Set<(Id, Term, Id)>,     // ghost: (from, term, to) of every granted Vote sent
+}
+
+fn last_log_term(n: Node) -> Term {
+    if n.log.len() == 0 { 0 } else { n.log[n.log.len() - 1] }
+}
+
+fn observe(n: Node, t: Term) -> Node {
+    if t > n.term {
+        Node { ..n, term: t, role: Follower, voted_for: None, votes: {} }
+    } else { n }
+}
+
+impl State {
+    action init() -> State {
+        State {
+            nodes: { i -> Node { role: Follower, term: 0, voted_for: None, votes: {}, log: [] } for i in 0..N },
+            net: {},
+            granted: {},
+        }
+    }
+
+    action timeout(self, i: Id) -> State {
+        let n = self.nodes[i];
+        require n.term < 2;
+        require n.role != Leader;
+        let t = n.term + 1;
+        let n2 = Node { ..n, term: t, role: Candidate, voted_for: Some(i), votes: {i} };
+        Self {
+            ..self,
+            nodes: self.nodes.update(i, n2),
+            net: self.net | {RequestVote { term: t, from: i, llt: last_log_term(n), lli: n.log.len() }},
+        }
+    }
+
+    action client_append(self, i: Id) -> State {
+        let n = self.nodes[i];
+        require n.role == Leader;
+        require n.log.len() < 1;
+        Self { ..self, nodes: self.nodes.update(i, Node { ..n, log: n.log.push(n.term) }) }
+    }
+
+    action deliver_rv(self, i: Id) -> State {
+        let m = one_of(self.net);
+        require let RequestVote { term, from, llt, lli } = m;
+        require from != i;
+        let n = observe(self.nodes[i], term);
+        let up = llt > last_log_term(n) || (llt == last_log_term(n) && lli >= n.log.len());
+        let g = term == n.term && (n.voted_for == None || n.voted_for == Some(from)) && up;
+        let n2 = if g { Node { ..n, voted_for: Some(from) } } else { n };
+        Self {
+            ..self,
+            nodes: self.nodes.update(i, n2),
+            net: self.net | {Vote { term: n.term, from: i, to: from, granted: g }},
+            granted: if g { self.granted | {(i, n.term, from)} } else { self.granted },
+        }
+    }
+
+    action deliver_vote(self, i: Id) -> State {
+        let m = one_of(self.net);
+        require let Vote { term, from, to, granted } = m;
+        require to == i;
+        let n = observe(self.nodes[i], term);
+        let add = n.role == Candidate && granted;
+        let vs = if add { n.votes | {from} } else { n.votes };
+        let r = if add && 2 * vs.len() > N { Leader } else { n.role };
+        Self { ..self, nodes: self.nodes.update(i, Node { ..n, votes: vs, role: r }) }
+    }
+
+    action next(self) -> State {
+        any i: Id {
+            any { self.timeout(i), self.client_append(i), self.deliver_rv(i), self.deliver_vote(i) }
+        }
+    }
+
+    fn election_safety(self) -> Bool {
+        all a: Id { all b: Id {
+            (a != b && self.nodes[a].role == Leader && self.nodes[b].role == Leader)
+                ==> self.nodes[a].term != self.nodes[b].term
+        } }
+    }
+
+    fn one_vote_per_term(self) -> Bool {
+        all x in self.granted { all y in self.granted {
+            (x.0 == y.0 && x.1 == y.1) ==> x.2 == y.2
+        } }
+    }
+
+    fn votes_backed(self) -> Bool {
+        all c: Id {
+            (self.nodes[c].role != Follower) ==>
+                all n in self.nodes[c].votes {
+                    n == c || (n, self.nodes[c].term, c) in self.granted
+                }
+        }
+    }
+
+    fn leader_majority(self) -> Bool {
+        all c: Id {
+            self.nodes[c].role == Leader ==> 2 * self.nodes[c].votes.len() > N
+        }
+    }
+}
+
+model m {
+    const N = 3;
+    init = State::init;
+    next = State::next;
+    invariants = [State::election_safety, State::one_vote_per_term, State::votes_backed, State::leader_majority];
+    deadlock = false;
+}

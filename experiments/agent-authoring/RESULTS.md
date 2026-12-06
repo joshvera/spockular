@@ -1,11 +1,17 @@
 # Results: can an agent write Spock as well as TLA+?
 
-Run Dec 6 2026 to the plan in `PREREGISTRATION.md` (and its Amendment 1). 12 trials, Claude
-Opus 5.5, fresh context each, 3 per language per system.
+Run Dec 6 2026 to the plan in `PREREGISTRATION.md` (and its Amendment 1). 12 trials with Claude
+Opus 5.5 (3 per language per system), then 6 with Claude Sonnet 5.5 on Raft (Amendment 2),
+fresh context each.
 
 ## Answer
 
-On these two systems, yes. Every Spock run and every TLA+ run wrote a faithful model, got
+Yes for Opus on both systems, and yes for Sonnet on Raft. All 18 runs got a clean check and
+caught the seeded bug; 17 of 18 models were faithful. The one unfaithful model was a Sonnet
+TLA+ run that checked clean anyway (see the Sonnet section), which is the more useful
+finding: a clean check plus a caught seeded bug does not prove the model matches the code.
+
+Opus detail: on these two systems, yes. Every Spock run and every TLA+ run wrote a faithful model, got
 it clean, and caught the seeded bug in its first phase-B check. Spock runs got to a clean
 check in fewer rounds (median 1 against 2), mostly because every TLA+ run's first check
 failed on a syntax or scope error. The pre-registered rule ("Spock's successes at least
@@ -76,10 +82,57 @@ On Raft Spock is 16-44x faster per run (median ~34x). The spread inside Spock (0
 2.27 s) comes from how each agent wrote the model, so writing style matters about 2x.
 Times: `timing.json`; script: `harness/timing.py`.
 
+
+## Sonnet batch (Amendment 2): Raft, 3 runs per language
+
+| | Spock (Sonnet) | TLA+ (Sonnet) |
+|---|---|---|
+| Phase A clean | 3/3 | 3/3 |
+| Seeded bug caught (VotesBacked) | 3/3, 1 check each | 3/3, 1 check each (t3 re-ran once to read the name) |
+| rounds_A per run | 1, 2, 2 | 2, 2, 1 |
+| rounds_A median | 2 | 2 |
+| Failed checks before clean | 2 (both compile errors) | 2 runs (name clashes, scoping) |
+| Final model = reference state count | 3/3 | **2/3** |
+| Tokens per run, mean | 59k | 45k |
+| Agent wall time per run, median | 34 s | 79 s |
+
+Run ids `t1`-`t6` (`order3.json`). The pre-registered rule is met (Spock 3/3 successes,
+median rounds 2 vs 2), so on this system Sonnet writes Spock as well as TLA+ too.
+
+**The one wrong model was TLA+ (t4).** It checked clean and caught the seeded bug, but has
+341,421 states instead of 326,997. Its `HandleV` ends with `UNCHANGED <<votedFor, log,
+msgs>>`, but the code's `observe_term` resets `voted_for` when a Vote carries a higher term.
+Adding that one update gives exactly 326,997 states. The effect: a node that moves to a
+newer term on a Vote still thinks it voted, so the model refuses votes the code grants, and
+a bug that needs those grants would be missed. Neither TLC nor Specular's CFA `vav` check
+would flag this: every variable is assigned or UNCHANGED, just wrongly. Only comparing
+with the reference state count found it. Spock would not have stopped it either; an agent
+can leave a field out of `Self { ..self, ... }` the same way. A run's own phase-B result
+didn't reveal it, because the seeded bug doesn't need those grants.
+
+Failed checks, Sonnet:
+
+| Run | Class | What | Caught |
+|---|---|---|---|
+| t2 (Spock) | H3 | `require let P = one_of(...)`: `one_of` must be bound with `let` first | compile |
+| t6 (Spock) | H3 | `any m: Msg { .. }` over an infinite type; must be `any m in self.msgs` | compile |
+| t3, t4 (TLA+) | H2 | an action named `Append` clashes with `Sequences!Append` | parse |
+| t4 (TLA+) | H1/H2 | `\E n` scoping across a `Next` disjunction | parse (same run) |
+| t4 (TLA+) | H4, silent | `UNCHANGED votedFor` where the code writes it (above) | never; audit only |
+
+Both Spock compile errors are Spock-specific rules a newcomer can't guess, and both
+messages said exactly what to write instead; each cost one round.
+
+Checker time on the Sonnet Raft models (same method, `timing-sonnet.json`): Spock 1.70 s,
+1.82 s, 2.38 s; TLC 87.0 s (t3), 45.2 s (t4, the unfaithful model), 42.2 s (t5). t3's TLC
+model is twice as slow as the others for the same state graph, so writing style moves TLC
+time about 2x too.
+
 ## Cost
 
-All 12 trials: 684,736 subagent tokens (Spock 401,789; TLA+ 282,947), about 13 minutes of
-agent time in total. Spock runs read more (SKILL.md, the RFD, example specs), which is the
+Opus, 12 trials: 684,736 subagent tokens (Spock 401,789; TLA+ 282,947), about 13 minutes of
+agent time. Sonnet, 6 trials: 313,007 tokens (Spock 176,714; TLA+ 136,293), about 6.5
+minutes. Spock runs read more (SKILL.md, the RFD, example specs), which is the
 ~20k-token premium per run. Building the harness, reference models and write-up were extra,
 in the coordinating session.
 
@@ -87,8 +140,9 @@ in the coordinating session.
 
 - **n = 3 per arm per system, and a ceiling.** The table can't show a small gap, and with
   zero modelling errors anywhere it can't show a large one either.
-- **One model, Opus.** Specular reported Sonnet doing far worse on TLA+; nothing here
-  speaks to Sonnet or Haiku on either language.
+- **Two models.** Opus on both systems, Sonnet on Raft only. Nothing here speaks to Haiku.
+- **State count as the fidelity check.** It catches a wrong model only when the error
+  changes the reachable state count; a wrong model with the same count would pass.
 - **Asymmetric reference.** Spock runs got `spock skill`, RFD0001 and 130 example specs;
   TLA+ runs got nothing. That is how each would be used, but it means "as writable as TLA+"
   is "as writable as TLA+ given its docs".
@@ -103,12 +157,33 @@ in the coordinating session.
   the first clean check, so neither affects it; both appear in `runs/*/runs.jsonl`.
 - **TLC version.** tla2tools v1.8.0 release jar, not a nightly.
 
+## What this means for Spockular
+
+- **Authoring isn't the blocker.** Given `spock skill`, RFD0001 and the corpus, Opus and
+  Sonnet write Spock as reliably as TLA+, in as few or fewer checks. The extra cost is
+  10-20k tokens of reading per run. Spock as Spockular's backend doesn't need a
+  "translate from TLA+" step for agents.
+- **The risk is fidelity, in either language.** The only wrong model in 18 runs checked
+  clean and caught the seeded bug. A seeded bug and a clean check don't prove a faithful
+  model. What would have caught it: comparing the model's behaviors with the code's, which
+  is what Spock's trace validation and generated tests do (run tests from the model against
+  the code). Spockular's loop should keep that step, and an agent's model should not be
+  trusted on "clean plus one seeded bug" alone.
+- **Docs-only controls may hit this ceiling.** An ablation whose control is "agent with
+  Spock docs and no skill" should expect the control to write good models on small
+  systems; skills will have to show their value on larger ones or on fidelity.
+- **Cheap doc fixes for Spock** (agents guessed or tripped on these): match syntax for
+  variants with named fields, which methods `Seq` has, comprehensions take one binder,
+  ranges may have non-constant bounds, `one_of` must be bound with `let` before matching,
+  quantify over a set not an infinite type, and a re-check of an unchanged spec is answered
+  from the cache.
+
 ## Next experiment, if wanted
 
-The cheap way past the ceiling is to run the same harness with Sonnet (and Haiku), still
-3 per arm, about 0.6M tokens per batch. After that, a larger system with an unspecified
-environment (agent picks bounds and network) would test modelling judgement rather than
-syntax.
+A larger system with an unspecified environment, where the agent picks bounds, network and
+invariants, would test modelling judgement rather than syntax. Score fidelity there by
+comparing each model's behaviors with the code (or a reference) directly, not by state
+count alone.
 
 ## Files
 
