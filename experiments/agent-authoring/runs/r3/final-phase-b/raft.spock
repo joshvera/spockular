@@ -1,0 +1,173 @@
+// Raft leader election without log replication, as impl/src/lib.rs implements it.
+//
+// The network may delay, reorder, duplicate or drop any message, so it is the set of
+// every message ever sent: any sent message may be handled at any time, any number of
+// times, or never. A RequestVote is a broadcast (any node may handle it); a Vote is
+// handled only by its `to` (handle ignores it elsewhere).
+
+const N: Int;
+
+type NodeId = 0..N;
+
+// timeout() is only called below term 2, so terms stay in 0..=2.
+type Term = 0..=2;
+
+type Role = | Follower | Candidate | Leader
+
+struct RequestVote { term: Term, from: NodeId, last_log_term: Term, last_log_index: 0..=1 }
+
+struct Vote { term: Term, from: NodeId, to: NodeId, granted: Bool }
+
+struct Node {
+    role: Role,
+    term: Term,
+    voted_for: Option<NodeId>,
+    votes: Set<NodeId>,
+    // The term of each log entry, oldest first.
+    log: Seq<Term>,
+}
+
+struct State {
+    nodes: Map<NodeId, Node>,
+    request_votes: Set<RequestVote>,
+    vote_msgs: Set<Vote>,
+}
+
+fn last_log_term(n: Node) -> Int {
+    if n.log.len() == 0 { 0 } else { n.log[n.log.len() - 1] }
+}
+
+fn observe_term(n: Node, term: Int) -> Node {
+    if term > n.term {
+        Node { ..n, term: term, role: Follower, voted_for: None, votes: {} }
+    } else {
+        n
+    }
+}
+
+impl State {
+    action init() -> State {
+        State {
+            nodes: { i -> Node { role: Follower, term: 0, voted_for: None, votes: {}, log: [] } for i: NodeId },
+            request_votes: {},
+            vote_msgs: {},
+        }
+    }
+
+    // Node::timeout. A leader's timeout returns nothing and changes nothing (a stutter).
+    action timeout(self, i: NodeId) -> State {
+        let n = self.nodes[i];
+        require n.term < 2;
+        require n.role != Leader;
+        let t = n.term + 1;
+        let n2 = Node { ..n, term: t, role: Candidate, voted_for: Some(i), votes: {i} };
+        let m = RequestVote {
+            term: t,
+            from: i,
+            last_log_term: last_log_term(n2),
+            last_log_index: n2.log.len(),
+        };
+        Self { ..self, nodes: self.nodes.update(i, n2), request_votes: self.request_votes | {m} }
+    }
+
+    // Node::client_append. Only a leader changes; otherwise it is a stutter.
+    action client_append(self, i: NodeId) -> State {
+        let n = self.nodes[i];
+        require n.log.len() < 1;
+        require n.role == Leader;
+        Self { ..self, nodes: self.nodes.update(i, Node { ..n, log: n.log.push(n.term) }) }
+    }
+
+    // Node::handle(RequestVote) at node i. Its own RequestVote is a stutter.
+    action handle_request_vote(self, i: NodeId) -> State {
+        any m in self.request_votes {
+            require m.from != i;
+            let n1 = observe_term(self.nodes[i], m.term);
+            let up_to_date = m.last_log_term > last_log_term(n1)
+                || (m.last_log_term == last_log_term(n1) && m.last_log_index >= n1.log.len());
+            let granted = m.term == n1.term
+                && (n1.voted_for == None || n1.voted_for == Some(m.from))
+                && up_to_date;
+            let n2 = if granted { Node { ..n1, voted_for: Some(m.from) } } else { n1 };
+            let reply = Vote { term: n1.term, from: i, to: m.from, granted: granted };
+            Self {
+                ..self,
+                nodes: self.nodes.update(i, n2),
+                vote_msgs: self.vote_msgs | {reply},
+            }
+        }
+    }
+
+    // Node::handle(Vote) at its addressee i.
+    action handle_vote(self, i: NodeId) -> State {
+        any m in self.vote_msgs {
+            require m.to == i;
+            let n1 = observe_term(self.nodes[i], m.term);
+            let n2 = if n1.role == Candidate && m.granted {
+                let vs = n1.votes | {m.from};
+                Node { ..n1, votes: vs, role: if 2 * vs.len() > N { Leader } else { Candidate } }
+            } else {
+                n1
+            };
+            Self { ..self, nodes: self.nodes.update(i, n2) }
+        }
+    }
+
+    action next(self) -> State {
+        any i: NodeId {
+            any {
+                self.timeout(i),
+                self.client_append(i),
+                self.handle_request_vote(i),
+                self.handle_vote(i),
+            }
+        }
+    }
+
+    // 1. No two different nodes are both Leader in the same term.
+    fn election_safety(self) -> Bool {
+        all i: NodeId, j: NodeId {
+            (i != j && self.nodes[i].role == Leader && self.nodes[j].role == Leader)
+                ==> self.nodes[i].term != self.nodes[j].term
+        }
+    }
+
+    // 2. No node has sent a granted Vote to two different candidates in one term.
+    fn one_vote_per_term(self) -> Bool {
+        all a in self.vote_msgs, b in self.vote_msgs {
+            (a.granted && b.granted && a.from == b.from && a.term == b.term) ==> a.to == b.to
+        }
+    }
+
+    // 3. Every other member of a candidate's or leader's votes sent it a granted Vote.
+    fn votes_backed(self) -> Bool {
+        all c: NodeId {
+            (self.nodes[c].role == Candidate || self.nodes[c].role == Leader)
+                ==> all n in self.nodes[c].votes {
+                    n != c
+                        ==> Vote { term: self.nodes[c].term, from: n, to: c, granted: true }
+                            in self.vote_msgs
+                }
+        }
+    }
+
+    // 4. A leader's votes are a strict majority.
+    fn leader_majority(self) -> Bool {
+        all c: NodeId {
+            self.nodes[c].role == Leader ==> 2 * self.nodes[c].votes.len() > N
+        }
+    }
+}
+
+model three_nodes {
+    const N = 3;
+    init = State::init;
+    next = State::next;
+    invariants = [
+        State::election_safety,
+        State::one_vote_per_term,
+        State::votes_backed,
+        State::leader_majority,
+    ];
+    deadlock = false;
+}

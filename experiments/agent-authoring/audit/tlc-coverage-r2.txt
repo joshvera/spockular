@@ -1,0 +1,18 @@
+Progress(11) at 2026-12-06 21:54:42: 268,423 states generated (268,423 s/min), 48,368 distinct states found (48,368 ds/min), 25,401 states left on queue.
+<msgs line 9, col 45 to line 9, col 48 of module Raft>: 103311
+<term line 9, col 17 to line 9, col 20 of module Raft>: 26
+<role line 9, col 11 to line 9, col 14 of module Raft>: 22
+<votedFor line 9, col 23 to line 9, col 30 of module Raft>: 34
+<log line 9, col 40 to line 9, col 42 of module Raft>: 13
+<votes line 9, col 33 to line 9, col 37 of module Raft>: 40
+<Init line 16, col 1 to line 16, col 4 of module Raft>: 1:1
+<Timeout line 25, col 1 to line 25, col 10 of module Raft>: 1736:38595
+<ClientAppend line 37, col 1 to line 37, col 15 of module Raft>: 80159:103608
+<Next line 78, col 1 to line 78, col 4 of module Raft (80 6 80 77)>: 245101:4916628
+<TypeOK line 84, col 1 to line 84, col 6 of module Raft>
+<ElectionSafety line 88, col 1 to line 88, col 14 of module Raft>
+<OneVotePerTerm line 91, col 1 to line 91, col 14 of module Raft>
+<VotesBacked line 96, col 1 to line 96, col 11 of module Raft>
+<LeaderMajority line 101, col 1 to line 101, col 14 of module Raft>
+5058832 states generated, 326997 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.

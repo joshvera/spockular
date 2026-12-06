@@ -1,0 +1,142 @@
+const N: Int;
+type Node = 0..N;
+type Term = 0..=2;
+
+type Role = | Follower | Candidate | Leader
+
+type Msg =
+    | RequestVote { term: Term, from: Node, llt: Term, lli: Int }
+    | Vote { term: Term, from: Node, to: Node, granted: Bool }
+
+struct NodeState {
+    role: Role,
+    term: Term,
+    voted_for: Option<Node>,
+    votes: Set<Node>,
+    log: Seq<Term>,
+}
+
+struct State {
+    nodes: Map<Node, NodeState>,
+    msgs: Set<Msg>,
+}
+
+fn last_log_term(s: NodeState) -> Term {
+    if s.log.len() == 0 { 0 } else { s.log[s.log.len() - 1] }
+}
+
+impl State {
+    action init() -> State {
+        let e: Seq<Term> = [];
+        State {
+            nodes: { n -> NodeState { role: Follower, term: 0, voted_for: None, votes: {}, log: e } for n: Node },
+            msgs: {},
+        }
+    }
+
+    action timeout(self, n: Node) -> State {
+        let s = self.nodes[n];
+        require s.role != Leader;
+        require s.term < 2;
+        let t = s.term + 1;
+        let ns = NodeState { ..s, term: t, role: Candidate, voted_for: Some(n), votes: {n} };
+        Self {
+            nodes: self.nodes.update(n, ns),
+            msgs: self.msgs | {RequestVote { term: t, from: n, llt: last_log_term(s), lli: s.log.len() }},
+        }
+    }
+
+    action client_append(self, n: Node) -> State {
+        let s = self.nodes[n];
+        require s.role == Leader;
+        require s.log.len() < 1;
+        Self { ..self, nodes: self.nodes.update(n, NodeState { ..s, log: s.log.push(s.term) }) }
+    }
+
+    action recv_rv(self, n: Node, m: Msg) -> State {
+        require m in self.msgs;
+        require let RequestVote { term, from, llt, lli } = m;
+        require from != n;
+        let s = self.nodes[n];
+        let obs = term > s.term;
+        let t = if obs { term } else { s.term };
+        let role = if obs { Follower } else { s.role };
+        let vf = if obs { None } else { s.voted_for };
+        let votes = if obs { {} } else { s.votes };
+        let up = llt > last_log_term(s) || (llt == last_log_term(s) && lli >= s.log.len());
+        let can = match vf { None => true, Some(v) => v == from };
+        let granted = term == t && can && up;
+        let vf2 = if granted { Some(from) } else { vf };
+        let ns = NodeState { ..s, term: t, role: role, voted_for: vf2, votes: votes };
+        Self {
+            nodes: self.nodes.update(n, ns),
+            msgs: self.msgs | {Vote { term: t, from: n, to: from, granted: granted }},
+        }
+    }
+
+    action recv_vote(self, n: Node, m: Msg) -> State {
+        require m in self.msgs;
+        require let Vote { term, from, to, granted } = m;
+        require to == n;
+        let s = self.nodes[n];
+        let obs = term > s.term;
+        let t = if obs { term } else { s.term };
+        let role = if obs { Follower } else { s.role };
+        let vf = if obs { None } else { s.voted_for };
+        let votes = if obs { {} } else { s.votes };
+        let count = role == Candidate && granted;
+        let votes2 = if count { votes | {from} } else { votes };
+        let role2 = if count && 2 * votes2.len() > N { Leader } else { role };
+        Self { ..self, nodes: self.nodes.update(n, NodeState { ..s, term: t, role: role2, voted_for: vf, votes: votes2 }) }
+    }
+
+    action next(self) -> State {
+        any n: Node {
+            any {
+                self.timeout(n),
+                self.client_append(n),
+                any m in self.msgs { any { self.recv_rv(n, m), self.recv_vote(n, m) } },
+            }
+        }
+    }
+
+    fn election_safety(self) -> Bool {
+        all a: Node { all b: Node {
+            (a != b && self.nodes[a].role == Leader && self.nodes[b].role == Leader)
+                ==> self.nodes[a].term != self.nodes[b].term
+        } }
+    }
+
+    fn one_vote_per_term(self) -> Bool {
+        all m1 in self.msgs { all m2 in self.msgs {
+            match m1 {
+                Vote { term: t1, from: f1, to: c1, granted: g1 } => match m2 {
+                    Vote { term: t2, from: f2, to: c2, granted: g2 } =>
+                        (g1 && g2 && f1 == f2 && t1 == t2) ==> c1 == c2,
+                    _ => true,
+                },
+                _ => true,
+            }
+        } }
+    }
+
+    fn votes_backed(self) -> Bool {
+        all c: Node { all n: Node {
+            (self.nodes[c].role != Follower && n != c && n in self.nodes[c].votes)
+                ==> (Vote { term: self.nodes[c].term, from: n, to: c, granted: true } in self.msgs)
+        } }
+    }
+
+    fn leader_majority(self) -> Bool {
+        all c: Node {
+            self.nodes[c].role == Leader ==> 2 * self.nodes[c].votes.len() > N
+        }
+    }
+}
+
+model m {
+    const N = 3;
+    init = State::init;
+    next = State::next;
+    invariants = [State::election_safety, State::one_vote_per_term, State::votes_backed, State::leader_majority];
+}

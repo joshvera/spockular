@@ -1,0 +1,26 @@
+[
+ {
+  "run": "t1",
+  "lang": "spock"
+ },
+ {
+  "run": "t2",
+  "lang": "spock"
+ },
+ {
+  "run": "t3",
+  "lang": "tla"
+ },
+ {
+  "run": "t4",
+  "lang": "tla"
+ },
+ {
+  "run": "t5",
+  "lang": "tla"
+ },
+ {
+  "run": "t6",
+  "lang": "spock"
+ }
+]
