@@ -1,0 +1,180 @@
+// Raft leader election without log replication, as impl/src/lib.rs implements it.
+// The network keeps every message ever sent: a message may be delivered any number of
+// times, in any order, or never, which models delay, reordering, duplication and loss.
+
+const N: Int;
+const MAX_TERM: Int;
+const MAX_LOG: Int;
+
+type Node = 0..N;
+
+type Role = | Follower | Candidate | Leader
+
+type Msg =
+    | RequestVote { term: Int, from: Node, last_log_term: Int, last_log_index: Int }
+    | Vote { term: Int, from: Node, to: Node, granted: Bool }
+
+struct NodeState {
+    role: Role,
+    term: 0..=MAX_TERM,
+    voted_for: Option<Node>,
+    votes: Set<Node>,
+    log: Seq<Int>,
+}
+
+struct State {
+    nodes: Map<Node, NodeState>,
+    // Every message ever sent.
+    msgs: Set<Msg>,
+}
+
+fn last_log_term(n: NodeState) -> Int {
+    if n.log.len() == 0 { 0 } else { n.log[n.log.len() - 1] }
+}
+
+// Node::observe_term.
+fn observe_term(n: NodeState, term: Int) -> NodeState {
+    if term > n.term {
+        NodeState { ..n, term: term, role: Follower, voted_for: None, votes: {} }
+    } else {
+        n
+    }
+}
+
+impl State {
+    action init() -> State {
+        State {
+            nodes: {
+                i -> NodeState { role: Follower, term: 0, voted_for: None, votes: {}, log: [] }
+                for i: Node
+            },
+            msgs: {},
+        }
+    }
+
+    // Node::timeout, called only while term < MAX_TERM.
+    action timeout(self, i: Node) -> State {
+        let n = self.nodes[i];
+        require n.term < MAX_TERM;
+        if n.role == Leader {
+            self
+        } else {
+            let n2 = NodeState {
+                ..n,
+                term: n.term + 1,
+                role: Candidate,
+                voted_for: Some(i),
+                votes: {i},
+            };
+            let m = RequestVote {
+                term: n2.term,
+                from: i,
+                last_log_term: last_log_term(n2),
+                last_log_index: n2.log.len(),
+            };
+            Self { ..self, nodes: self.nodes.update(i, n2), msgs: self.msgs | {m} }
+        }
+    }
+
+    // Node::client_append, called only while the log has fewer than MAX_LOG entries.
+    action client_append(self, i: Node) -> State {
+        let n = self.nodes[i];
+        require n.log.len() < MAX_LOG;
+        if n.role != Leader {
+            self
+        } else {
+            Self { ..self, nodes: self.nodes.update(i, NodeState { ..n, log: n.log.push(n.term) }) }
+        }
+    }
+
+    // Node::handle(msg) on node i, for a message sent earlier.
+    action handle(self, i: Node) -> State {
+        let msg = one_of(self.msgs);
+        let n = self.nodes[i];
+        match msg {
+            RequestVote { term, from, last_log_term: llt, last_log_index: lli } => {
+                if from == i {
+                    self
+                } else {
+                    let o = observe_term(n, term);
+                    let up_to_date = llt > last_log_term(o)
+                        || (llt == last_log_term(o) && lli >= o.log.len());
+                    let granted = term == o.term
+                        && (match o.voted_for { None => true, Some(v) => v == from })
+                        && up_to_date;
+                    let o2 = if granted { NodeState { ..o, voted_for: Some(from) } } else { o };
+                    let reply = Vote { term: o2.term, from: i, to: from, granted: granted };
+                    Self { ..self, nodes: self.nodes.update(i, o2), msgs: self.msgs | {reply} }
+                }
+            },
+            Vote { term, from, to, granted } => {
+                if to != i {
+                    self
+                } else {
+                    let o = observe_term(n, term);
+                    if o.role == Candidate && term == o.term && granted {
+                        let votes = o.votes | {from};
+                        let role = if 2 * votes.len() > N { Leader } else { o.role };
+                        Self { ..self, nodes: self.nodes.update(i, NodeState { ..o, votes, role }) }
+                    } else {
+                        Self { ..self, nodes: self.nodes.update(i, o) }
+                    }
+                }
+            },
+        }
+    }
+
+    action next(self) -> State {
+        any i: Node {
+            any { self.timeout(i), self.client_append(i), self.handle(i) }
+        }
+    }
+
+    fn election_safety(self) -> Bool {
+        all a: Node, b: Node {
+            (a != b && self.nodes[a].role == Leader && self.nodes[b].role == Leader)
+                ==> self.nodes[a].term != self.nodes[b].term
+        }
+    }
+
+    fn one_vote_per_term(self) -> Bool {
+        all m1 in self.msgs, m2 in self.msgs {
+            match (m1, m2) {
+                (Vote { term: t1, from: f1, to: c1, granted: g1 },
+                 Vote { term: t2, from: f2, to: c2, granted: g2 }) =>
+                    (g1 && g2 && f1 == f2 && t1 == t2) ==> c1 == c2,
+                _ => true,
+            }
+        }
+    }
+
+    fn votes_backed(self) -> Bool {
+        all c: Node {
+            let nc = self.nodes[c];
+            (nc.role == Candidate || nc.role == Leader) ==> all v in nc.votes {
+                v != c ==> Vote { term: nc.term, from: v, to: c, granted: true } in self.msgs
+            }
+        }
+    }
+
+    fn leader_majority(self) -> Bool {
+        all c: Node {
+            self.nodes[c].role == Leader ==> 2 * self.nodes[c].votes.len() > N
+        }
+    }
+}
+
+model raft {
+    const N = 3;
+    const MAX_TERM = 2;
+    const MAX_LOG = 1;
+    init = State::init;
+    next = State::next;
+    invariants = [
+        State::election_safety,
+        State::one_vote_per_term,
+        State::votes_backed,
+        State::leader_majority,
+    ];
+    deadlock = false;
+}

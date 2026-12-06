@@ -1,0 +1,121 @@
+// At-least-once inbox with a dedup ring (impl/src/lib.rs).
+
+const RING: Int;
+const AHEAD: Int;
+const MAX_MSGS: Int;
+
+struct State {
+    // Broker
+    next_id: 0..=MAX_MSGS,
+    unacked: Set<Int>,
+    // Consumer
+    handled: Seq<Option<Int>>,
+    slot: 0..RING,
+    effects: Seq<Int>,
+    // Network: every ack ever sent. The network may duplicate, delay, reorder or drop
+    // acks, so a sent ack can be delivered any number of times (including never).
+    acks: Set<Int>,
+}
+
+fn low_water(unacked: Set<Int>, next_id: Int) -> Int {
+    if unacked.len() == 0 { next_id } else { unacked.min() }
+}
+
+fn seen(handled: Seq<Option<Int>>, id: Int) -> Bool {
+    any i in 0..RING { handled[i] == Some(id) }
+}
+
+fn handle_one(s: State, id: Int) -> State {
+    if seen(s.handled, id) {
+        State { ..s, acks: s.acks | {id} }
+    } else {
+        State {
+            ..s,
+            effects: s.effects.push(id),
+            handled: s.handled.update(s.slot, Some(id)),
+            slot: (s.slot + 1) % RING,
+            acks: s.acks | {id},
+        }
+    }
+}
+
+fn last_n(s: Seq<Int>, n: Int) -> Set<Int> {
+    { s[i] for i in (s.len() - n)..s.len() }
+}
+
+impl State {
+    action init() -> State {
+        State {
+            next_id: 0,
+            unacked: {},
+            handled: [None, None, None],
+            slot: 0,
+            effects: [],
+            acks: {},
+        }
+    }
+
+    action publish(self) -> State {
+        require self.next_id < MAX_MSGS;
+        require !(self.next_id >= low_water(self.unacked, self.next_id) + AHEAD);
+        Self { ..self, next_id: self.next_id + 1, unacked: self.unacked | {self.next_id} }
+    }
+
+    action deliver1(self) -> State {
+        let a = one_of(self.unacked);
+        handle_one(self, a)
+    }
+
+    action deliver2(self) -> State {
+        let a = one_of(self.unacked);
+        let b = one_of(self.unacked - {a});
+        handle_one(handle_one(self, a), b)
+    }
+
+    action on_ack(self) -> State {
+        let id = one_of(self.acks);
+        Self { ..self, unacked: self.unacked - {id} }
+    }
+
+    action next(self) -> State {
+        any { self.publish(), self.deliver1(), self.deliver2(), self.on_ack() }
+    }
+
+    fn no_duplicate_effects(self) -> Bool {
+        all i in 0..self.effects.len() {
+            all j in 0..self.effects.len() { i != j ==> self.effects[i] != self.effects[j] }
+        }
+    }
+
+    fn acked_were_applied(self) -> Bool {
+        all id in 0..self.next_id {
+            !(id in self.unacked) ==> any i in 0..self.effects.len() { self.effects[i] == id }
+        }
+    }
+
+    fn ring_is_recent(self) -> Bool {
+        let k = if self.effects.len() < RING { self.effects.len() } else { RING };
+        { self.handled[i] for i in 0..RING if self.handled[i] != None }
+            == { Some(v) for v in last_n(self.effects, k) }
+    }
+
+    fn publish_window(self) -> Bool {
+        (all id in self.unacked { id < self.next_id })
+            && self.next_id <= low_water(self.unacked, self.next_id) + AHEAD
+    }
+}
+
+model inbox {
+    const RING = 3;
+    const AHEAD = 2;
+    const MAX_MSGS = 5;
+    init = State::init;
+    next = State::next;
+    invariants = [
+        State::no_duplicate_effects,
+        State::acked_were_applied,
+        State::ring_is_recent,
+        State::publish_window,
+    ];
+    deadlock = false;
+}

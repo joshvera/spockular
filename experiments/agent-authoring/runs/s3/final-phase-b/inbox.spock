@@ -1,0 +1,136 @@
+// At-least-once inbox with a dedup ring (impl/src/lib.rs).
+
+const RING: Int = 3;
+const AHEAD: Int = 2;
+const MAX_MSGS: Int = 5;
+
+type Id = 0..MAX_MSGS;
+
+struct State {
+    // Broker
+    next_id: 0..=MAX_MSGS,
+    unacked: Set<Id>,
+    // Consumer
+    handled: Seq<Option<Id>>,
+    slot: 0..RING,
+    effects: Seq<Id>,
+    // Network: acks ever sent. The network may delay, reorder, duplicate or drop them,
+    // so any ack once sent may be delivered any number of times, at any later point.
+    sent: Set<Id>,
+}
+
+impl State {
+    action init() -> State {
+        State {
+            next_id: 0,
+            unacked: {},
+            handled: [None, None, None],
+            slot: 0,
+            effects: [],
+            sent: {},
+        }
+    }
+
+    fn low_water(self) -> Int {
+        if self.unacked.len() == 0 { self.next_id } else { self.unacked.min() }
+    }
+
+    // Broker::publish, called only while next_id < 5. Returns None (no change) when the
+    // window is full; that is a stutter, so it is modelled as no step.
+    action publish(self) -> State {
+        require self.next_id < MAX_MSGS;
+        require !(self.next_id >= self.low_water() + AHEAD);
+        Self { ..self, next_id: self.next_id + 1, unacked: self.unacked | {self.next_id} }
+    }
+
+    fn seen(self, id: Int) -> Bool {
+        any i in 0..(RING - 1) { self.handled[i] == Some(id) }
+    }
+
+    // One iteration of the loop in Consumer::handle_batch; the id is acked either way.
+    fn handle_one(self, id: Int) -> State {
+        if self.seen(id) {
+            Self { ..self, sent: self.sent | {id} }
+        } else {
+            Self {
+                ..self,
+                effects: self.effects.push(id),
+                handled: self.handled.update(self.slot, Some(id)),
+                slot: (self.slot + 1) % RING,
+                sent: self.sent | {id},
+            }
+        }
+    }
+
+    // broker.deliver(ids) accepted, then consumer.handle_batch(&ids), acks sent.
+    action deliver1(self, a: Id) -> State {
+        require a in self.unacked;
+        self.handle_one(a)
+    }
+
+    action deliver2(self, a: Id, b: Id) -> State {
+        require a != b;
+        require a in self.unacked && b in self.unacked;
+        self.handle_one(a).handle_one(b)
+    }
+
+    // Broker::on_ack for an ack sent earlier.
+    action on_ack(self, id: Id) -> State {
+        require id in self.sent;
+        Self { ..self, unacked: self.unacked - {id} }
+    }
+
+    action next(self) -> State {
+        any {
+            self.publish(),
+            any a: Id { self.deliver1(a) },
+            any a: Id, b: Id { self.deliver2(a, b) },
+            any id: Id { self.on_ack(id) },
+        }
+    }
+
+    // 1. No id appears twice in effects.
+    fn no_duplicate_effects(self) -> Bool {
+        all i in 0..self.effects.len() {
+            all j in 0..self.effects.len() {
+                i == j || self.effects[i] != self.effects[j]
+            }
+        }
+    }
+
+    fn in_effects(self, id: Int) -> Bool {
+        any i in 0..self.effects.len() { self.effects[i] == id }
+    }
+
+    // 2. Every published id no longer unacked is in effects.
+    fn acked_were_applied(self) -> Bool {
+        all id in 0..self.next_id { id in self.unacked || self.in_effects(id) }
+    }
+
+    // 3. Ring holds exactly the last min(RING, len) effects.
+    fn ring_is_recent(self) -> Bool {
+        let n = self.effects.len();
+        let k = if n < RING { n } else { RING };
+        let ringvals = { x for x in 0..MAX_MSGS if any i in 0..RING { self.handled[i] == Some(x) } };
+        let recent = { self.effects[i] for i in (n - k)..n };
+        ringvals == recent
+    }
+
+    // 4. Publish window.
+    fn publish_window(self) -> Bool {
+        (all id in self.unacked { id < self.next_id })
+            && self.next_id <= self.low_water() + AHEAD
+    }
+}
+
+model inbox {
+    init = State::init;
+    next = State::next;
+    invariants = [
+        State::no_duplicate_effects,
+        State::acked_were_applied,
+        State::ring_is_recent,
+        State::publish_window,
+    ];
+    deadlock = false;
+}
