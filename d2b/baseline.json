@@ -1,0 +1,78 @@
+{
+ "excluded": {
+  "unviable_or_not_run": 44,
+  "no_kill": 9,
+  "walk_only": 2
+ },
+ "no_reach": 0,
+ "results": [
+  {
+   "compare": "name_match vs default",
+   "units": 221,
+   "wins": 43,
+   "losses": 3,
+   "ties": 175,
+   "sign_p": 0.0,
+   "median_rank_gain": 0,
+   "mean_first_kill": [
+    2.09,
+    2.58
+   ],
+   "mean_apfd": [
+    0.936,
+    0.92
+   ],
+   "first_goal_kills": [
+    178,
+    151
+   ],
+   "per_target_win_loss_tie": {
+    "abp": [
+     1,
+     2,
+     21
+    ],
+    "circbuf": [
+     9,
+     0,
+     18
+    ],
+    "inbox": [
+     0,
+     0,
+     35
+    ],
+    "kvs": [
+     8,
+     0,
+     20
+    ],
+    "memref": [
+     3,
+     0,
+     14
+    ],
+    "paxos": [
+     12,
+     0,
+     17
+    ],
+    "ring": [
+     9,
+     1,
+     21
+    ],
+    "two_phase": [
+     1,
+     0,
+     15
+    ],
+    "unrelated": [
+     0,
+     0,
+     14
+    ]
+   }
+  }
+ ]
+}
