@@ -51,6 +51,9 @@ any scoring (the full table and reasons are in the project report
    bundles the ideas rejected as "Spock already does this" into the workflow
    an agent actually needs. It is scored as a whole build against the frozen
    mutant sets, with only Spock's docs as the control (ablation.md, Ablation 3).
+   It is written as five chained skills (spec, cases, drive, trace, reflect)
+   but tested as one bundle; leave-one-out on the stages runs only if the
+   bundle wins.
 
 ## Guidance (unevidenced)
 
@@ -74,7 +77,7 @@ can be adopted for taste later, labelled unevidenced.
 | 0 | Repo, license, roadmap, ablation design | This document merged |
 | 1 | Harness: run an agent arm on one mutant unit, judge "found" by Spock replay | One unit runs end to end in both arms; verdict comes from Spock, not the agent |
 | 2 | Unit sampler over the frozen testbed mutant sets, with recorded seed | Same seed gives the same units |
-| 2b | Costing run: 4 units, both arms, 1 seed; record tokens and plan-usage share | Projected cost of the full 144 runs is written down before milestone 3 starts |
+| 2b | Stage 0 screens for all three ablations (20 runs, about $100-$600); doubles as the costing run | Each skill is dropped or advanced under the pre-registered screen rule; stage 1 cost re-estimated from measured tokens |
 | 3 | Triage skill + its ablation run | Passes or is killed under ablation.md; result checked in |
 | 4 | Driver-audit base rate | 12 unskilled drivers scored; go or stop recorded |
 | 5 | Driver audit ablation, only if milestone 4 says go | Passes or is killed; result checked in |

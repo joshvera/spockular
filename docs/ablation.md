@@ -5,6 +5,45 @@ Fixed before any run. Changing it requires a fresh unit sample.
 The Specular paper never removes a component and measures the loss, so none of
 its skills has evidence behind it. Spockular measures every skill it keeps.
 
+## Stages
+
+Every skill goes through a cheap screen first. A screen can drop a skill early.
+It cannot confirm one: with 1 system and 1 seed, a real but modest effect can
+look like nothing, and luck can make a useless skill look good. So the screen
+only removes clear losers, and anything that survives still runs the full
+design below before it is called evidenced.
+
+### Stage 0: screen (fixed before any run)
+
+| Ablation | Screen | Runs | Drop the skill if |
+|---|---|---|---|
+| 1. Triage | 1 system (Raft), 6 units, 1 seed, both arms | 12 | The skill arm finds no more units and makes no fewer wrong fixes than the control, or costs over 2x the control |
+| 2. Driver audit | Base rate on 6 unskilled drivers (no audit arm yet) | 6 | 0 of 6 drivers are bad (kill fewer mutants than the reference driver, or write target internals) |
+| 3. Spock loop | 1 system (Raft), 1 seed, both arms, whole build | 2 | The skill arm kills at least 10% fewer of the frozen set than the docs-only arm, or fails to produce a suite that passes on the clean tree when docs-only does |
+
+If both arms of a screen find all units or none, the sample cannot tell the
+arms apart. Draw a new sample once, with a recorded seed, at a harder or easier
+mutant tier. If it happens again, stop and report that the testbed cannot
+measure the skill.
+
+Stage 0 is 20 runs. At the per-run estimates below, that is about $100-$600,
+mostly from the two loop builds. It also serves as the costing run: record the
+tokens and plan-usage share per run, and re-estimate stage 1 before starting it.
+
+### Stage 1: full design
+
+The sections below. Only skills that survive stage 0 run here.
+
+### Stage 2: leave-one-out, only for the loop
+
+The Spock loop is tested as one bundle first. Its stages are separate skills
+(spec, cases, drive, trace, reflect) so they can be maintained and swapped, but
+they are not ablated one by one unless the bundle passes stage 1. If it does,
+each leave-one-out arm drops one stage on the same 3 systems and seeds. A stage
+stays if dropping it loses at least 10% of the bundle's kills in 2 of 3
+systems. That is 5 stages x 3 systems x 3 seeds = 45 more runs, paid only after
+the bundle has earned it.
+
 ## Units
 
 - Machine mutants only, from the frozen sets in conformance-testbed
