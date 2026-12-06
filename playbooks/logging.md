@@ -47,13 +47,16 @@ implementation so `spock trace` can check it.
 ## Judgment calls the agent owns
 
 - **Check-only fields.** These are values the state already implies (rule 5).
-  They cost no width but catch bugs only if the mapper checks them. Decide
-  which ones are worth the log volume.
+  They cost no width but catch bugs only if the mapper checks them (EWD998's
+  q and color fields: zero width, 10 kills). Decide which are worth the log
+  volume.
 - **Log the choice or lift it.** Lifting an internal `any`/`choose` into a
   parameter makes the spec, log and mapper simpler, but it changes the spec.
   Do it only when the choice is a real input to the step.
-- **Benign ambiguity.** Candidates that differ only in variables nothing reads
-  later are harmless. Leave them rather than add fields.
+- **Benign or persistent ambiguity.** A fork that the next few lines resolve,
+  or candidates that differ only in variables nothing reads later, is
+  harmless; leave it. A fork whose width persists and multiplies is the one
+  to fix.
 - **Interleaving across logs.** The fork report cannot see this. Use send and
   receive ids (rule 4), and treat them as order, not as a width fix.
 
