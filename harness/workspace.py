@@ -22,7 +22,16 @@ def load_target(name: str) -> dict:
 
 
 def sh(cmd: list[str], cwd: Path | None = None, **kw) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True, **kw)
+    """Run cmd; on failure raise with its stderr. GIT_* variables from the calling shell
+    (a hook or an agent session can set GIT_DIR or GIT_INDEX_FILE) are dropped, so git
+    always works on the workspace's own repo."""
+    import os
+
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    res = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, env=env, **kw)
+    if res.returncode != 0:
+        raise RuntimeError(f"{' '.join(cmd)} in {cwd}: exit {res.returncode}: {res.stderr.strip()[-2000:]}")
+    return res
 
 
 def checkout(cache: Path, repo: str, commit: str) -> Path:
@@ -166,6 +175,7 @@ def _consensus_only(ws: Path, module: str) -> None:
 
 def _git_init(ws: Path) -> None:
     sh(["git", "init", "--quiet", "-b", "main"], cwd=ws)
+    sh(["git", "config", "commit.gpgsign", "false"], cwd=ws)
     sh(["git", "add", "-A"], cwd=ws)
     sh(
         ["git", "-c", "user.name=workspace", "-c", "user.email=workspace@localhost",
@@ -224,7 +234,7 @@ def export(kind: str, cfg: dict, testbed: Path, ws: Path, mutation: dict | None 
         p.write_text(text)
 
     (ws / "Cargo.toml").write_text(WORKSPACE_TOML.format(members=", ".join(f'"{m}"' for m in members)))
-    (ws / ".gitignore").write_text("target/\n")
+    (ws / ".gitignore").write_text("target/\n.tools/\n")
     _git_init(ws)
     return ws
 

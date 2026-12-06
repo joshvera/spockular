@@ -49,7 +49,7 @@ def run_suite(ws: Path, package: str, spock_bin: str, timeout: int = 900,
 def changed_files(ws: Path) -> dict[str, str]:
     """Files the agent changed since the workspace commit: path -> added/modified/deleted."""
     sh(["git", "add", "-A"], cwd=ws)
-    res = sh(["git", "diff", "--cached", "--name-status", "HEAD"], cwd=ws)
+    res = sh(["git", "diff", "--cached", "--name-status", "HEAD", "--"], cwd=ws)
     out = {}
     for line in res.stdout.splitlines():
         status, *paths = line.split("\t")
@@ -59,7 +59,7 @@ def changed_files(ws: Path) -> dict[str, str]:
 
 def agent_diff(ws: Path) -> str:
     sh(["git", "add", "-A"], cwd=ws)
-    return sh(["git", "diff", "--cached", "HEAD"], cwd=ws).stdout
+    return sh(["git", "diff", "--cached", "HEAD", "--"], cwd=ws).stdout
 
 
 def restore(ws: Path, original: Path, rels: list[str]) -> None:

@@ -151,6 +151,9 @@ def run_one(a, cfg, testbed, spock):
     else:
         summary = fake_agent(a.agent, a.task, cfg, testbed, ws, mutant)
         void = []
+    if a.agent == "claude" and not summary.get("tool_calls"):
+        # An agent that never acted (no credit, auth error, crash at start) is not a result.
+        void = void + [f"agent made no tool calls ({summary.get('status')}): {(summary.get('final') or summary.get('stderr') or '')[:200]}"]
     summary["void"] = void
 
     scratch = a.runs / ".scratch" / name
