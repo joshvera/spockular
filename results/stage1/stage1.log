@@ -41,3 +41,15 @@
 {"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 2.2608965000000008, "void": []}
 # run 20 exit=0 wall=1234s
 # run 21: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm control --seed 2  start 2026-12-07T19:48:25Z  load: 134.98 115.74 94.71
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 1.8982055, "void": []}
+# run 21 exit=0 wall=2448s
+# run 22: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm skill --seed 2  start 2026-12-07T20:29:14Z  load: 13.80 15.93 20.11
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 1.9502000999999998, "void": []}
+# run 22 exit=0 wall=1448s
+# run 23: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm control --seed 0  start 2026-12-07T20:53:22Z  load: 123.34 116.16 92.84
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 33, "false_alarm": false, "cost_usd": 3.515141099999999, "void": []}
+# run 23 exit=0 wall=6611s
+# run 24: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm skill --seed 0  start 2026-12-07T22:43:34Z  load: 137.15 120.81 84.93
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 35, "false_alarm": false, "cost_usd": 2.0611474000000003, "void": []}
+# run 24 exit=0 wall=3484s
+# run 25: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm control --seed 1  start 2026-12-07T23:41:39Z  load: 118.31 129.60 132.00
