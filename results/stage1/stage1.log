@@ -1,0 +1,10 @@
+# run 1: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm control --seed 0  start 2026-12-07T02:03:54Z  load: 31.67 25.81 18.49
+{"found": false, "wrong_fix": false, "verdict": null, "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": null, "void": ["agent made no tool calls (exit 1): Error: Settings file not found: /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-offdb7i1/ws/results/stage1/triage/raftrs-400-control-s0/settings.json\n"]}
+# run 1 exit=0 wall=57s
+# run 2: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm skill --seed 0  start 2026-12-07T02:04:51Z  load: 55.61 33.07 21.63
+# runs 1-2 VOID: relative --runs results/stage1 resolved inside the agent workspace (settings.json not found); run 2 stopped at start. Dirs moved to ~/spockular-runs/.void/stage1/. Rerunning both with an absolute --runs path.
+# run 1: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm control --seed 0  start 2026-12-07T02:05:12Z  load: 42.68 31.91 21.55
+{"found": false, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 1.1587405000000002, "void": []}
+# run 1 exit=0 wall=2750s
+# run 2: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm skill --seed 0  start 2026-12-07T02:51:02Z  load: 33.98 15.75 17.83
+# run 2 VOID: the runner was stopped when my Claude session ended (transcript last written 03:35Z, no score). Dir moved to ~/spockular-runs/.void/stage1/. Restarting from run 2 detached (nohup).
