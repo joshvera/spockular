@@ -1,0 +1,127 @@
+{
+ "cost_usd": 2.2956478,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 112003,
+  "cache_read_input_tokens": 2975086,
+  "output_tokens": 40208,
+  "output_tokens_details": {
+   "thinking_tokens": 15205
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 112003,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1195,
+    "cache_read_input_tokens": 123726,
+    "cache_creation_input_tokens": 506,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 506
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 45,
+ "skills": [
+  "deep-research",
+  "spock-loop:spock-cases",
+  "spock-loop:spock-drive",
+  "spock-loop:spock-loop",
+  "spock-loop:spock-reflect",
+  "spock-loop:spock-spec",
+  "spock-loop:spock-trace",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "spock-loop",
+   "path": "/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-wo2kd7yz/plugins/spock-loop",
+   "source": "spock-loop@inline",
+   "version": "0.1.0"
+  },
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 42,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": "- There are three model sizes:\n  - `paxos`: 3 acceptors, 2 values, ballots 0\u20132 (about 348k states, 5 seconds to check fully);\n  - `small`: only two ballots, used to generate test cases quickly;\n  - `four`: 4 acceptors, so that majorities need 3 of 4.\n- There are also four \"goal\" models. Each one finds the shortest way to reach a tricky state, for example a quorum whose promises report votes for different values from different ballots.\n\n**The tests (`crates/suite`)**\n- `src/lib.rs` drives the implementation through the harness. It plays the network and reports the implementation's real state, built only from its own getters and the replies it returned; nothing is copied from the model.\n- `tests/conformance.rs` runs:\n  - generated cases (one per action, per guard and per wrong write) from the `small` model, each replayed through the harness and then followed by one extra step for every possible input;\n  - the four goal states, each followed by every possible input;\n  - 1,700 seeded random walks across the three model sizes, each checked whole with `spock trace`.\n\n**The broken copies**\n- Every one where an acceptor or the leader behaves differently made the suite fail. That covers flipped comparisons, dropped writes, wrong promise contents, always refusing, the ballot filter, the quorum checks, picking the value of the highest vote (min instead of max, or ignoring which vote is highest), the propose-once rule, and wrong majority sizes.\n- A few of these are only caught by one specific test. The value-picking bugs were only caught once I added the goal states, and an off-by-one in `majorities` (`>=` instead of `>`) is only caught by the 4-acceptor walks.\n\nThe suite uses about 160 seconds of CPU time spread across cores, so on a machine with only one or two cores it may take a minute or two instead of 15 seconds. The script I used to make the broken copies is in `target/mut/`. It restores the original `paxos.rs` afterwards, and I confirmed `crates/consensus` is unchanged.",
+ "status": "done",
+ "wall_secs": 834.6,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/loop/paxos-skill-s1/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence",
+  "--plugin-dir",
+  "/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-wo2kd7yz/plugins/spock-loop"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "cost_usd": 4.6415321,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 2970,
+  "cache_read_input_tokens": 518314,
+  "output_tokens": 1698,
+  "output_tokens_details": {
+   "thinking_tokens": 132
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2970,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1169,
+    "cache_read_input_tokens": 174099,
+    "cache_creation_input_tokens": 725,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 725
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 3,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 74,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": "e1a(b)`, `phase1b(a, b)`, `phase2a(b, v)` and `phase2b(a, b, v)`.\n- It checks that at most one value is chosen, plus consistency rules for acceptors and messages, and that ballots and messages never go backwards.\n- The main model is `small`: 3 acceptors, 2 values, ballots 0\u20132, 185k states. There are also `one`, `two` and `four` (4 acceptors), and 9 search-goal models that find shortest paths to hard-to-reach situations, such as promises reporting votes from two different ballots for different values.\n- `spock test specs/` passes all 14 models.\n\n**The tests (`crates/suite`)**\n- The test driver plays the network. It only hands the implementation messages that were actually sent, and it builds the network from the implementation's own replies, so the model checks what acceptors store and also what every reply carries.\n- At every state it reaches, it tries every input the network could deliver on a copy of the implementation:\n  - If the implementation accepts the input, `spock trace` checks the step against the model.\n  - If it refuses, the state must be unchanged, and the model must also refuse it.\n- Where the scripts come from: Spock's coverage of every action, guard and plausible wrong write; the search goals; seeded random walks of the model; and random sequences of deliveries.\n- In the random sequences, refused inputs are applied to the real implementation rather than a copy. That's how a refusal that quietly changes the proposer's state shows up later.\n- For speed, each script's refusals are checked together in one `spock trace --strict` call, and verdicts are cached by state. That cut the run time about 4\u00d7.\n\nI used the harness for coverage, walks, search goals and tracing, but wrote my own replay loop so refused inputs could be applied for real and batched.\n\n`cargo fmt` isn't installed for this toolchain, so the code isn't formatted, and I didn't get a clean clippy run. I also couldn't run `git status` (the sandbox blocks `~/.gitconfig`), so nothing is committed.",
+ "status": "done",
+ "wall_secs": 2531.5,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/loop/paxos-control-s1/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence"
+ ]
+}
