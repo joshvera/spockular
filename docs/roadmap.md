@@ -68,6 +68,12 @@ any scoring (the full table and reasons are in the project report
   Ablation 3 tests it as part of that bundle. It gets no ablation of its own,
   because the bundle's mutant kills already measure whether the logging
   detects anything.
+- [`playbooks/model-widening.md`](../playbooks/model-widening.md): choosing
+  what to add to a model next from implementation coverage. The exact part is
+  conformance-testbed's `eval/gapmap` (frontiers, stake, features grouped by
+  reference tests). The agent names features, prices them and chooses. Scoring
+  would use knock-out units (a branch or config removed from spec and driver),
+  which do not exist yet.
 
 ## Not building
 
