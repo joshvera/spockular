@@ -1,0 +1,17 @@
+{
+  "name": "kvs",
+  "system": "a snapshot-isolation key-value store",
+  "testbed_repo": "https://github.com/joshvera/conformance-testbed",
+  "testbed_commit": "0e2d55e99fadf5458aaa8f771c7bc10e916dd978",
+  "spock_repo": "https://github.com/joshvera/spock",
+  "spock_commit": "f1a3448749788875b7e7c477cd58e43aaafb2b36",
+  "impl": "crates/consensus/src/kvs.rs",
+  "driver": "crates/drivers/kvs/src/lib.rs",
+  "driver_crate": "crates/drivers/kvs",
+  "driver_package": "kvs-driver",
+  "spec_dir": "specs/kvs",
+  "impl_mutants": "eval/mutants/kvs.json",
+  "tasks": [
+    "loop"
+  ]
+}

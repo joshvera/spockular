@@ -27,7 +27,7 @@ def order(ids: list[str], seed: int, kind: str) -> list[str]:
 
 def qualify_triage(cfg: dict, testbed: Path, mutant: dict, scratch: Path, spock_bin: str) -> dict:
     ws = export("triage", cfg, testbed, scratch / "ws", mutation=mutant)
-    r = run_suite(ws, cfg["driver_package"], spock_bin, target_dir=scratch / "target")
+    r = run_suite(ws, cfg["driver_package"], spock_bin, target_dir=scratch / "target", cfg=cfg)
     shutil.rmtree(ws)
     ok = r["status"] == "fail"
     return {"id": mutant["id"], "qualifies": ok, "suite": r["status"], "failed": r.get("failed", []),

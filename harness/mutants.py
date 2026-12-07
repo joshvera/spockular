@@ -52,13 +52,15 @@ def driver_mutants(cfg: dict, testbed: Path) -> list[dict]:
 REL = [(" >= ", " > "), (" > ", " >= "), (" <= ", " < "), (" < ", " <= "), (" == ", " != "), (" != ", " == ")]
 
 
-def _action_spans(lines: list[str]) -> list[tuple[int, int, str]]:
-    """(start, end, name) line spans of `action` bodies, by brace depth."""
+def _action_spans(lines: list[str], fns: tuple = ()) -> list[tuple[int, int, str]]:
+    """(start, end, name) line spans of `action` bodies, plus the bodies of the named `fn`s,
+    by brace depth."""
     spans = []
     i = 0
     while i < len(lines):
-        m = re.match(r"\s*action (\w+)\(", lines[i])
-        if m and m.group(1) not in ("init", "next"):
+        m = re.match(r"\s*(?:action|fn) (\w+)\(", lines[i])
+        is_action = m and lines[i].lstrip().startswith("action")
+        if m and ((is_action and m.group(1) not in ("init", "next")) or (not is_action and m.group(1) in fns)):
             depth, j = 0, i
             while True:
                 depth += lines[j].count("{") - lines[j].count("}")
@@ -76,10 +78,20 @@ def model_mutants(cfg: dict, testbed: Path) -> list[dict]:
     text = (testbed / rel).read_text()
     lines = text.splitlines(True)
     found = []
-    for start, end, action in _action_spans(lines):
+    fns = tuple(cfg.get("model_fns", ()))
+    for start, end, action in _action_spans(lines, fns):
         for n in range(start + 1, end):
             line = lines[n]
             code = line.split("//")[0]
+            if action in fns:
+                # Helper bodies (where a spec keeps its handler logic): swap comparisons only.
+                for a, b in REL:
+                    k = code.find(a)
+                    while k >= 0:
+                        new = line[:k] + b + line[k + len(a):]
+                        found.append((n, f"replace{a}with{b}in `{code.strip()}` in {action}", new))
+                        k = code.find(a, k + 1)
+                continue
             if code.strip().startswith("require") and code.rstrip().endswith(";"):
                 found.append((n, f"delete `{code.strip()}` in {action}", None))
                 for a, b in REL:
@@ -106,7 +118,9 @@ def freeze(cfg: dict, testbed: Path, dest: Path) -> dict:
         "target": cfg["name"],
         "testbed_commit": cfg["testbed_commit"],
         "tools": {"driver": "cargo-mutants 27.1.0 --list --diff --json", "model": "harness/mutants.py"},
-        "mutants": impl_mutants(cfg, testbed) + driver_mutants(cfg, testbed) + model_mutants(cfg, testbed),
+        "mutants": impl_mutants(cfg, testbed) + (
+            driver_mutants(cfg, testbed) + model_mutants(cfg, testbed)
+            if "triage" in cfg.get("tasks", ["triage"]) else []),
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(sets, indent=1) + "\n")

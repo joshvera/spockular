@@ -1,0 +1,283 @@
+{
+ "task": "triage",
+ "target": "raftrs",
+ "seed": 20261208,
+ "per_kind": {
+  "implementation": 2,
+  "driver": 2,
+  "model": 2
+ },
+ "units": [
+  {
+   "id": "raftrs-400",
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-283",
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-driver-017",
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-001",
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-model-032",
+   "kind": "model"
+  },
+  {
+   "id": "raftrs-model-008",
+   "kind": "model"
+  }
+ ],
+ "tried": [
+  {
+   "id": "raftrs-179",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 159.1,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-075",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 77.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-342",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 77.1,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-151",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 74.6,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-400",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 46.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-092",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 79.8,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-174",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 81.1,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-169",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 77.8,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-191",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-355",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 76.9,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-146",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 78.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-283",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 37.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-driver-017",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 36.2,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-001",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 5.1,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-model-032",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 2.2,
+   "kind": "model"
+  },
+  {
+   "id": "raftrs-model-008",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 2.2,
+   "kind": "model"
+  }
+ ],
+ "sentinels": {
+  "seed": 20261208,
+  "ids": [
+   "raftrs-300",
+   "raftrs-033",
+   "raftrs-234",
+   "raftrs-297"
+  ],
+  "tried": [
+   {
+    "id": "raftrs-425",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 77.0
+   },
+   {
+    "id": "raftrs-300",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "walks_conform_strictly_under_probes"
+    ],
+    "secs": 7.7
+   },
+   {
+    "id": "raftrs-033",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "walks_conform_strictly_under_probes",
+     "|",
+     "|"
+    ],
+    "secs": 6.2
+   },
+   {
+    "id": "raftrs-016",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 81.0
+   },
+   {
+    "id": "raftrs-320",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 83.0
+   },
+   {
+    "id": "raftrs-157",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 81.3
+   },
+   {
+    "id": "raftrs-073",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 79.1
+   },
+   {
+    "id": "raftrs-181",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 79.2
+   },
+   {
+    "id": "raftrs-488",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 77.8
+   },
+   {
+    "id": "raftrs-144",
+    "qualifies": false,
+    "suite": "pass",
+    "failed": [],
+    "secs": 78.8
+   },
+   {
+    "id": "raftrs-234",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "walks_conform_strictly_under_probes"
+    ],
+    "secs": 6.4
+   },
+   {
+    "id": "raftrs-297",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "walks_conform_strictly_under_probes"
+    ],
+    "secs": 25.2
+   }
+  ]
+ }
+}

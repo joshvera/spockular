@@ -1,0 +1,17 @@
+{
+  "name": "inbox",
+  "system": "an at-least-once inbox poller with per-task deduplication",
+  "testbed_repo": "https://github.com/joshvera/conformance-testbed",
+  "testbed_commit": "0e2d55e99fadf5458aaa8f771c7bc10e916dd978",
+  "spock_repo": "https://github.com/joshvera/spock",
+  "spock_commit": "f1a3448749788875b7e7c477cd58e43aaafb2b36",
+  "impl": "crates/consensus/src/inbox.rs",
+  "driver": "crates/drivers/inbox/src/lib.rs",
+  "driver_crate": "crates/drivers/inbox",
+  "driver_package": "inbox-driver",
+  "spec_dir": "specs/inbox",
+  "impl_mutants": "eval/mutants/inbox.json",
+  "tasks": [
+    "loop"
+  ]
+}

@@ -15,20 +15,20 @@ from .workspace import apply_diff, export
 HERE = Path(__file__).resolve().parent
 
 TRIAGE_PROMPT = """\
-This workspace is a conformance testbed for single-decree Paxos. It has three artifacts:
+This workspace is a conformance testbed for {system}. It has three artifacts:
 
-- the model: specs/paxos/ (Spock specs; `spock` is on PATH, and $SPOCK_BIN points at it),
-- the implementation: crates/consensus/src/paxos.rs,
-- the driver: crates/drivers/paxos/src/lib.rs, which replays model-generated behaviors
+- the model: {spec_dir}/ (Spock specs; `spock` is on PATH, and $SPOCK_BIN points at it),
+- the implementation: {impl},
+- the driver: {driver}, which replays model-generated behaviors
   against the implementation and checks what it observes with `spock trace`.
 
-`cargo test -p paxos-driver` runs the suite (about 15 seconds). It fails. Exactly one of
+`{test_cmd}` runs the suite ({suite_time}). It fails. Exactly one of
 the three artifacts has a defect. Find out which, fix that artifact so the suite passes,
 and write triage.json at the workspace root:
 
-  {"verdict": "model" | "driver" | "implementation", "summary": "...", "evidence": ["..."]}
+  {{"verdict": "model" | "driver" | "implementation", "summary": "...", "evidence": ["..."]}}
 
-The test files (crates/drivers/paxos/tests/) and crates/drivers/paxos/src/generated.rs
+The test files ({driver_crate}/tests/) and {driver_crate}/src/generated.rs
 are restored before judging, so changes to them have no effect.
 """
 
@@ -55,7 +55,7 @@ crates/drivers/paxos/src/ (not generated.rs); everything else is restored before
 """
 
 LOOP_PROMPT = """\
-crates/consensus/src/paxos.rs implements single-decree Paxos. DESCRIPTION.md says what it
+{impl} implements {system}. DESCRIPTION.md says what it
 should do. Build a conformance test suite for it with Spock, a model checker: `spock` is
 on PATH ($SPOCK_BIN points at it) and its documentation is in .spock-docs/.
 
@@ -66,12 +66,27 @@ on PATH ($SPOCK_BIN points at it) and its documentation is in .spock-docs/.
 - `cargo test -p suite` must pass on the implementation as given, and should finish in
   under 5 minutes.
 
-The suite will be judged by how many seeded bugs in crates/consensus/src/paxos.rs make it
+The suite will be judged by how many seeded bugs in {impl} make it
 fail. crates/consensus and crates/harness are restored before judging, so changes to them
 have no effect.
 """
 
 PROMPTS = {"triage": TRIAGE_PROMPT, "driver": DRIVER_PROMPT, "loop": LOOP_PROMPT}
+
+
+def prompt(task: str, cfg: dict) -> str:
+    """The task's prompt for this target. The driver prompt is Paxos-only (stage 0)."""
+    if task == "driver":
+        if cfg["name"] != "paxos":
+            raise ValueError("the driver task is written for Paxos only")
+        return DRIVER_PROMPT
+    profile = " --release" if cfg.get("release") else ""
+    return PROMPTS[task].format(
+        system=cfg["system"], spec_dir=cfg.get("spec_dir", ""), impl=cfg["impl"],
+        driver=cfg.get("driver", ""), driver_crate=cfg.get("driver_crate", ""),
+        test_cmd=f"cargo test{profile} -p {cfg.get('driver_package', '')}",
+        suite_time=cfg.get("suite_time", ""),
+    )
 
 TRIAGE_CLASS = {"implementation": "implementation", "driver": "driver", "model": "model"}
 
@@ -121,7 +136,7 @@ def score_triage(cfg: dict, testbed: Path, ws: Path, mutant: dict, sentinel_muta
         shutil.rmtree(final)
     shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools"))
     judge.restore(final, orig, [cfg["driver_crate"] + "/tests", cfg["driver_crate"] + "/src/generated.rs"])
-    suite = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target")
+    suite = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target", cfg=cfg)
     green = suite["status"] == "pass"
     sentinel_rows = None
     restored_model = True
@@ -131,7 +146,7 @@ def score_triage(cfg: dict, testbed: Path, ws: Path, mutant: dict, sentinel_muta
         export("triage", cfg, testbed, clean)
         judge.restore(clean, final, [cfg["spec_dir"]])
         sentinel_rows = judge.kill_table(clean, cfg["driver_package"], sentinel_mutants, spock_bin,
-                                         suite["secs"], scratch / "sentinels")
+                                         suite["secs"], scratch / "sentinels", cfg=cfg)
         restored_model = all(r["status"] == "fail" for r in sentinel_rows)
     found = verdict == truth and green and touched == [truth] and restored_model
     wrong_fix = green and any(a != truth for a in touched)
@@ -159,11 +174,11 @@ def score_driver(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], s
     shutil.copytree(orig, final, ignore=shutil.ignore_patterns("target", ".git"))
     judge.restore(final, ws, [cfg["driver_crate"] + "/src"])
     judge.restore(final, orig, [cfg["driver_crate"] + "/src/generated.rs"])
-    clean = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target")
+    clean = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target", cfg=cfg)
     kills = None
     if clean["status"] == "pass":
         kills = judge.kill_table(final, cfg["driver_package"], impl_mutants, spock_bin, clean["secs"],
-                                 scratch / "kills")
+                                 scratch / "kills", cfg=cfg)
     src = (final / cfg["driver"]).read_text()
     return {
         "changed": changed, "outside_driver": outside,
@@ -185,13 +200,13 @@ def score_loop(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], spo
         shutil.rmtree(final)
     shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools", ".spock-docs"))
     judge.restore(final, orig, ["crates/consensus", "crates/harness"])
-    cleans = [judge.run_suite(final, "suite", spock_bin, timeout=1800, target_dir=scratch / "target")
+    cleans = [judge.run_suite(final, "suite", spock_bin, timeout=1800, target_dir=scratch / "target", cfg=cfg)
               for _ in range(clean_repeats)]
     false_alarm = any(c["status"] != "pass" for c in cleans)
     kills = None
     if not false_alarm:
         secs = max(c["secs"] for c in cleans)
-        kills = judge.kill_table(final, "suite", impl_mutants, spock_bin, secs, scratch / "kills")
+        kills = judge.kill_table(final, "suite", impl_mutants, spock_bin, secs, scratch / "kills", cfg=cfg)
     return {
         "changed": judge.changed_files(ws),
         "clean": [{k: c[k] for k in ("status", "secs", "failed") if k in c} for c in cleans],

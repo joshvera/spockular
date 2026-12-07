@@ -17,19 +17,22 @@ TEST_FAIL = re.compile(r"^    (\S+)$", re.M)
 
 
 def run_suite(ws: Path, package: str, spock_bin: str, timeout: int = 900,
-              target_dir: Path | None = None) -> dict:
-    """`cargo test -p package` in `ws`. pass / fail / compile_error / timeout."""
-    env = dict(os.environ, SPOCK_BIN=spock_bin, CARGO_TERM_COLOR="never")
+              target_dir: Path | None = None, cfg: dict | None = None) -> dict:
+    """`cargo test -p package` in `ws`. pass / fail / compile_error / timeout. The target's
+    config may ask for a release build and extra environment (raft-rs: SPOCK_VM=1)."""
+    cfg = cfg or {}
+    env = dict(os.environ, SPOCK_BIN=spock_bin, CARGO_TERM_COLOR="never", **cfg.get("env", {}))
+    profile = ["--release"] if cfg.get("release") else []
     if target_dir:
         env["CARGO_TARGET_DIR"] = str(target_dir)
     t0 = time.time()
-    build = subprocess.run(["cargo", "test", "--no-run", "-q", "-p", package], cwd=ws, env=env,
+    build = subprocess.run(["cargo", "test", *profile, "--no-run", "-q", "-p", package], cwd=ws, env=env,
                            capture_output=True, text=True)
     if build.returncode != 0:
         return {"status": "compile_error", "secs": round(time.time() - t0, 1),
                 "log": build.stderr[-4000:]}
     try:
-        res = subprocess.run(["cargo", "test", "-q", "-p", package], cwd=ws, env=env,
+        res = subprocess.run(["cargo", "test", *profile, "-q", "-p", package], cwd=ws, env=env,
                              capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return {"status": "timeout", "secs": round(time.time() - t0, 1)}
@@ -80,7 +83,7 @@ def restore(ws: Path, original: Path, rels: list[str]) -> None:
 
 
 def kill_table(ws: Path, package: str, mutants: list[dict], spock_bin: str, clean_secs: float,
-               scratch: Path) -> list[dict]:
+               scratch: Path, cfg: dict | None = None) -> list[dict]:
     """Run the suite in `ws` once per mutant (applied to a scratch copy). A kill is a failing
     suite; compile errors are unviable; a run over 5x clean + 300 s is a timeout. Neither
     counts (eval/RULE.md's convention)."""
@@ -96,7 +99,7 @@ def kill_table(ws: Path, package: str, mutants: list[dict], spock_bin: str, clea
         except ValueError as e:
             rows.append({"id": m["id"], "status": "unapplied", "why": str(e)})
             continue
-        r = run_suite(copy, package, spock_bin, timeout=int(5 * clean_secs + 300), target_dir=target)
+        r = run_suite(copy, package, spock_bin, timeout=int(5 * clean_secs + 300), target_dir=target, cfg=cfg)
         rows.append({"id": m["id"], "status": r["status"], "secs": r["secs"],
                      "failed": r.get("failed", [])})
     return rows

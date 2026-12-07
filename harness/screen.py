@@ -25,9 +25,27 @@ from pathlib import Path
 UNITS = Path(__file__).resolve().parent / "units"
 
 
-def plan(target: str) -> list[str]:
-    stage0 = json.loads((UNITS / f"{target}-triage-stage0.json").read_text())
+LOOP_TARGETS = ["paxos", "kvs", "inbox"]
+TRIAGE_REDRAW = "raftrs"
+
+
+def plan(target: str, stage: str = "0") -> list[str]:
+    """Stage 0: the 20 runs on `target`. Stage 1: the loop on LOOP_TARGETS, 3 seeds per arm
+    (Paxos seed 0 is stage 0's pair, already run), plus the one triage redraw on raft-rs."""
     lines = []
+    if stage == "1":
+        for t in LOOP_TARGETS:
+            for seed in range(3):
+                if t == "paxos" and seed == 0:
+                    continue
+                for arm in ("control", "skill"):
+                    lines.append(f"python3 -m harness --target {t} run --task loop --arm {arm} --seed {seed}")
+        redraw = json.loads((UNITS / f"{TRIAGE_REDRAW}-triage-redraw.json").read_text())
+        for u in redraw["units"]:
+            for arm in ("control", "skill"):
+                lines.append(f"python3 -m harness --target {TRIAGE_REDRAW} run --task triage --unit {u['id']} --arm {arm} --seed 0")
+        return lines
+    stage0 = json.loads((UNITS / f"{target}-triage-stage0.json").read_text())
     for u in stage0["units"]:
         for arm in ("control", "skill"):
             lines.append(f"python3 -m harness run --task triage --unit {u['id']} --arm {arm} --seed 0")

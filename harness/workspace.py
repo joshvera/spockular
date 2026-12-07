@@ -193,12 +193,16 @@ def export(kind: str, cfg: dict, testbed: Path, ws: Path, mutation: dict | None 
     if ws.exists():
         shutil.rmtree(ws)
     ws.mkdir(parents=True)
-    module = Path(cfg["impl"]).stem
-    _copy(testbed / "crates/consensus", ws / "crates/consensus")
-    _consensus_only(ws, module)
+    members = ["crates/harness"]
+    if cfg.get("consensus", True):
+        _copy(testbed / "crates/consensus", ws / "crates/consensus")
+        _consensus_only(ws, Path(cfg["impl"]).stem)
+        members.insert(0, "crates/consensus")
     _copy(testbed / "crates/harness", ws / "crates/harness")
     _copy(testbed / "Cargo.lock", ws / "Cargo.lock")
-    members = ["crates/consensus", "crates/harness"]
+    for rel in cfg.get("copy", []):
+        _copy(testbed / rel, ws / rel)
+    members += cfg.get("members_extra", [])
 
     if kind in ("triage", "driver"):
         _copy(testbed / cfg["spec_dir"], ws / cfg["spec_dir"])
@@ -233,10 +237,20 @@ def export(kind: str, cfg: dict, testbed: Path, ws: Path, mutation: dict | None 
             text = text.replace(old, new)
         p.write_text(text)
 
-    (ws / "Cargo.toml").write_text(WORKSPACE_TOML.format(members=", ".join(f'"{m}"' for m in members)))
+    member_list = ", ".join(f'"{m}"' for m in members)
+    if cfg.get("workspace_toml") == "copy":
+        # The testbed's own root manifest (its workspace dependencies), cut to these members.
+        root = (testbed / "Cargo.toml").read_text()
+        root, n = re.subn(r"^members = \[.*?\]", f"members = [{member_list}]", root, count=1, flags=re.M | re.S)
+        assert n == 1, "no members line in the testbed's Cargo.toml"
+        (ws / "Cargo.toml").write_text(root)
+    else:
+        (ws / "Cargo.toml").write_text(WORKSPACE_TOML.format(members=member_list))
     (ws / ".gitignore").write_text("target/\n.tools/\n")
     # The lock file is the full testbed's; let cargo prune it to this workspace now, so a
     # build during the run doesn't show up as an edit outside the agent's files.
+    # Fetch dependencies now, outside the agent's sandbox, which has no network.
+    subprocess.run(["cargo", "fetch"], cwd=ws, capture_output=True, text=True)
     subprocess.run(["cargo", "metadata", "--offline", "--format-version", "1"], cwd=ws,
                    capture_output=True, text=True)
     _git_init(ws)

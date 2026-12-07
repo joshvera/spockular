@@ -43,7 +43,9 @@ def main(argv=None):
     sub.add_parser("freeze")
     s = sub.add_parser("sample")
     s.add_argument("--seed", type=int, default=20261206)
-    sub.add_parser("plan")
+    s.add_argument("--tag", default="stage0", help="units file: TARGET-triage-TAG.json")
+    p = sub.add_parser("plan")
+    p.add_argument("--stage", default="0", choices=["0", "1"])
     r = sub.add_parser("run")
     r.add_argument("--task", required=True, choices=["triage", "driver", "loop"])
     r.add_argument("--unit", help="mutant id (triage)")
@@ -66,7 +68,7 @@ def main(argv=None):
         freeze(cfg, testbed, UNITS / f"{a.target}-mutants.json")
         return
     if a.cmd == "plan":
-        for line in plan(a.target):
+        for line in plan(a.target, a.stage):
             print(line)
         return
     if a.cmd == "screen":
@@ -80,7 +82,7 @@ def main(argv=None):
         s = units.sample_triage(cfg, testbed, ms, a.seed, {"implementation": 2, "driver": 2, "model": 2},
                                 scratch, spock)
         s["sentinels"] = units.sentinels(cfg, testbed, ms, a.seed, 4, scratch, spock)
-        units.save(s, UNITS / f"{a.target}-triage-stage0.json")
+        units.save(s, UNITS / f"{a.target}-triage-{a.tag}.json")
         print(json.dumps(s["units"]))
         return
     if a.cmd == "reference":
@@ -141,10 +143,10 @@ def run_one(a, cfg, testbed, spock):
     mins = a.wall_mins or mins
     deny = [str(REPO), str(testbed), str(a.cache), str(a.runs), str(Path.home() / "github")]
     forbidden = [str(REPO), str(testbed), str(a.cache), "eval/mutants", "conformance-testbed", ".scratch",
-                 "mutants.json", "triage-stage0", str(a.runs)]
+                 "mutants.json", "triage-stage", "triage-redraw", str(a.runs)]
 
     if a.agent == "claude":
-        summary = agent.run(tasks.PROMPTS[a.task], ws, out, model=a.model, plugin_dirs=plugin_dirs,
+        summary = agent.run(tasks.prompt(a.task, cfg), ws, out, model=a.model, plugin_dirs=plugin_dirs,
                             deny_read=deny, spock_bin=spock, budget_usd=budget, wall_secs=mins * 60)
         void = agent.audit(out / "transcript.jsonl", forbidden,
                            allowed_plugins=[p.name for p in plugin_dirs], status=summary["status"])
@@ -158,7 +160,7 @@ def run_one(a, cfg, testbed, spock):
 
     scratch = a.runs / ".scratch" / name
     if a.task == "triage":
-        stage0 = json.loads((UNITS / f"{a.target}-triage-stage0.json").read_text())
+        stage0 = json.loads(next(UNITS.glob(f"{a.target}-triage-*.json")).read_text())
         ms = {m["id"]: m for m in mutants_of(a.target)}
         sentinels = [ms[i] for i in stage0["sentinels"]["ids"]]
         sc = tasks.score_triage(cfg, testbed, ws, mutant, sentinels, spock, scratch)

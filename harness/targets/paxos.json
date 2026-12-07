@@ -1,5 +1,7 @@
 {
   "name": "paxos",
+  "system": "single-decree Paxos",
+  "suite_time": "about 15 seconds",
   "testbed_repo": "https://github.com/joshvera/conformance-testbed",
   "testbed_commit": "0e2d55e99fadf5458aaa8f771c7bc10e916dd978",
   "spock_repo": "https://github.com/joshvera/spock",
@@ -12,10 +14,15 @@
   "spec": "specs/paxos/paxos.spock",
   "model": "three_acceptors",
   "impl_mutants": "eval/mutants/paxos.json",
-  "drop_tests": ["golden_pins_pass"],
+  "drop_tests": [
+    "golden_pins_pass"
+  ],
   "scrub": {
     "crates/consensus/src/paxos.rs": [
-      [", as in Spock's\n//! `specs/paxos.spock`:", ":"]
+      [
+        ", as in Spock's\n//! `specs/paxos.spock`:",
+        ":"
+      ]
     ]
   }
 }

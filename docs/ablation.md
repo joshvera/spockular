@@ -41,6 +41,22 @@ tokens and plan-usage share per run, and re-estimate stage 1 before starting it.
 
 The sections below. Only skills that survive stage 0 run here.
 
+Stage 0 (2026-12-06, [results/stage0/](../results/stage0/README.md)): triage hit
+the ceiling (6/6 both arms), the driver audit was stopped (0/6 reference drivers
+bad), the loop advanced. Stage 1 targets, chosen before any stage-1 run:
+
+- Loop: Paxos, the snapshot-isolation KV store and the inbox from
+  conformance-testbed, 3 seeds x 2 arms (Paxos seed 0 reuses stage 0). The KV
+  store is the least saturated pooled target in eval 3a (plain walks miss 3 of
+  28 mutants), so it has room to separate arms. Multi-Paxos was rejected: it is
+  well known, and each walk takes ~200 s.
+- Triage redraw, harder tier: raft-rs (tikv's `raft.rs`, ~3,000 lines, real
+  code the agent can't recall line by line) with its testbed spec and driver,
+  testbed d340ae1. 490 implementation, 48 driver and 36 model mutants. Model
+  mutants also swap comparisons in the spec's handler helpers (`model_fns` in
+  the target), because raft-rs's spec keeps its logic there, not in actions.
+  The suite runs in release mode with `SPOCK_VM=1` (~75 s).
+
 ### Stage 2: leave-one-out, only for the loop
 
 The Spock loop is tested as one bundle first. Its stages are separate skills
