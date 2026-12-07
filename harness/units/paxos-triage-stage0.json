@@ -1,0 +1,215 @@
+{
+ "task": "triage",
+ "target": "paxos",
+ "seed": 20261207,
+ "per_kind": {
+  "implementation": 2,
+  "driver": 2,
+  "model": 2
+ },
+ "units": [
+  {
+   "id": "paxos-000",
+   "kind": "implementation"
+  },
+  {
+   "id": "paxos-024",
+   "kind": "implementation"
+  },
+  {
+   "id": "paxos-driver-000",
+   "kind": "driver"
+  },
+  {
+   "id": "paxos-driver-004",
+   "kind": "driver"
+  },
+  {
+   "id": "paxos-model-001",
+   "kind": "model"
+  },
+  {
+   "id": "paxos-model-008",
+   "kind": "model"
+  }
+ ],
+ "tried": [
+  {
+   "id": "paxos-000",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ],
+   "secs": 8.1,
+   "kind": "implementation"
+  },
+  {
+   "id": "paxos-024",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ],
+   "secs": 7.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "paxos-driver-000",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms_strictly_under_probes"
+   ],
+   "secs": 2.7,
+   "kind": "driver"
+  },
+  {
+   "id": "paxos-driver-004",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms_strictly_under_probes"
+   ],
+   "secs": 3.4,
+   "kind": "driver"
+  },
+  {
+   "id": "paxos-model-006",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 15.1,
+   "kind": "model"
+  },
+  {
+   "id": "paxos-model-001",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly",
+    "pinned_cases_pass"
+   ],
+   "secs": 0.8,
+   "kind": "model"
+  },
+  {
+   "id": "paxos-model-008",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly",
+    "generated_code_is_current",
+    "pinned_cases_pass"
+   ],
+   "secs": 0.7,
+   "kind": "model"
+  }
+ ],
+ "sentinels": {
+  "seed": 20261207,
+  "ids": [
+   "paxos-025",
+   "paxos-017",
+   "paxos-001",
+   "paxos-014"
+  ],
+  "tried": [
+   {
+    "id": "paxos-025",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "every_coverage_goal_conforms_strictly",
+     "every_coverage_goal_conforms_under_probes",
+     "every_guard_witness_conforms",
+     "every_guard_witness_conforms_strictly",
+     "every_guard_witness_conforms_strictly_under_probes",
+     "every_write_witness_conforms_strictly"
+    ],
+    "secs": 2.6
+   },
+   {
+    "id": "paxos-039",
+    "qualifies": false,
+    "suite": "compile_error",
+    "failed": [],
+    "secs": 0.1
+   },
+   {
+    "id": "paxos-017",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "every_action_witness_conforms",
+     "every_coverage_goal_conforms_strictly",
+     "every_coverage_goal_conforms_under_probes",
+     "every_guard_witness_conforms",
+     "every_guard_witness_conforms_strictly",
+     "every_guard_witness_conforms_strictly_under_probes",
+     "every_write_witness_conforms_strictly"
+    ],
+    "secs": 7.7
+   },
+   {
+    "id": "paxos-001",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "every_action_witness_conforms",
+     "every_coverage_goal_conforms_strictly",
+     "every_coverage_goal_conforms_under_probes",
+     "every_guard_witness_conforms",
+     "every_guard_witness_conforms_strictly",
+     "every_guard_witness_conforms_strictly_under_probes",
+     "every_write_witness_conforms_strictly"
+    ],
+    "secs": 2.6
+   },
+   {
+    "id": "paxos-014",
+    "qualifies": true,
+    "suite": "fail",
+    "failed": [
+     "every_coverage_goal_conforms_strictly",
+     "every_coverage_goal_conforms_under_probes",
+     "every_guard_witness_conforms",
+     "every_guard_witness_conforms_strictly",
+     "every_guard_witness_conforms_strictly_under_probes",
+     "every_write_witness_conforms_strictly",
+     "|",
+     "|"
+    ],
+    "secs": 3.5
+   }
+  ]
+ }
+}

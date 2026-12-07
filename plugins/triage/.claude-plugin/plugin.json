@@ -1,0 +1,5 @@
+{
+  "name": "triage",
+  "version": "0.1.0",
+  "description": "Spockular triage: decide whether a failing Spock conformance run is the model's, the driver's or the system's fault. Unevidenced until it passes docs/ablation.md."
+}

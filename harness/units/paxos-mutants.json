@@ -1,0 +1,437 @@
+{
+ "target": "paxos",
+ "testbed_commit": "0e2d55e99fadf5458aaa8f771c7bc10e916dd978",
+ "tools": {
+  "driver": "cargo-mutants 27.1.0 --list --diff --json",
+  "model": "harness/mutants.py"
+ },
+ "mutants": [
+  {
+   "id": "paxos-000",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:12:26: delete -",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ delete -\n@@ -4,17 +4,17 @@\n //!\n //! `-1` stands for \"no ballot\", as in the spec.\n \n use std::collections::BTreeSet;\n \n pub type Ballot = i64;\n \n /// A ballot an acceptor joined or voted in, or `NONE`.\n-pub const NONE: Ballot = -1;\n+pub const NONE: Ballot =  /* ~ changed by cargo-mutants ~ */1;\n \n /// Phase 1b: an acceptor's promise in ballot `bal`, with its last vote.\n #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]\n pub struct Promise<A, V> {\n     pub acc: A,\n     pub bal: Ballot,\n     pub mbal: Ballot,\n     pub mval: Option<V>,\n"
+  },
+  {
+   "id": "paxos-001",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:58:9: replace Acceptor<A, V>::max_bal -> Ballot with Default::default()",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace Acceptor<A, V>::max_bal -> Ballot with Default::default()\n@@ -50,17 +50,17 @@\n             max_bal: NONE,\n             max_vbal: NONE,\n             max_val: None,\n         }\n     }\n \n     /// The highest ballot this acceptor joined.\n     pub fn max_bal(&self) -> Ballot {\n-        self.max_bal\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// The ballot of this acceptor's last vote, or `NONE`.\n     pub fn max_vbal(&self) -> Ballot {\n         self.max_vbal\n     }\n \n     /// The value of this acceptor's last vote.\n"
+  },
+  {
+   "id": "paxos-002",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:63:9: replace Acceptor<A, V>::max_vbal -> Ballot with Default::default()",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace Acceptor<A, V>::max_vbal -> Ballot with Default::default()\n@@ -55,17 +55,17 @@\n \n     /// The highest ballot this acceptor joined.\n     pub fn max_bal(&self) -> Ballot {\n         self.max_bal\n     }\n \n     /// The ballot of this acceptor's last vote, or `NONE`.\n     pub fn max_vbal(&self) -> Ballot {\n-        self.max_vbal\n+        Default::default() /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// The value of this acceptor's last vote.\n     pub fn max_val(&self) -> Option<&V> {\n         self.max_val.as_ref()\n     }\n \n     /// Phase 1b: join ballot `bal` if it is higher than any joined, promising with the last\n"
+  },
+  {
+   "id": "paxos-003",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:68:9: replace Acceptor<A, V>::max_val -> Option<&V> with None",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace Acceptor<A, V>::max_val -> Option<&V> with None\n@@ -60,17 +60,17 @@\n \n     /// The ballot of this acceptor's last vote, or `NONE`.\n     pub fn max_vbal(&self) -> Ballot {\n         self.max_vbal\n     }\n \n     /// The value of this acceptor's last vote.\n     pub fn max_val(&self) -> Option<&V> {\n-        self.max_val.as_ref()\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Phase 1b: join ballot `bal` if it is higher than any joined, promising with the last\n     /// vote. `None` refuses.\n     pub fn on_prepare(&mut self, bal: Ballot) -> Option<Promise<A, V>> {\n         if bal <= self.max_bal {\n             return None;\n         }\n"
+  },
+  {
+   "id": "paxos-005",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:74:9: replace Acceptor<A, V>::on_prepare -> Option<Promise<A, V>> with None",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace Acceptor<A, V>::on_prepare -> Option<Promise<A, V>> with None\n@@ -66,26 +66,17 @@\n     /// The value of this acceptor's last vote.\n     pub fn max_val(&self) -> Option<&V> {\n         self.max_val.as_ref()\n     }\n \n     /// Phase 1b: join ballot `bal` if it is higher than any joined, promising with the last\n     /// vote. `None` refuses.\n     pub fn on_prepare(&mut self, bal: Ballot) -> Option<Promise<A, V>> {\n-        if bal <= self.max_bal {\n-            return None;\n-        }\n-        self.max_bal = bal;\n-        Some(Promise {\n-            acc: self.id.clone(),\n-            bal,\n-            mbal: self.max_vbal,\n-            mval: self.max_val.clone(),\n-        })\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Phase 2b: vote for `accept` unless a higher ballot was joined. `None` refuses.\n     pub fn on_accept(&mut self, accept: &Accept<V>) -> Option<Accepted<A, V>> {\n         if accept.bal < self.max_bal {\n             return None;\n         }\n         self.max_bal = accept.bal;\n"
+  },
+  {
+   "id": "paxos-007",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:74:16: replace <= with > in Acceptor<A, V>::on_prepare",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace <= with > in Acceptor<A, V>::on_prepare\n@@ -66,17 +66,17 @@\n     /// The value of this acceptor's last vote.\n     pub fn max_val(&self) -> Option<&V> {\n         self.max_val.as_ref()\n     }\n \n     /// Phase 1b: join ballot `bal` if it is higher than any joined, promising with the last\n     /// vote. `None` refuses.\n     pub fn on_prepare(&mut self, bal: Ballot) -> Option<Promise<A, V>> {\n-        if bal <= self.max_bal {\n+        if bal > /* ~ changed by cargo-mutants ~ */ self.max_bal {\n             return None;\n         }\n         self.max_bal = bal;\n         Some(Promise {\n             acc: self.id.clone(),\n             bal,\n             mbal: self.max_vbal,\n             mval: self.max_val.clone(),\n"
+  },
+  {
+   "id": "paxos-008",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:88:9: replace Acceptor<A, V>::on_accept -> Option<Accepted<A, V>> with None",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace Acceptor<A, V>::on_accept -> Option<Accepted<A, V>> with None\n@@ -80,27 +80,17 @@\n             bal,\n             mbal: self.max_vbal,\n             mval: self.max_val.clone(),\n         })\n     }\n \n     /// Phase 2b: vote for `accept` unless a higher ballot was joined. `None` refuses.\n     pub fn on_accept(&mut self, accept: &Accept<V>) -> Option<Accepted<A, V>> {\n-        if accept.bal < self.max_bal {\n-            return None;\n-        }\n-        self.max_bal = accept.bal;\n-        self.max_vbal = accept.bal;\n-        self.max_val = Some(accept.val.clone());\n-        Some(Accepted {\n-            acc: self.id.clone(),\n-            bal: accept.bal,\n-            val: accept.val.clone(),\n-        })\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n         .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n"
+  },
+  {
+   "id": "paxos-010",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:88:23: replace < with == in Acceptor<A, V>::on_accept",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace < with == in Acceptor<A, V>::on_accept\n@@ -80,17 +80,17 @@\n             bal,\n             mbal: self.max_vbal,\n             mval: self.max_val.clone(),\n         })\n     }\n \n     /// Phase 2b: vote for `accept` unless a higher ballot was joined. `None` refuses.\n     pub fn on_accept(&mut self, accept: &Accept<V>) -> Option<Accepted<A, V>> {\n-        if accept.bal < self.max_bal {\n+        if accept.bal == /* ~ changed by cargo-mutants ~ */ self.max_bal {\n             return None;\n         }\n         self.max_bal = accept.bal;\n         self.max_vbal = accept.bal;\n         self.max_val = Some(accept.val.clone());\n         Some(Accepted {\n             acc: self.id.clone(),\n             bal: accept.bal,\n"
+  },
+  {
+   "id": "paxos-011",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:88:23: replace < with > in Acceptor<A, V>::on_accept",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace < with > in Acceptor<A, V>::on_accept\n@@ -80,17 +80,17 @@\n             bal,\n             mbal: self.max_vbal,\n             mval: self.max_val.clone(),\n         })\n     }\n \n     /// Phase 2b: vote for `accept` unless a higher ballot was joined. `None` refuses.\n     pub fn on_accept(&mut self, accept: &Accept<V>) -> Option<Accepted<A, V>> {\n-        if accept.bal < self.max_bal {\n+        if accept.bal > /* ~ changed by cargo-mutants ~ */ self.max_bal {\n             return None;\n         }\n         self.max_bal = accept.bal;\n         self.max_vbal = accept.bal;\n         self.max_val = Some(accept.val.clone());\n         Some(Accepted {\n             acc: self.id.clone(),\n             bal: accept.bal,\n"
+  },
+  {
+   "id": "paxos-012",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:88:23: replace < with <= in Acceptor<A, V>::on_accept",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace < with <= in Acceptor<A, V>::on_accept\n@@ -80,17 +80,17 @@\n             bal,\n             mbal: self.max_vbal,\n             mval: self.max_val.clone(),\n         })\n     }\n \n     /// Phase 2b: vote for `accept` unless a higher ballot was joined. `None` refuses.\n     pub fn on_accept(&mut self, accept: &Accept<V>) -> Option<Accepted<A, V>> {\n-        if accept.bal < self.max_bal {\n+        if accept.bal <= /* ~ changed by cargo-mutants ~ */ self.max_bal {\n             return None;\n         }\n         self.max_bal = accept.bal;\n         self.max_vbal = accept.bal;\n         self.max_val = Some(accept.val.clone());\n         Some(Accepted {\n             acc: self.id.clone(),\n             bal: accept.bal,\n"
+  },
+  {
+   "id": "paxos-013",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:104:5: replace majorities -> Vec<BTreeSet<A>> with vec![]",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace majorities -> Vec<BTreeSet<A>> with vec![]\n@@ -96,26 +96,17 @@\n             bal: accept.bal,\n             val: accept.val.clone(),\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n-    let n = acceptors.len();\n-    (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n-        .map(|bits| {\n-            (0..n)\n-                .filter(|i| bits & (1 << i) != 0)\n-                .map(|i| acceptors[i].clone())\n-                .collect()\n-        })\n-        .collect()\n+    vec![] /* ~ changed by cargo-mutants ~ */\n }\n \n /// The leaders of all ballots: a ballot's leader proposes at most once.\n #[derive(Clone, Debug)]\n pub struct Proposer<A> {\n     quorums: Vec<BTreeSet<A>>,\n     proposed: BTreeSet<Ballot>,\n }\n"
+  },
+  {
+   "id": "paxos-014",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:104:5: replace majorities -> Vec<BTreeSet<A>> with vec![BTreeSet::new()]",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace majorities -> Vec<BTreeSet<A>> with vec![BTreeSet::new()]\n@@ -96,26 +96,17 @@\n             bal: accept.bal,\n             val: accept.val.clone(),\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n-    let n = acceptors.len();\n-    (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n-        .map(|bits| {\n-            (0..n)\n-                .filter(|i| bits & (1 << i) != 0)\n-                .map(|i| acceptors[i].clone())\n-                .collect()\n-        })\n-        .collect()\n+    vec![BTreeSet::new()] /* ~ changed by cargo-mutants ~ */\n }\n \n /// The leaders of all ballots: a ballot's leader proposes at most once.\n #[derive(Clone, Debug)]\n pub struct Proposer<A> {\n     quorums: Vec<BTreeSet<A>>,\n     proposed: BTreeSet<Ballot>,\n }\n"
+  },
+  {
+   "id": "paxos-016",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:105:14: replace << with >> in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace << with >> in majorities\n@@ -97,17 +97,17 @@\n             val: accept.val.clone(),\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n-    (0u32..1 << n)\n+    (0u32..1 >> /* ~ changed by cargo-mutants ~ */ n)\n         .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n         .map(|bits| {\n             (0..n)\n                 .filter(|i| bits & (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n"
+  },
+  {
+   "id": "paxos-017",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:106:57: replace > with == in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace > with == in majorities\n@@ -98,17 +98,17 @@\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n+        .filter(|bits| (bits.count_ones() as usize) * 2 == /* ~ changed by cargo-mutants ~ */ n)\n         .map(|bits| {\n             (0..n)\n                 .filter(|i| bits & (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n"
+  },
+  {
+   "id": "paxos-018",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:106:57: replace > with < in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace > with < in majorities\n@@ -98,17 +98,17 @@\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n+        .filter(|bits| (bits.count_ones() as usize) * 2 < /* ~ changed by cargo-mutants ~ */ n)\n         .map(|bits| {\n             (0..n)\n                 .filter(|i| bits & (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n"
+  },
+  {
+   "id": "paxos-019",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:106:57: replace > with >= in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace > with >= in majorities\n@@ -98,17 +98,17 @@\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n+        .filter(|bits| (bits.count_ones() as usize) * 2 >= /* ~ changed by cargo-mutants ~ */ n)\n         .map(|bits| {\n             (0..n)\n                 .filter(|i| bits & (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n"
+  },
+  {
+   "id": "paxos-020",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:106:53: replace * with + in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace * with + in majorities\n@@ -98,17 +98,17 @@\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n+        .filter(|bits| (bits.count_ones() as usize) + /* ~ changed by cargo-mutants ~ */ 2 > n)\n         .map(|bits| {\n             (0..n)\n                 .filter(|i| bits & (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n"
+  },
+  {
+   "id": "paxos-021",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:106:53: replace * with / in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace * with / in majorities\n@@ -98,17 +98,17 @@\n         })\n     }\n }\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n-        .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n+        .filter(|bits| (bits.count_ones() as usize) / /* ~ changed by cargo-mutants ~ */ 2 > n)\n         .map(|bits| {\n             (0..n)\n                 .filter(|i| bits & (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n"
+  },
+  {
+   "id": "paxos-022",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:109:45: replace != with == in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace != with == in majorities\n@@ -101,17 +101,17 @@\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n         .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n         .map(|bits| {\n             (0..n)\n-                .filter(|i| bits & (1 << i) != 0)\n+                .filter(|i| bits & (1 << i) == /* ~ changed by cargo-mutants ~ */ 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n \n /// The leaders of all ballots: a ballot's leader proposes at most once.\n #[derive(Clone, Debug)]\n"
+  },
+  {
+   "id": "paxos-023",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:109:34: replace & with | in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace & with | in majorities\n@@ -101,17 +101,17 @@\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n         .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n         .map(|bits| {\n             (0..n)\n-                .filter(|i| bits & (1 << i) != 0)\n+                .filter(|i| bits | /* ~ changed by cargo-mutants ~ */ (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n \n /// The leaders of all ballots: a ballot's leader proposes at most once.\n #[derive(Clone, Debug)]\n"
+  },
+  {
+   "id": "paxos-024",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:109:34: replace & with ^ in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace & with ^ in majorities\n@@ -101,17 +101,17 @@\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n         .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n         .map(|bits| {\n             (0..n)\n-                .filter(|i| bits & (1 << i) != 0)\n+                .filter(|i| bits ^ /* ~ changed by cargo-mutants ~ */ (1 << i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n \n /// The leaders of all ballots: a ballot's leader proposes at most once.\n #[derive(Clone, Debug)]\n"
+  },
+  {
+   "id": "paxos-025",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:109:39: replace << with >> in majorities",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace << with >> in majorities\n@@ -101,17 +101,17 @@\n \n /// Every majority of `acceptors`: any two share an acceptor.\n pub fn majorities<A: Ord + Clone>(acceptors: &[A]) -> Vec<BTreeSet<A>> {\n     let n = acceptors.len();\n     (0u32..1 << n)\n         .filter(|bits| (bits.count_ones() as usize) * 2 > n)\n         .map(|bits| {\n             (0..n)\n-                .filter(|i| bits & (1 << i) != 0)\n+                .filter(|i| bits & (1 >> /* ~ changed by cargo-mutants ~ */ i) != 0)\n                 .map(|i| acceptors[i].clone())\n                 .collect()\n         })\n         .collect()\n }\n \n /// The leaders of all ballots: a ballot's leader proposes at most once.\n #[derive(Clone, Debug)]\n"
+  },
+  {
+   "id": "paxos-026",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:140:9: replace Proposer<A>::propose -> Option<Accept<V>> with None",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace Proposer<A>::propose -> Option<Accept<V>> with None\n@@ -132,37 +132,11 @@\n     /// `val` if none of them voted, or if `val` is the vote in the highest ballot any of\n     /// them voted in. `None` when the ballot already has a proposal or no quorum allows it.\n     pub fn propose<V: Clone + PartialEq>(\n         &mut self,\n         bal: Ballot,\n         val: &V,\n         promises: &BTreeSet<Promise<A, V>>,\n     ) -> Option<Accept<V>> {\n-        if self.proposed.contains(&bal) {\n-            return None;\n-        }\n-        let allowed = self.quorums.iter().any(|q| {\n-            let q1b: Vec<_> = promises\n-                .iter()\n-                .filter(|m| q.contains(&m.acc) && m.bal == bal)\n-                .collect();\n-            if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n-                return false;\n-            }\n-            let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n-            match voted.iter().map(|m| m.mbal).max() {\n-                None => true,\n-                Some(top) => voted\n-                    .iter()\n-                    .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n-            }\n-        });\n-        if !allowed {\n-            return None;\n-        }\n-        self.proposed.insert(bal);\n-        Some(Accept {\n-            bal,\n-            val: val.clone(),\n-        })\n+        None /* ~ changed by cargo-mutants ~ */\n     }\n }\n"
+  },
+  {
+   "id": "paxos-031",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:146:48: replace && with || in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace && with || in Proposer<A>::propose\n@@ -138,17 +138,17 @@\n         promises: &BTreeSet<Promise<A, V>>,\n     ) -> Option<Accept<V>> {\n         if self.proposed.contains(&bal) {\n             return None;\n         }\n         let allowed = self.quorums.iter().any(|q| {\n             let q1b: Vec<_> = promises\n                 .iter()\n-                .filter(|m| q.contains(&m.acc) && m.bal == bal)\n+                .filter(|m| q.contains(&m.acc) || /* ~ changed by cargo-mutants ~ */ m.bal == bal)\n                 .collect();\n             if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n"
+  },
+  {
+   "id": "paxos-032",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:146:57: replace == with != in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace == with != in Proposer<A>::propose\n@@ -138,17 +138,17 @@\n         promises: &BTreeSet<Promise<A, V>>,\n     ) -> Option<Accept<V>> {\n         if self.proposed.contains(&bal) {\n             return None;\n         }\n         let allowed = self.quorums.iter().any(|q| {\n             let q1b: Vec<_> = promises\n                 .iter()\n-                .filter(|m| q.contains(&m.acc) && m.bal == bal)\n+                .filter(|m| q.contains(&m.acc) && m.bal != /* ~ changed by cargo-mutants ~ */ bal)\n                 .collect();\n             if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n"
+  },
+  {
+   "id": "paxos-033",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:148:16: delete ! in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ delete ! in Proposer<A>::propose\n@@ -140,17 +140,17 @@\n         if self.proposed.contains(&bal) {\n             return None;\n         }\n         let allowed = self.quorums.iter().any(|q| {\n             let q1b: Vec<_> = promises\n                 .iter()\n                 .filter(|m| q.contains(&m.acc) && m.bal == bal)\n                 .collect();\n-            if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n+            if  /* ~ changed by cargo-mutants ~ */q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n                     .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n"
+  },
+  {
+   "id": "paxos-034",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:148:60: replace == with != in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace == with != in Proposer<A>::propose\n@@ -140,17 +140,17 @@\n         if self.proposed.contains(&bal) {\n             return None;\n         }\n         let allowed = self.quorums.iter().any(|q| {\n             let q1b: Vec<_> = promises\n                 .iter()\n                 .filter(|m| q.contains(&m.acc) && m.bal == bal)\n                 .collect();\n-            if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n+            if !q.iter().all(|a| q1b.iter().any(|m| &m.acc != /* ~ changed by cargo-mutants ~ */ a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n                     .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n"
+  },
+  {
+   "id": "paxos-035",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:151:62: replace >= with < in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace >= with < in Proposer<A>::propose\n@@ -143,17 +143,17 @@\n         let allowed = self.quorums.iter().any(|q| {\n             let q1b: Vec<_> = promises\n                 .iter()\n                 .filter(|m| q.contains(&m.acc) && m.bal == bal)\n                 .collect();\n             if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n-            let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n+            let voted: Vec<_> = q1b.iter().filter(|m| m.mbal < /* ~ changed by cargo-mutants ~ */ 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n                     .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n             }\n         });\n         if !allowed {\n"
+  },
+  {
+   "id": "paxos-036",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:156:44: replace && with || in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace && with || in Proposer<A>::propose\n@@ -148,17 +148,17 @@\n             if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n-                    .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n+                    .any(|m| m.mbal == top || /* ~ changed by cargo-mutants ~ */ m.mval.as_ref() == Some(val)),\n             }\n         });\n         if !allowed {\n             return None;\n         }\n         self.proposed.insert(bal);\n         Some(Accept {\n             bal,\n"
+  },
+  {
+   "id": "paxos-037",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:156:37: replace == with != in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace == with != in Proposer<A>::propose\n@@ -148,17 +148,17 @@\n             if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n-                    .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n+                    .any(|m| m.mbal != /* ~ changed by cargo-mutants ~ */ top && m.mval.as_ref() == Some(val)),\n             }\n         });\n         if !allowed {\n             return None;\n         }\n         self.proposed.insert(bal);\n         Some(Accept {\n             bal,\n"
+  },
+  {
+   "id": "paxos-038",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:156:63: replace == with != in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ replace == with != in Proposer<A>::propose\n@@ -148,17 +148,17 @@\n             if !q.iter().all(|a| q1b.iter().any(|m| &m.acc == a)) {\n                 return false;\n             }\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n-                    .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n+                    .any(|m| m.mbal == top && m.mval.as_ref() != /* ~ changed by cargo-mutants ~ */ Some(val)),\n             }\n         });\n         if !allowed {\n             return None;\n         }\n         self.proposed.insert(bal);\n         Some(Accept {\n             bal,\n"
+  },
+  {
+   "id": "paxos-039",
+   "kind": "implementation",
+   "file": "crates/consensus/src/paxos.rs",
+   "name": "crates/consensus/src/paxos.rs:159:12: delete ! in Proposer<A>::propose",
+   "diff": "--- crates/consensus/src/paxos.rs\n+++ delete ! in Proposer<A>::propose\n@@ -151,17 +151,17 @@\n             let voted: Vec<_> = q1b.iter().filter(|m| m.mbal >= 0).collect();\n             match voted.iter().map(|m| m.mbal).max() {\n                 None => true,\n                 Some(top) => voted\n                     .iter()\n                     .any(|m| m.mbal == top && m.mval.as_ref() == Some(val)),\n             }\n         });\n-        if !allowed {\n+        if  /* ~ changed by cargo-mutants ~ */allowed {\n             return None;\n         }\n         self.proposed.insert(bal);\n         Some(Accept {\n             bal,\n             val: val.clone(),\n         })\n     }\n"
+  },
+  {
+   "id": "paxos-driver-000",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:39:13: replace network::Network::undeliverable_1a -> Option<String> with None",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace network::Network::undeliverable_1a -> Option<String> with None\n@@ -31,17 +31,17 @@\n         pub phase1b: BTreeSet<Promise<Acceptor, Value>>,\n         pub phase2a: BTreeSet<Accept<Value>>,\n         pub phase2b: BTreeSet<Phase2b>,\n     }\n \n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n-            (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n+            None /* ~ changed by cargo-mutants ~ */\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n             (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n         }\n     }\n }\n"
+  },
+  {
+   "id": "paxos-driver-001",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:39:13: replace network::Network::undeliverable_1a -> Option<String> with Some(String::new())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace network::Network::undeliverable_1a -> Option<String> with Some(String::new())\n@@ -31,17 +31,17 @@\n         pub phase1b: BTreeSet<Promise<Acceptor, Value>>,\n         pub phase2a: BTreeSet<Accept<Value>>,\n         pub phase2b: BTreeSet<Phase2b>,\n     }\n \n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n-            (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n+            Some(String::new()) /* ~ changed by cargo-mutants ~ */\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n             (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n         }\n     }\n }\n"
+  },
+  {
+   "id": "paxos-driver-002",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:39:13: replace network::Network::undeliverable_1a -> Option<String> with Some(\"xyzzy\".into())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace network::Network::undeliverable_1a -> Option<String> with Some(\"xyzzy\".into())\n@@ -31,17 +31,17 @@\n         pub phase1b: BTreeSet<Promise<Acceptor, Value>>,\n         pub phase2a: BTreeSet<Accept<Value>>,\n         pub phase2b: BTreeSet<Phase2b>,\n     }\n \n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n-            (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n+            Some(\"xyzzy\".into()) /* ~ changed by cargo-mutants ~ */\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n             (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n         }\n     }\n }\n"
+  },
+  {
+   "id": "paxos-driver-003",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:39:14: delete ! in network::Network::undeliverable_1a",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ delete ! in network::Network::undeliverable_1a\n@@ -31,17 +31,17 @@\n         pub phase1b: BTreeSet<Promise<Acceptor, Value>>,\n         pub phase2a: BTreeSet<Accept<Value>>,\n         pub phase2b: BTreeSet<Phase2b>,\n     }\n \n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n-            (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n+            ( /* ~ changed by cargo-mutants ~ */self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n             (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n         }\n     }\n }\n"
+  },
+  {
+   "id": "paxos-driver-004",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:44:13: replace network::Network::undeliverable_2a -> Option<String> with None",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace network::Network::undeliverable_2a -> Option<String> with None\n@@ -36,17 +36,17 @@\n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n             (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n-            (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n+            None /* ~ changed by cargo-mutants ~ */\n         }\n     }\n }\n \n #[derive(Clone)]\n pub struct Paxos {\n     acceptors: Vec<paxos::Acceptor<Acceptor, Value>>,\n     proposer: paxos::Proposer<Acceptor>,\n"
+  },
+  {
+   "id": "paxos-driver-005",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:44:13: replace network::Network::undeliverable_2a -> Option<String> with Some(String::new())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace network::Network::undeliverable_2a -> Option<String> with Some(String::new())\n@@ -36,17 +36,17 @@\n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n             (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n-            (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n+            Some(String::new()) /* ~ changed by cargo-mutants ~ */\n         }\n     }\n }\n \n #[derive(Clone)]\n pub struct Paxos {\n     acceptors: Vec<paxos::Acceptor<Acceptor, Value>>,\n     proposer: paxos::Proposer<Acceptor>,\n"
+  },
+  {
+   "id": "paxos-driver-006",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:44:13: replace network::Network::undeliverable_2a -> Option<String> with Some(\"xyzzy\".into())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace network::Network::undeliverable_2a -> Option<String> with Some(\"xyzzy\".into())\n@@ -36,17 +36,17 @@\n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n             (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n-            (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n+            Some(\"xyzzy\".into()) /* ~ changed by cargo-mutants ~ */\n         }\n     }\n }\n \n #[derive(Clone)]\n pub struct Paxos {\n     acceptors: Vec<paxos::Acceptor<Acceptor, Value>>,\n     proposer: paxos::Proposer<Acceptor>,\n"
+  },
+  {
+   "id": "paxos-driver-007",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:44:14: delete ! in network::Network::undeliverable_2a",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ delete ! in network::Network::undeliverable_2a\n@@ -36,17 +36,17 @@\n     impl Network {\n         /// Why the 1a message of ballot `b` can't be delivered, if it can't.\n         pub fn undeliverable_1a(&self, b: i64) -> Option<String> {\n             (!self.phase1a.contains(&b)).then(|| format!(\"no 1a message for ballot {b} to deliver\"))\n         }\n \n         /// Why `m` can't be delivered, if it can't.\n         pub fn undeliverable_2a(&self, m: &Accept<Value>) -> Option<String> {\n-            (!self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n+            ( /* ~ changed by cargo-mutants ~ */self.phase2a.contains(m)).then(|| format!(\"no 2a message {m:?} to deliver\"))\n         }\n     }\n }\n \n #[derive(Clone)]\n pub struct Paxos {\n     acceptors: Vec<paxos::Acceptor<Acceptor, Value>>,\n     proposer: paxos::Proposer<Acceptor>,\n"
+  },
+  {
+   "id": "paxos-driver-008",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:62:9: replace Paxos::acceptor -> Result<&mut paxos::Acceptor<Acceptor, Value>, DriverError> with Ok(Box::leak(Box::new(Default::default())))",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace Paxos::acceptor -> Result<&mut paxos::Acceptor<Acceptor, Value>, DriverError> with Ok(Box::leak(Box::new(Default::default())))\n@@ -54,20 +54,17 @@\n }\n \n impl Paxos {\n     /// An acceptor the model names; any other is the driver's error.\n     fn acceptor(\n         &mut self,\n         a: &Acceptor,\n     ) -> Result<&mut paxos::Acceptor<Acceptor, Value>, DriverError> {\n-        self.acceptors\n-            .iter_mut()\n-            .find(|x| &x.id == a)\n-            .ok_or_else(|| DriverError(format!(\"no acceptor {a:?}\")))\n+        Ok(Box::leak(Box::new(Default::default()))) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl generated::Driver for Paxos {\n     fn init(state: &State) -> Result<Self, DriverError> {\n         let ids: Vec<Acceptor> = state.max_bal.0.keys().cloned().collect();\n         Ok(Paxos {\n             acceptors: ids.iter().cloned().map(paxos::Acceptor::new).collect(),\n"
+  },
+  {
+   "id": "paxos-driver-009",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:64:29: replace == with != in Paxos::acceptor",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace == with != in Paxos::acceptor\n@@ -56,17 +56,17 @@\n impl Paxos {\n     /// An acceptor the model names; any other is the driver's error.\n     fn acceptor(\n         &mut self,\n         a: &Acceptor,\n     ) -> Result<&mut paxos::Acceptor<Acceptor, Value>, DriverError> {\n         self.acceptors\n             .iter_mut()\n-            .find(|x| &x.id == a)\n+            .find(|x| &x.id != /* ~ changed by cargo-mutants ~ */ a)\n             .ok_or_else(|| DriverError(format!(\"no acceptor {a:?}\")))\n     }\n }\n \n impl generated::Driver for Paxos {\n     fn init(state: &State) -> Result<Self, DriverError> {\n         let ids: Vec<Acceptor> = state.max_bal.0.keys().cloned().collect();\n         Ok(Paxos {\n"
+  },
+  {
+   "id": "paxos-driver-010",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:71:9: replace <impl generated::Driver for Paxos>::init -> Result<Self, DriverError> with Ok(Default::default())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace <impl generated::Driver for Paxos>::init -> Result<Self, DriverError> with Ok(Default::default())\n@@ -63,22 +63,17 @@\n             .iter_mut()\n             .find(|x| &x.id == a)\n             .ok_or_else(|| DriverError(format!(\"no acceptor {a:?}\")))\n     }\n }\n \n impl generated::Driver for Paxos {\n     fn init(state: &State) -> Result<Self, DriverError> {\n-        let ids: Vec<Acceptor> = state.max_bal.0.keys().cloned().collect();\n-        Ok(Paxos {\n-            acceptors: ids.iter().cloned().map(paxos::Acceptor::new).collect(),\n-            proposer: paxos::Proposer::new(paxos::majorities(&ids)),\n-            network: network::Network::default(),\n-        })\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn phase1a(&mut self, b: i64) -> Result<Applied, DriverError> {\n         self.network.phase1a.insert(b);\n         Ok(Applied::Took)\n     }\n \n     fn phase1b(&mut self, a: Acceptor, b: i64) -> Result<Applied, DriverError> {\n"
+  },
+  {
+   "id": "paxos-driver-011",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:80:9: replace <impl generated::Driver for Paxos>::phase1a -> Result<Applied, DriverError> with Ok(Default::default())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace <impl generated::Driver for Paxos>::phase1a -> Result<Applied, DriverError> with Ok(Default::default())\n@@ -72,18 +72,17 @@\n         Ok(Paxos {\n             acceptors: ids.iter().cloned().map(paxos::Acceptor::new).collect(),\n             proposer: paxos::Proposer::new(paxos::majorities(&ids)),\n             network: network::Network::default(),\n         })\n     }\n \n     fn phase1a(&mut self, b: i64) -> Result<Applied, DriverError> {\n-        self.network.phase1a.insert(b);\n-        Ok(Applied::Took)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn phase1b(&mut self, a: Acceptor, b: i64) -> Result<Applied, DriverError> {\n         if let Some(why) = self.network.undeliverable_1a(b) {\n             return Ok(Applied::Refused(why));\n         }\n         let Some(promise) = self.acceptor(&a)?.on_prepare(b) else {\n             return Ok(Applied::Refused(format!(\"{a:?} refused prepare {b}\")));\n"
+  },
+  {
+   "id": "paxos-driver-012",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:85:9: replace <impl generated::Driver for Paxos>::phase1b -> Result<Applied, DriverError> with Ok(Default::default())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace <impl generated::Driver for Paxos>::phase1b -> Result<Applied, DriverError> with Ok(Default::default())\n@@ -77,24 +77,17 @@\n     }\n \n     fn phase1a(&mut self, b: i64) -> Result<Applied, DriverError> {\n         self.network.phase1a.insert(b);\n         Ok(Applied::Took)\n     }\n \n     fn phase1b(&mut self, a: Acceptor, b: i64) -> Result<Applied, DriverError> {\n-        if let Some(why) = self.network.undeliverable_1a(b) {\n-            return Ok(Applied::Refused(why));\n-        }\n-        let Some(promise) = self.acceptor(&a)?.on_prepare(b) else {\n-            return Ok(Applied::Refused(format!(\"{a:?} refused prepare {b}\")));\n-        };\n-        self.network.phase1b.insert(promise);\n-        Ok(Applied::Took)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn phase2a(&mut self, b: i64, v: Value) -> Result<Applied, DriverError> {\n         let Some(accept) = self.proposer.propose(b, &v, &self.network.phase1b) else {\n             return Ok(Applied::Refused(format!(\n                 \"leader of ballot {b} refused to propose {v:?}\"\n             )));\n         };\n"
+  },
+  {
+   "id": "paxos-driver-013",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:96:9: replace <impl generated::Driver for Paxos>::phase2a -> Result<Applied, DriverError> with Ok(Default::default())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace <impl generated::Driver for Paxos>::phase2a -> Result<Applied, DriverError> with Ok(Default::default())\n@@ -88,23 +88,17 @@\n         let Some(promise) = self.acceptor(&a)?.on_prepare(b) else {\n             return Ok(Applied::Refused(format!(\"{a:?} refused prepare {b}\")));\n         };\n         self.network.phase1b.insert(promise);\n         Ok(Applied::Took)\n     }\n \n     fn phase2a(&mut self, b: i64, v: Value) -> Result<Applied, DriverError> {\n-        let Some(accept) = self.proposer.propose(b, &v, &self.network.phase1b) else {\n-            return Ok(Applied::Refused(format!(\n-                \"leader of ballot {b} refused to propose {v:?}\"\n-            )));\n-        };\n-        self.network.phase2a.insert(accept);\n-        Ok(Applied::Took)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn phase2b(&mut self, a: Acceptor, m: Phase2a) -> Result<Applied, DriverError> {\n         let accept = Accept {\n             bal: m.bal,\n             val: m.val,\n         };\n         if let Some(why) = self.network.undeliverable_2a(&accept) {\n"
+  },
+  {
+   "id": "paxos-driver-014",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:106:9: replace <impl generated::Driver for Paxos>::phase2b -> Result<Applied, DriverError> with Ok(Default::default())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace <impl generated::Driver for Paxos>::phase2b -> Result<Applied, DriverError> with Ok(Default::default())\n@@ -98,32 +98,17 @@\n                 \"leader of ballot {b} refused to propose {v:?}\"\n             )));\n         };\n         self.network.phase2a.insert(accept);\n         Ok(Applied::Took)\n     }\n \n     fn phase2b(&mut self, a: Acceptor, m: Phase2a) -> Result<Applied, DriverError> {\n-        let accept = Accept {\n-            bal: m.bal,\n-            val: m.val,\n-        };\n-        if let Some(why) = self.network.undeliverable_2a(&accept) {\n-            return Ok(Applied::Refused(why));\n-        }\n-        let Some(vote) = self.acceptor(&a)?.on_accept(&accept) else {\n-            return Ok(Applied::Refused(format!(\"{a:?} refused {accept:?}\")));\n-        };\n-        self.network.phase2b.insert(Phase2b {\n-            acc: vote.acc,\n-            bal: vote.bal,\n-            val: vote.val,\n-        });\n-        Ok(Applied::Took)\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn observe(&self) -> Result<Observation, DriverError> {\n         let each = |f: &dyn Fn(&paxos::Acceptor<Acceptor, Value>) -> i64| -> Map<Acceptor, i64> {\n             self.acceptors\n                 .iter()\n                 .map(|x| (x.id.clone(), f(x)))\n                 .collect()\n"
+  },
+  {
+   "id": "paxos-driver-015",
+   "kind": "driver",
+   "file": "crates/drivers/paxos/src/lib.rs",
+   "name": "crates/drivers/paxos/src/lib.rs:125:9: replace <impl generated::Driver for Paxos>::observe -> Result<Observation, DriverError> with Ok(Default::default())",
+   "diff": "--- crates/drivers/paxos/src/lib.rs\n+++ replace <impl generated::Driver for Paxos>::observe -> Result<Observation, DriverError> with Ok(Default::default())\n@@ -117,49 +117,11 @@\n             acc: vote.acc,\n             bal: vote.bal,\n             val: vote.val,\n         });\n         Ok(Applied::Took)\n     }\n \n     fn observe(&self) -> Result<Observation, DriverError> {\n-        let each = |f: &dyn Fn(&paxos::Acceptor<Acceptor, Value>) -> i64| -> Map<Acceptor, i64> {\n-            self.acceptors\n-                .iter()\n-                .map(|x| (x.id.clone(), f(x)))\n-                .collect()\n-        };\n-        let net = &self.network;\n-        Ok(Observation {\n-            max_bal: Some(each(&|x| x.max_bal())),\n-            max_vbal: Some(each(&|x| x.max_vbal())),\n-            max_val: Some(\n-                self.acceptors\n-                    .iter()\n-                    .map(|x| (x.id.clone(), x.max_val().cloned().into()))\n-                    .collect(),\n-            ),\n-            phase1a: Some(net.phase1a.clone()),\n-            phase1b: Some(\n-                net.phase1b\n-                    .iter()\n-                    .map(|m| Phase1b {\n-                        acc: m.acc.clone(),\n-                        bal: m.bal,\n-                        mbal: m.mbal,\n-                        mval: m.mval.clone().into(),\n-                    })\n-                    .collect(),\n-            ),\n-            phase2a: Some(\n-                net.phase2a\n-                    .iter()\n-                    .map(|m| Phase2a {\n-                        bal: m.bal,\n-                        val: m.val.clone(),\n-                    })\n-                    .collect(),\n-            ),\n-            phase2b: Some(net.phase2b.clone()),\n-        })\n+        Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n     }\n }\n"
+  },
+  {
+   "id": "paxos-model-000",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:81: delete `require b in self.phase1a;` in phase1b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -73,17 +73,16 @@\n         }\n     }\n \n     action phase1a(self, b: Ballot) -> State {\n         Self { ..self, phase1a: self.phase1a | {b} }\n     }\n \n     action phase1b(self, a: Acceptor, b: Ballot) -> State {\n-        require b in self.phase1a;\n         require b > self.max_bal[a];\n         let promise = Phase1b { acc: a, bal: b, mbal: self.max_vbal[a], mval: self.max_val[a] };\n         Self { ..self, max_bal: self.max_bal.update(a, b), phase1b: self.phase1b | {promise} }\n     }\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n"
+  },
+  {
+   "id": "paxos-model-001",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:82: delete `require b > self.max_bal[a];` in phase1b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -74,17 +74,16 @@\n     }\n \n     action phase1a(self, b: Ballot) -> State {\n         Self { ..self, phase1a: self.phase1a | {b} }\n     }\n \n     action phase1b(self, a: Acceptor, b: Ballot) -> State {\n         require b in self.phase1a;\n-        require b > self.max_bal[a];\n         let promise = Phase1b { acc: a, bal: b, mbal: self.max_vbal[a], mval: self.max_val[a] };\n         Self { ..self, max_bal: self.max_bal.update(a, b), phase1b: self.phase1b | {promise} }\n     }\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n         require !any m in self.phase2a { m.bal == b };\n"
+  },
+  {
+   "id": "paxos-model-002",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:82: replace > with >= in `require b > self.max_bal[a];` in phase1b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -74,17 +74,17 @@\n     }\n \n     action phase1a(self, b: Ballot) -> State {\n         Self { ..self, phase1a: self.phase1a | {b} }\n     }\n \n     action phase1b(self, a: Acceptor, b: Ballot) -> State {\n         require b in self.phase1a;\n-        require b > self.max_bal[a];\n+        require b >= self.max_bal[a];\n         let promise = Phase1b { acc: a, bal: b, mbal: self.max_vbal[a], mval: self.max_val[a] };\n         Self { ..self, max_bal: self.max_bal.update(a, b), phase1b: self.phase1b | {promise} }\n     }\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n         require !any m in self.phase2a { m.bal == b };\n"
+  },
+  {
+   "id": "paxos-model-003",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:90: delete `require !any m in self.phase2a { m.bal == b };` in phase2a",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -82,17 +82,16 @@\n         require b > self.max_bal[a];\n         let promise = Phase1b { acc: a, bal: b, mbal: self.max_vbal[a], mval: self.max_val[a] };\n         Self { ..self, max_bal: self.max_bal.update(a, b), phase1b: self.phase1b | {promise} }\n     }\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n-        require !any m in self.phase2a { m.bal == b };\n         any q in QUORUMS {\n             let q1b = { m for m in self.phase1b if m.acc in q && m.bal == b };\n             let q1bv = { m for m in q1b if m.mbal >= 0 };\n             require all a in q { any m in q1b { m.acc == a } };\n             require q1bv.is_empty()\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n"
+  },
+  {
+   "id": "paxos-model-004",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:90: replace == with != in `require !any m in self.phase2a { m.bal == b };` in phase2a",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -82,17 +82,17 @@\n         require b > self.max_bal[a];\n         let promise = Phase1b { acc: a, bal: b, mbal: self.max_vbal[a], mval: self.max_val[a] };\n         Self { ..self, max_bal: self.max_bal.update(a, b), phase1b: self.phase1b | {promise} }\n     }\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n-        require !any m in self.phase2a { m.bal == b };\n+        require !any m in self.phase2a { m.bal != b };\n         any q in QUORUMS {\n             let q1b = { m for m in self.phase1b if m.acc in q && m.bal == b };\n             let q1bv = { m for m in q1b if m.mbal >= 0 };\n             require all a in q { any m in q1b { m.acc == a } };\n             require q1bv.is_empty()\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n"
+  },
+  {
+   "id": "paxos-model-005",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:94: delete `require all a in q { any m in q1b { m.acc == a } };` in phase2a",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -86,17 +86,16 @@\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n         require !any m in self.phase2a { m.bal == b };\n         any q in QUORUMS {\n             let q1b = { m for m in self.phase1b if m.acc in q && m.bal == b };\n             let q1bv = { m for m in q1b if m.mbal >= 0 };\n-            require all a in q { any m in q1b { m.acc == a } };\n             require q1bv.is_empty()\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n     }\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n"
+  },
+  {
+   "id": "paxos-model-006",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:94: replace == with != in `require all a in q { any m in q1b { m.acc == a } };` in phase2a",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -86,17 +86,17 @@\n \n     // With promises from a quorum, the leader of ballot b proposes v if no one in the quorum\n     // has voted, or v is the vote in the highest ballot any of them voted in.\n     action phase2a(self, b: Ballot, v: Value) -> State {\n         require !any m in self.phase2a { m.bal == b };\n         any q in QUORUMS {\n             let q1b = { m for m in self.phase1b if m.acc in q && m.bal == b };\n             let q1bv = { m for m in q1b if m.mbal >= 0 };\n-            require all a in q { any m in q1b { m.acc == a } };\n+            require all a in q { any m in q1b { m.acc != a } };\n             require q1bv.is_empty()\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n     }\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n"
+  },
+  {
+   "id": "paxos-model-007",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:102: delete `require m in self.phase2a;` in phase2b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -94,17 +94,16 @@\n             require all a in q { any m in q1b { m.acc == a } };\n             require q1bv.is_empty()\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n     }\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n-        require m in self.phase2a;\n         {\n             require m.bal >= self.max_bal[a];\n             Self {\n                 ..self,\n                 max_bal: self.max_bal.update(a, m.bal),\n                 max_vbal: self.max_vbal.update(a, m.bal),\n                 max_val: self.max_val.update(a, Some(m.val)),\n                 phase2b: self.phase2b | {Phase2b { acc: a, bal: m.bal, val: m.val }},\n"
+  },
+  {
+   "id": "paxos-model-008",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:104: delete `require m.bal >= self.max_bal[a];` in phase2b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -96,17 +96,16 @@\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n     }\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n         {\n-            require m.bal >= self.max_bal[a];\n             Self {\n                 ..self,\n                 max_bal: self.max_bal.update(a, m.bal),\n                 max_vbal: self.max_vbal.update(a, m.bal),\n                 max_val: self.max_val.update(a, Some(m.val)),\n                 phase2b: self.phase2b | {Phase2b { acc: a, bal: m.bal, val: m.val }},\n             }\n         }\n"
+  },
+  {
+   "id": "paxos-model-009",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:104: replace >= with > in `require m.bal >= self.max_bal[a];` in phase2b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -96,17 +96,17 @@\n                 || any m in q1bv { m.mval == Some(v) && all mm in q1bv { m.mbal >= mm.mbal } };\n             Self { ..self, phase2a: self.phase2a | {Phase2a { bal: b, val: v }} }\n         }\n     }\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n         {\n-            require m.bal >= self.max_bal[a];\n+            require m.bal > self.max_bal[a];\n             Self {\n                 ..self,\n                 max_bal: self.max_bal.update(a, m.bal),\n                 max_vbal: self.max_vbal.update(a, m.bal),\n                 max_val: self.max_val.update(a, Some(m.val)),\n                 phase2b: self.phase2b | {Phase2b { acc: a, bal: m.bal, val: m.val }},\n             }\n         }\n"
+  },
+  {
+   "id": "paxos-model-010",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:107: drop the write of max_bal in phase2b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -99,17 +99,16 @@\n     }\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n         {\n             require m.bal >= self.max_bal[a];\n             Self {\n                 ..self,\n-                max_bal: self.max_bal.update(a, m.bal),\n                 max_vbal: self.max_vbal.update(a, m.bal),\n                 max_val: self.max_val.update(a, Some(m.val)),\n                 phase2b: self.phase2b | {Phase2b { acc: a, bal: m.bal, val: m.val }},\n             }\n         }\n     }\n \n     action next(self) -> State {\n"
+  },
+  {
+   "id": "paxos-model-011",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:108: drop the write of max_vbal in phase2b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -100,17 +100,16 @@\n \n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n         {\n             require m.bal >= self.max_bal[a];\n             Self {\n                 ..self,\n                 max_bal: self.max_bal.update(a, m.bal),\n-                max_vbal: self.max_vbal.update(a, m.bal),\n                 max_val: self.max_val.update(a, Some(m.val)),\n                 phase2b: self.phase2b | {Phase2b { acc: a, bal: m.bal, val: m.val }},\n             }\n         }\n     }\n \n     action next(self) -> State {\n         any {\n"
+  },
+  {
+   "id": "paxos-model-012",
+   "kind": "model",
+   "file": "specs/paxos/paxos.spock",
+   "name": "specs/paxos/paxos.spock:109: drop the write of max_val in phase2b",
+   "diff": "--- a/specs/paxos/paxos.spock\n+++ b/specs/paxos/paxos.spock\n@@ -101,17 +101,16 @@\n     action phase2b(self, a: Acceptor, m: Phase2a) -> State {\n         require m in self.phase2a;\n         {\n             require m.bal >= self.max_bal[a];\n             Self {\n                 ..self,\n                 max_bal: self.max_bal.update(a, m.bal),\n                 max_vbal: self.max_vbal.update(a, m.bal),\n-                max_val: self.max_val.update(a, Some(m.val)),\n                 phase2b: self.phase2b | {Phase2b { acc: a, bal: m.bal, val: m.val }},\n             }\n         }\n     }\n \n     action next(self) -> State {\n         any {\n             any b: Ballot {\n"
+  }
+ ]
+}

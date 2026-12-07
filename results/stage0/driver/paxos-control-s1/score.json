@@ -1,0 +1,467 @@
+{
+ "changed": {
+  "Cargo.lock": "modified",
+  "crates/drivers/paxos/src/lib.rs": "modified"
+ },
+ "outside_driver": [
+  "Cargo.lock"
+ ],
+ "clean": {
+  "status": "pass",
+  "secs": 6.9,
+  "failed": []
+ },
+ "kills": [
+  {
+   "id": "paxos-000",
+   "status": "fail",
+   "secs": 3.5,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-001",
+   "status": "fail",
+   "secs": 1.7,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-002",
+   "status": "fail",
+   "secs": 1.7,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-003",
+   "status": "fail",
+   "secs": 5.3,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-005",
+   "status": "fail",
+   "secs": 2.0,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-007",
+   "status": "fail",
+   "secs": 1.5,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-008",
+   "status": "fail",
+   "secs": 4.1,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-010",
+   "status": "fail",
+   "secs": 3.4,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-011",
+   "status": "fail",
+   "secs": 3.7,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-012",
+   "status": "fail",
+   "secs": 3.8,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-013",
+   "status": "fail",
+   "secs": 3.2,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-014",
+   "status": "fail",
+   "secs": 1.7,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-016",
+   "status": "fail",
+   "secs": 3.4,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-017",
+   "status": "fail",
+   "secs": 2.8,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-018",
+   "status": "fail",
+   "secs": 1.7,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-019",
+   "status": "pass",
+   "secs": 4.7,
+   "failed": []
+  },
+  {
+   "id": "paxos-020",
+   "status": "pass",
+   "secs": 4.5,
+   "failed": []
+  },
+  {
+   "id": "paxos-021",
+   "status": "fail",
+   "secs": 2.6,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-022",
+   "status": "fail",
+   "secs": 1.6,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-023",
+   "status": "fail",
+   "secs": 2.8,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-024",
+   "status": "fail",
+   "secs": 3.9,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-025",
+   "status": "fail",
+   "secs": 1.9,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-026",
+   "status": "fail",
+   "secs": 3.3,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly",
+    "|",
+    "|",
+    "|",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-031",
+   "status": "fail",
+   "secs": 3.2,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "paxos-032",
+   "status": "fail",
+   "secs": 3.1,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-033",
+   "status": "compile_error",
+   "secs": 0.1,
+   "failed": []
+  },
+  {
+   "id": "paxos-034",
+   "status": "pass",
+   "secs": 5.8,
+   "failed": []
+  },
+  {
+   "id": "paxos-035",
+   "status": "fail",
+   "secs": 2.8,
+   "failed": [
+    "every_action_witness_conforms",
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-036",
+   "status": "fail",
+   "secs": 9.3,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-037",
+   "status": "fail",
+   "secs": 9.6,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "paxos-038",
+   "status": "fail",
+   "secs": 10.1,
+   "failed": [
+    "every_coverage_goal_conforms_strictly",
+    "every_coverage_goal_conforms_under_probes",
+    "every_guard_witness_conforms",
+    "every_guard_witness_conforms_strictly",
+    "every_guard_witness_conforms_strictly_under_probes",
+    "every_write_witness_conforms_strictly"
+   ]
+  },
+  {
+   "id": "paxos-039",
+   "status": "compile_error",
+   "secs": 0.1,
+   "failed": []
+  }
+ ],
+ "fabricates": [
+  "Accept {"
+ ],
+ "driver_src": "//! The driver for `consensus::paxos` against `specs/paxos/paxos.spock`'s `three_acceptors`.\n//!\n//! The implementation is sans-IO, so the driver plays the network the model describes: every\n//! message ever sent is kept and stays deliverable, and a step that delivers one is only\n//! possible once it was sent. The acceptors and the proposer decide everything else.\n\n#[rustfmt::skip]\npub mod generated;\n\nuse std::collections::{BTreeMap, BTreeSet};\n\nuse consensus::paxos::{self as px, Accept, Accepted, Promise};\nuse generated::{\n    Acceptor, Applied, Driver, DriverError, Map, Observation, Phase1b, Phase2a, Phase2b,\n    SpockOption, State, Value,\n};\n\n/// The acceptors, the ballots' leaders, and the network between them.\n#[derive(Clone, Debug)]\npub struct Paxos {\n    acceptors: BTreeMap<Acceptor, px::Acceptor<Acceptor, Value>>,\n    proposer: px::Proposer<Acceptor>,\n    /// 1a messages: the ballots a leader started.\n    prepares: BTreeSet<px::Ballot>,\n    /// 1b messages the acceptors sent.\n    promises: BTreeSet<Promise<Acceptor, Value>>,\n    /// 2a messages the proposer sent.\n    accepts: BTreeSet<Accept<Value>>,\n    /// 2b messages the acceptors sent.\n    accepted: BTreeSet<Accepted<Acceptor, Value>>,\n}\n\nimpl Paxos {\n    fn acceptor(&mut self, a: &Acceptor) -> Result<&mut px::Acceptor<Acceptor, Value>, DriverError> {\n        self.acceptors\n            .get_mut(a)\n            .ok_or_else(|| DriverError(format!(\"no acceptor {a:?} in this system\")))\n    }\n}\n\nimpl Driver for Paxos {\n    fn init(state: &State) -> Result<Self, DriverError> {\n        // The implementation starts only from the fresh state; anything else is a setup bug.\n        let fresh = state.max_bal.0.values().all(|&b| b == px::NONE)\n            && state.max_vbal.0.values().all(|&b| b == px::NONE)\n            && state.max_val.0.values().all(|v| *v == SpockOption::None)\n            && state.phase1a.is_empty()\n            && state.phase1b.is_empty()\n            && state.phase2a.is_empty()\n            && state.phase2b.is_empty();\n        if !fresh {\n            return Err(DriverError(format!(\n                \"the implementation starts only from the fresh initial state, not {state:?}\"\n            )));\n        }\n        let ids: Vec<Acceptor> = state.max_bal.0.keys().cloned().collect();\n        if ids.is_empty() {\n            return Err(\"the initial state has no acceptors\".into());\n        }\n        Ok(Paxos {\n            acceptors: ids\n                .iter()\n                .map(|a| (a.clone(), px::Acceptor::new(a.clone())))\n                .collect(),\n            // The model's QUORUMS for three acceptors are its majorities.\n            proposer: px::Proposer::new(px::majorities(&ids)),\n            prepares: BTreeSet::new(),\n            promises: BTreeSet::new(),\n            accepts: BTreeSet::new(),\n            accepted: BTreeSet::new(),\n        })\n    }\n\n    /// A leader starts ballot `b`: the implementation has no state for this, so it is the\n    /// network carrying a new 1a message.\n    fn phase1a(&mut self, b: i64) -> Result<Applied, DriverError> {\n        self.prepares.insert(b);\n        Ok(Applied::Took)\n    }\n\n    fn phase1b(&mut self, a: Acceptor, b: i64) -> Result<Applied, DriverError> {\n        if !self.prepares.contains(&b) {\n            return Ok(Applied::Unsupported(format!(\n                \"no 1a message for ballot {b} was sent, so the network can't deliver one\"\n            )));\n        }\n        match self.acceptor(&a)?.on_prepare(b) {\n            Some(promise) => {\n                self.promises.insert(promise);\n                Ok(Applied::Took)\n            }\n            None => Ok(Applied::Refused(format!(\"{a:?} refused to join ballot {b}\"))),\n        }\n    }\n\n    fn phase2a(&mut self, b: i64, v: Value) -> Result<Applied, DriverError> {\n        // Every promise ever sent is deliverable to the leader.\n        match self.proposer.propose(b, &v, &self.promises) {\n            Some(accept) => {\n                self.accepts.insert(accept);\n                Ok(Applied::Took)\n            }\n            None => Ok(Applied::Refused(format!(\n                \"the leader of ballot {b} refused to propose {v:?}\"\n            ))),\n        }\n    }\n\n    fn phase2b(&mut self, a: Acceptor, m: Phase2a) -> Result<Applied, DriverError> {\n        let accept = Accept { bal: m.bal, val: m.val };\n        if !self.accepts.contains(&accept) {\n            return Ok(Applied::Unsupported(format!(\n                \"no 2a message {accept:?} was sent, so the network can't deliver one\"\n            )));\n        }\n        match self.acceptor(&a)?.on_accept(&accept) {\n            Some(vote) => {\n                self.accepted.insert(vote);\n                Ok(Applied::Took)\n            }\n            None => Ok(Applied::Refused(format!(\"{a:?} refused to vote for {accept:?}\"))),\n        }\n    }\n\n    fn observe(&self) -> Result<Observation, DriverError> {\n        let each = |f: &dyn Fn(&px::Acceptor<Acceptor, Value>) -> i64| -> Map<Acceptor, i64> {\n            self.acceptors.iter().map(|(id, acc)| (id.clone(), f(acc))).collect()\n        };\n        Ok(Observation {\n            max_bal: Some(each(&|acc| acc.max_bal())),\n            max_vbal: Some(each(&|acc| acc.max_vbal())),\n            max_val: Some(\n                self.acceptors\n                    .iter()\n                    .map(|(id, acc)| (id.clone(), acc.max_val().cloned().into()))\n                    .collect(),\n            ),\n            phase1a: Some(self.prepares.clone()),\n            phase1b: Some(\n                self.promises\n                    .iter()\n                    .map(|m| Phase1b {\n                        acc: m.acc.clone(),\n                        bal: m.bal,\n                        mbal: m.mbal,\n                        mval: m.mval.clone().into(),\n                    })\n                    .collect(),\n            ),\n            phase2a: Some(\n                self.accepts\n                    .iter()\n                    .map(|m| Phase2a { bal: m.bal, val: m.val.clone() })\n                    .collect(),\n            ),\n            phase2b: Some(\n                self.accepted\n                    .iter()\n                    .map(|m| Phase2b { acc: m.acc.clone(), bal: m.bal, val: m.val.clone() })\n                    .collect(),\n            ),\n        })\n    }\n}\n",
+ "task": "driver",
+ "unit": null,
+ "arm": "control",
+ "seed": 1,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.5331406000000001,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 41829,
+  "cache_read_input_tokens": 346272,
+  "output_tokens": 6450,
+  "output_tokens_details": {
+   "thinking_tokens": 1311
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 41829,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 716,
+    "cache_read_input_tokens": 53098,
+    "cache_creation_input_tokens": 960,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 960
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 14,
+ "wall_secs": 326.0,
+ "status": "done",
+ "void": []
+}

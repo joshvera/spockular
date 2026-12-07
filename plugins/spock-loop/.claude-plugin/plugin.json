@@ -1,0 +1,5 @@
+{
+  "name": "spock-loop",
+  "version": "0.1.0",
+  "description": "Spockular Spock loop: spec, cases, drive, trace, reflect. Composes Spock's test-generation features into one workflow. Unevidenced until it passes docs/ablation.md."
+}

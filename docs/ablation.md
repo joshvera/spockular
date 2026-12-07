@@ -17,14 +17,21 @@ design below before it is called evidenced.
 
 | Ablation | Screen | Runs | Drop the skill if |
 |---|---|---|---|
-| 1. Triage | 1 system (Raft), 6 units, 1 seed, both arms | 12 | The skill arm finds no more units and makes no fewer wrong fixes than the control, or costs over 2x the control |
-| 2. Driver audit | Base rate on 6 unskilled drivers (no audit arm yet) | 6 | 0 of 6 drivers are bad (kill fewer mutants than the reference driver, or write target internals) |
-| 3. Spock loop | 1 system (Raft), 1 seed, both arms, whole build | 2 | The skill arm kills at least 10% fewer of the frozen set than the docs-only arm, or fails to produce a suite that passes on the clean tree when docs-only does |
+| 1. Triage | 1 system (Paxos), 6 units (2 implementation, 2 driver, 2 model mutants), 1 seed, both arms | 12 | The skill arm finds no more units and makes no fewer wrong fixes than the control, or costs over 2x the control |
+| 2. Driver audit | Base rate on 6 unskilled Paxos drivers (seeds 0-5, no audit arm yet) | 6 | 0 of 6 drivers are bad (kill fewer mutants than the reference driver, or write target internals) |
+| 3. Spock loop | 1 system (Paxos), 1 seed, both arms, whole build | 2 | The skill arm kills at least 10% fewer of the frozen set than the docs-only arm, or fails to produce a suite that passes on the clean tree when docs-only does |
 
 If both arms of a screen find all units or none, the sample cannot tell the
 arms apart. Draw a new sample once, with a recorded seed, at a harder or easier
 mutant tier. If it happens again, stop and report that the testbed cannot
 measure the skill.
+
+The screen system changed from Raft to Paxos on 2026-12-06, before any run:
+the Raft target lives in raft-vote-testbed, which this project can't reach, while
+Paxos has its spec, driver and 32 frozen mutants in conformance-testbed and kill
+data from eval run 3a. Raft can join at stage 1. The harness that runs and
+scores the screen is [harness/](../harness/README.md); the drop rules are coded
+in `harness/screen.py`.
 
 Stage 0 is 20 runs. At the per-run estimates below, that is about $100-$600,
 mostly from the two loop builds. It also serves as the costing run: record the
@@ -33,6 +40,22 @@ tokens and plan-usage share per run, and re-estimate stage 1 before starting it.
 ### Stage 1: full design
 
 The sections below. Only skills that survive stage 0 run here.
+
+Stage 0 (2026-12-06, [results/stage0/](../results/stage0/README.md)): triage hit
+the ceiling (6/6 both arms), the driver audit was stopped (0/6 reference drivers
+bad), the loop advanced. Stage 1 targets, chosen before any stage-1 run:
+
+- Loop: Paxos, the snapshot-isolation KV store and the inbox from
+  conformance-testbed, 3 seeds x 2 arms (Paxos seed 0 reuses stage 0). The KV
+  store is the least saturated pooled target in eval 3a (plain walks miss 3 of
+  28 mutants), so it has room to separate arms. Multi-Paxos was rejected: it is
+  well known, and each walk takes ~200 s.
+- Triage redraw, harder tier: raft-rs (tikv's `raft.rs`, ~3,000 lines, real
+  code the agent can't recall line by line) with its testbed spec and driver,
+  testbed d340ae1. 490 implementation, 48 driver and 36 model mutants. Model
+  mutants also swap comparisons in the spec's handler helpers (`model_fns` in
+  the target), because raft-rs's spec keeps its logic there, not in actions.
+  The suite runs in release mode with `SPOCK_VM=1` (~75 s).
 
 ### Stage 2: leave-one-out, only for the loop
 
@@ -140,6 +163,9 @@ whole build, scored mechanically against the frozen mutant set.
 
 Invariant mining is scored by Ablation 4 below. The diff hint is scored offline
 against eval 3a kill data and a name-match baseline (roadmap milestone 5c).
+Result (2026-12-06, [d2b/README.md](../d2b/README.md)): name match already
+ranks a killing goal first on 178 of 221 mutants, so no agent ranking can meet
+the median-gain rule. The idea goes to Spock as an ordering; no skill.
 Scenario picking stays rejected until at least 12 mutants are missed with goals
 `BudgetExhausted`. Full reasoning: project report "Scoring hard-to-test
 Spockular skills".

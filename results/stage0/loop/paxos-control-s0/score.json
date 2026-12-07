@@ -1,0 +1,410 @@
+{
+ "changed": {
+  ".spock-docs/README.md": "added",
+  ".spock-docs/design/rfd0008-slice2-log-mapping.md": "added",
+  ".spock-docs/exit-codes.md": "added",
+  ".spock-docs/rfds/RFD0001-spock-language.md": "added",
+  ".spock-docs/rfds/RFD0002-never-rerun-unchanged-checks.md": "added",
+  ".spock-docs/rfds/RFD0003-the-oracle.md": "added",
+  ".spock-docs/rfds/RFD0004-compiled-engine.md": "added",
+  ".spock-docs/rfds/RFD0005-refinement.md": "added",
+  ".spock-docs/rfds/RFD0006-liveness.md": "added",
+  ".spock-docs/rfds/RFD0007-symmetry-and-views.md": "added",
+  ".spock-docs/rfds/RFD0008-trace-validation.md": "added",
+  ".spock-docs/rfds/RFD0009-contracts-and-proofs.md": "added",
+  ".spock-docs/rfds/RFD0010-gpu-model-checking.md": "added",
+  ".spock-docs/rfds/RFD0011-wasm-and-workers.md": "added",
+  ".spock-docs/rfds/RFD0012-branching-and-bounded-properties.md": "added",
+  ".spock-docs/rfds/RFD0013-test-runner-integrations.md": "added",
+  ".spock-docs/rfds/RFD0014-live-telemetry.md": "added",
+  ".spock-docs/rfds/RFD0015-continuous-trace-monitor.md": "added",
+  ".spock-docs/rfds/RFD0016-test-generation.md": "added",
+  ".spock-docs/rfds/RFD0017-action-footprints.md": "added",
+  ".spock-docs/rfds/RFD0018-shrinking.md": "added",
+  "Cargo.lock": "modified",
+  "crates/suite/src/lib.rs": "modified",
+  "crates/suite/tests/cases.rs": "added",
+  "crates/suite/tests/explore.rs": "added",
+  "crates/suite/tests/model.rs": "added",
+  "crates/suite/tests/walks.rs": "added",
+  "specs/paxos.spock": "added"
+ },
+ "clean": [
+  {
+   "status": "pass",
+   "secs": 66.3,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 35.4,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 37.4,
+   "failed": []
+  }
+ ],
+ "false_alarm": false,
+ "kills": [
+  {
+   "id": "paxos-000",
+   "status": "fail",
+   "secs": 10.1,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-001",
+   "status": "fail",
+   "secs": 2.3,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-002",
+   "status": "fail",
+   "secs": 2.2,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-003",
+   "status": "fail",
+   "secs": 2.2,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-005",
+   "status": "fail",
+   "secs": 2.0,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-007",
+   "status": "fail",
+   "secs": 2.9,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-008",
+   "status": "fail",
+   "secs": 6.3,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-010",
+   "status": "fail",
+   "secs": 2.4,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-011",
+   "status": "fail",
+   "secs": 2.4,
+   "failed": [
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-012",
+   "status": "fail",
+   "secs": 2.4,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-013",
+   "status": "fail",
+   "secs": 1.6,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-014",
+   "status": "fail",
+   "secs": 2.2,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-016",
+   "status": "fail",
+   "secs": 2.6,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-017",
+   "status": "fail",
+   "secs": 2.1,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-018",
+   "status": "fail",
+   "secs": 2.5,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-019",
+   "status": "fail",
+   "secs": 22.9,
+   "failed": [
+    "every_situation_of_four_acceptors_two_ballots",
+    "every_situation_of_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-020",
+   "status": "fail",
+   "secs": 18.9,
+   "failed": [
+    "every_situation_of_one_acceptor",
+    "every_situation_of_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-021",
+   "status": "fail",
+   "secs": 1.8,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-022",
+   "status": "fail",
+   "secs": 2.1,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-023",
+   "status": "fail",
+   "secs": 2.0,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-024",
+   "status": "fail",
+   "secs": 1.8,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-025",
+   "status": "fail",
+   "secs": 2.3,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_guard_made_false_alone",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-026",
+   "status": "fail",
+   "secs": 2.1,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart",
+    "|",
+    "|",
+    "|",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-031",
+   "status": "fail",
+   "secs": 12.9,
+   "failed": [
+    "every_situation_of_four_acceptors_two_ballots",
+    "every_situation_of_one_acceptor",
+    "every_situation_of_three_acceptors_two_values_three_ballots",
+    "every_situation_of_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-032",
+   "status": "fail",
+   "secs": 1.8,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-033",
+   "status": "compile_error",
+   "secs": 0.1,
+   "failed": []
+  },
+  {
+   "id": "paxos-034",
+   "status": "fail",
+   "secs": 29.1,
+   "failed": [
+    "every_situation_of_four_acceptors_two_ballots",
+    "every_situation_of_one_acceptor"
+   ]
+  },
+  {
+   "id": "paxos-035",
+   "status": "fail",
+   "secs": 1.8,
+   "failed": [
+    "a_shortest_behavior_to_each_action",
+    "each_wrong_write_told_apart"
+   ]
+  },
+  {
+   "id": "paxos-036",
+   "status": "fail",
+   "secs": 8.2,
+   "failed": [
+    "every_situation_of_four_acceptors_two_ballots",
+    "every_situation_of_one_acceptor",
+    "every_situation_of_three_acceptors_two_values_three_ballots",
+    "every_situation_of_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-037",
+   "status": "fail",
+   "secs": 6.1,
+   "failed": [
+    "every_situation_of_four_acceptors_two_ballots",
+    "every_situation_of_one_acceptor",
+    "every_situation_of_three_acceptors_two_values_three_ballots",
+    "every_situation_of_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-038",
+   "status": "fail",
+   "secs": 6.8,
+   "failed": [
+    "every_situation_of_four_acceptors_two_ballots",
+    "every_situation_of_one_acceptor",
+    "every_situation_of_three_acceptors_two_values_three_ballots",
+    "every_situation_of_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-039",
+   "status": "compile_error",
+   "secs": 0.1,
+   "failed": []
+  }
+ ],
+ "killed": 30,
+ "task": "loop",
+ "unit": null,
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 3.990079100000001,
+ "usage": {
+  "input_tokens": 104,
+  "cache_creation_input_tokens": 157783,
+  "cache_read_input_tokens": 5699600,
+  "output_tokens": 79366,
+  "output_tokens_details": {
+   "thinking_tokens": 36235
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 157783,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1001,
+    "cache_read_input_tokens": 169095,
+    "cache_creation_input_tokens": 917,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 917
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 74,
+ "wall_secs": 1921.1,
+ "status": "done",
+ "void": []
+}

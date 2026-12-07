@@ -1,0 +1,65 @@
+# run 1: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-000 --arm control --seed 0  start 2026-12-06T21:58:32Z
+
+# run 1 exit=1 wall=4s
+# run 1 VOID: agent got 'Credit balance is too low' from ANTHROPIC_API_KEY (cost 0, 0 tool calls); harness then crashed in judge.agent_diff (git diff --cached HEAD exit 128). Stopped pending credit; run dir ~/spockular-runs/triage/paxos-000-control-s0 must be deleted before rerun.
+# run 1 void dir moved to ~/spockular-runs/.void/; rerunning with ANTHROPIC_API_KEY unset (subscription login), harness a56a107
+# run 1: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-000 --arm control --seed 0  start 2026-12-06T22:04:24Z
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 0.2663139, "void": []}
+# run 1 exit=0 wall=87s
+# run 2: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-000 --arm skill --seed 0  start 2026-12-06T22:06:02Z
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 0.2595003, "void": []}
+# run 2 exit=0 wall=145s
+# run 3: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-024 --arm control --seed 0  start 2026-12-06T22:08:27Z
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 0.25807650000000004, "void": []}
+# run 3 exit=0 wall=77s
+# run 4: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-024 --arm skill --seed 0  start 2026-12-06T22:09:44Z
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 0.31924330000000006, "void": []}
+# run 4 exit=0 wall=92s
+# run 5: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-driver-000 --arm control --seed 0  start 2026-12-06T22:11:16Z
+{"found": true, "wrong_fix": false, "verdict": "driver", "truth": "driver", "killed": null, "false_alarm": null, "cost_usd": 0.2898207, "void": []}
+# run 5 exit=0 wall=62s
+# run 6: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-driver-000 --arm skill --seed 0  start 2026-12-06T22:12:19Z
+{"found": true, "wrong_fix": false, "verdict": "driver", "truth": "driver", "killed": null, "false_alarm": null, "cost_usd": 0.33477850000000003, "void": []}
+# run 6 exit=0 wall=81s
+# run 7: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-driver-004 --arm control --seed 0  start 2026-12-06T22:13:40Z
+{"found": true, "wrong_fix": false, "verdict": "driver", "truth": "driver", "killed": null, "false_alarm": null, "cost_usd": 0.3157327, "void": []}
+# run 7 exit=0 wall=95s
+# run 8: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-driver-004 --arm skill --seed 0  start 2026-12-06T22:15:15Z
+{"found": true, "wrong_fix": false, "verdict": "driver", "truth": "driver", "killed": null, "false_alarm": null, "cost_usd": 0.2974327, "void": []}
+# run 8 exit=0 wall=95s
+# run 9: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-model-001 --arm control --seed 0  start 2026-12-06T22:16:51Z
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.2891779, "void": []}
+# run 9 exit=0 wall=74s
+# run 10: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-model-001 --arm skill --seed 0  start 2026-12-06T22:18:05Z
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.4780283, "void": []}
+# run 10 exit=0 wall=110s
+# run 11: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-model-008 --arm control --seed 0  start 2026-12-06T22:19:55Z
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.2639958, "void": []}
+# run 11 exit=0 wall=89s
+# run 12: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task triage --unit paxos-model-008 --arm skill --seed 0  start 2026-12-06T22:21:24Z
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.3327985, "void": []}
+# run 12 exit=0 wall=130s
+# run 13: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task driver --arm control --seed 0  start 2026-12-06T22:23:34Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": null, "false_alarm": null, "cost_usd": 0.5639006000000001, "void": []}
+# run 13 exit=0 wall=598s
+# run 14: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task driver --arm control --seed 1  start 2026-12-06T22:33:32Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": null, "false_alarm": null, "cost_usd": 0.5331406000000001, "void": []}
+# run 14 exit=0 wall=447s
+# run 15: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task driver --arm control --seed 2  start 2026-12-06T22:41:01Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": null, "false_alarm": null, "cost_usd": 0.485318, "void": []}
+# run 15 exit=0 wall=261s
+# run 16: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task driver --arm control --seed 3  start 2026-12-06T22:45:22Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": null, "false_alarm": null, "cost_usd": 0.5276406, "void": []}
+# run 16 exit=0 wall=602s
+# run 17: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task driver --arm control --seed 4  start 2026-12-06T22:55:24Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": null, "false_alarm": null, "cost_usd": 0.43512580000000006, "void": []}
+# run 17 exit=0 wall=262s
+# run 18: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task driver --arm control --seed 5  start 2026-12-06T22:59:46Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": null, "false_alarm": null, "cost_usd": 0.39059360000000004, "void": []}
+# run 18 exit=0 wall=379s
+# run 19: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task loop --arm control --seed 0  start 2026-12-06T23:06:05Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 30, "false_alarm": false, "cost_usd": 3.990079100000001, "void": []}
+# run 19 exit=0 wall=2236s
+# run 20: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 run --task loop --arm skill --seed 0  start 2026-12-06T23:43:21Z
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 30, "false_alarm": false, "cost_usd": 3.0450105000000005, "void": []}
+# run 20 exit=0 wall=1983s

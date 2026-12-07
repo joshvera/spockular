@@ -1,0 +1,47 @@
+{
+ "name": "raftrs",
+ "system": "tikv/raft-rs (vendor/raft-rs), a Raft library",
+ "suite_time": "about 75 seconds in release mode",
+ "testbed_repo": "https://github.com/joshvera/conformance-testbed",
+ "testbed_commit": "d340ae1ea49671cae8a46186e279323e113d63d0",
+ "spock_repo": "https://github.com/joshvera/spock",
+ "spock_commit": "f1a3448749788875b7e7c477cd58e43aaafb2b36",
+ "impl": "vendor/raft-rs/src/raft.rs",
+ "driver": "crates/drivers/raftrs/src/lib.rs",
+ "driver_crate": "crates/drivers/raftrs",
+ "driver_package": "raftrs-driver",
+ "spec_dir": "specs/raftrs",
+ "spec": "specs/raftrs/raftrs.spock",
+ "model": "small",
+ "impl_mutants": "eval/mutants/raftrs.json",
+ "consensus": false,
+ "copy": [
+  "vendor/raft-rs"
+ ],
+ "members_extra": [
+  "vendor/raft-rs",
+  "vendor/raft-rs/proto",
+  "vendor/raft-rs/harness",
+  "vendor/raft-rs/datadriven"
+ ],
+ "workspace_toml": "copy",
+ "release": true,
+ "env": {
+  "SPOCK_VM": "1"
+ },
+ "drop_tests": [
+  "generated_code_is_current"
+ ],
+ "tasks": [
+  "triage"
+ ],
+ "model_fns": [
+  "handle_vote",
+  "step",
+  "poll",
+  "maybe_commit",
+  "handle_append_entries",
+  "handle_append_response",
+  "handle_heartbeat"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "cost_usd": 0.5276406,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 40194,
+  "cache_read_input_tokens": 387032,
+  "output_tokens": 6421,
+  "output_tokens_details": {
+   "thinking_tokens": 1194
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 40194,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 775,
+    "cache_read_input_tokens": 51993,
+    "cache_creation_input_tokens": 430,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 430
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 12,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 11,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": ".rs`, and `cargo test -p paxos-driver` passes: 9 tests pass and the 2 marked `#[ignore]` are skipped.\n\n**How it works:** `Paxos` holds the implementation's three acceptors and its `Proposer`. The proposer gets its quorums from the implementation's own `majorities()`, which for three acceptors are the model's `QUORUMS`. The driver also plays the network: it keeps a record of every message ever sent, and nothing is removed, so any message can be delivered again.\n\n- **`phase1a(b)`** records that a 1a message for ballot `b` was sent. The implementation has no call for sending one, so the network records it.\n- **`phase1b(a, b)`** delivers that 1a message to acceptor `a` through `on_prepare`. If the acceptor answers, its promise is recorded as sent.\n- **`phase2a(b, v)`** calls `Proposer::propose` with every promise sent so far. If it proposes, the accept message is recorded as sent.\n- **`phase2b(a, m)`** delivers the accept message `m` to acceptor `a` through `on_accept`. If it votes, the vote is recorded as sent.\n- **`observe`** reads `max_bal`, `max_vbal` and `max_val` from the acceptors' own getters. The four message sets are exactly what the implementation sent, converted to the generated types. Nothing is copied from the model.\n\n**Outcomes:**\n- **`Refused`** only when the implementation itself says no (`on_prepare`, `on_accept` or `propose` returns `None`).\n- **`Unsupported`** when a step asks to deliver a message that was never sent. Only the network can fail that check, so it isn't a verdict on the implementation. The harness skips such probes without judging them, and none of the model's own witness steps hit this case.\n- **`Err(DriverError)`** only for the driver's own faults: an acceptor that doesn't exist, an empty starting configuration, or a promise that names the wrong acceptor or ballot.\n\nI also tried the slow `shrink_walks` test against the larger `three_ballots` model. It hadn't finished after my 5-minute limit, so I stopped it and have no result from it.",
+ "status": "done",
+ "wall_secs": 379.0,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/spockular-runs/driver/paxos-control-s3/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "20",
+  "--no-session-persistence"
+ ]
+}
