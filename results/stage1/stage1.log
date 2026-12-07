@@ -29,3 +29,15 @@
 {"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 29, "false_alarm": false, "cost_usd": 4.0326788, "void": []}
 # run 16 exit=0 wall=4435s
 # run 17: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm control --seed 0  start 2026-12-07T18:45:35Z  load: 119.36 101.62 94.82
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 1.6235216999999997, "void": []}
+# run 17 exit=0 wall=943s
+# run 18: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm skill --seed 0  start 2026-12-07T19:01:18Z  load: 83.94 74.74 74.07
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 1.9034663, "void": []}
+# run 18 exit=0 wall=991s
+# run 19: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm control --seed 1  start 2026-12-07T19:17:49Z  load: 121.27 103.07 86.43
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 1.6640433, "void": []}
+# run 19 exit=0 wall=602s
+# run 20: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm skill --seed 1  start 2026-12-07T19:27:51Z  load: 48.52 60.46 67.71
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 28, "false_alarm": false, "cost_usd": 2.2608965000000008, "void": []}
+# run 20 exit=0 wall=1234s
+# run 21: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target kvs run --task loop --arm control --seed 2  start 2026-12-07T19:48:25Z  load: 134.98 115.74 94.71
