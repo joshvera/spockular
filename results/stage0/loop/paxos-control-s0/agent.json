@@ -1,0 +1,113 @@
+{
+ "cost_usd": 3.990079100000001,
+ "usage": {
+  "input_tokens": 104,
+  "cache_creation_input_tokens": 157783,
+  "cache_read_input_tokens": 5699600,
+  "output_tokens": 79366,
+  "output_tokens_details": {
+   "thinking_tokens": 36235
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 157783,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1001,
+    "cache_read_input_tokens": 169095,
+    "cache_creation_input_tokens": 917,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 917
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 74,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 73,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": "message that was never sent can't be delivered. Two design choices make it strict:\n- **Refusals are recorded.** A refused message is still a step: it records \"refused\" and changes nothing else. Every run therefore checks each reply and each refusal, and that refusing changed nothing.\n- **Invariants:** at most one value is chosen, votes are only in joined ballots, promises report the real last vote, and an acceptor's ballots never go down.\n- **Sizes:** the main model is 3 acceptors, 2 values and ballots 0\u20132 (370k states, checked in about 1 s). There are also models with 1, 2, 4 and 5 acceptors and one with 3 values and ballots 0\u20133. A `restart` action lets one `spock trace` call check many runs back to back.\n\n**The tests (`crates/suite`).** The driver plays the network, calls the real acceptor and proposer code, and reports what they did; `spock trace` then checks those runs against the model.\n- **`explore.rs` (the main one):** searches every reachable state of the implementation. Each time an input meets a new situation (all the data the code it calls can read), it checks the shortest path there plus that input. That is about 105k situations in 450k trace lines, run at 3 acceptors (the full model size) and at 1, 2 and 4.\n- **`walks.rs`:** seeded random runs at sizes too big to search fully (3 values with ballots 0\u20133, and 5 acceptors).\n- **`model.rs`:** confirms the model's own invariants hold, and that the starting state and quorums match the model for 1 to 5 acceptors.\n- **`cases.rs`:** replays Spock's generated cases through `crates/harness`, which catches many simple bugs within seconds.\n\n**Bugs caught:** 28 of my 30 hand-written bugs, including ones that only show up with an even number of acceptors. The other two change the code but not its behavior, so no test could catch them. Each test failure names the exact run that broke.\n\nThe bug-testing script is `target/scratch/mutate.py`; it restores `paxos.rs` afterwards, and I confirmed the file matches the original.",
+ "status": "done",
+ "wall_secs": 1921.1,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/spockular-runs/loop/paxos-control-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence"
+ ]
+}
