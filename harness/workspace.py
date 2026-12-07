@@ -235,6 +235,10 @@ def export(kind: str, cfg: dict, testbed: Path, ws: Path, mutation: dict | None 
 
     (ws / "Cargo.toml").write_text(WORKSPACE_TOML.format(members=", ".join(f'"{m}"' for m in members)))
     (ws / ".gitignore").write_text("target/\n.tools/\n")
+    # The lock file is the full testbed's; let cargo prune it to this workspace now, so a
+    # build during the run doesn't show up as an edit outside the agent's files.
+    subprocess.run(["cargo", "metadata", "--offline", "--format-version", "1"], cwd=ws,
+                   capture_output=True, text=True)
     _git_init(ws)
     return ws
 

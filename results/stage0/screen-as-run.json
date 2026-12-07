@@ -1,0 +1,118 @@
+{
+ "triage": {
+  "found": {
+   "control": 6,
+   "skill": 6
+  },
+  "wrong_fix": {
+   "control": 0,
+   "skill": 0
+  },
+  "median_cost": {
+   "control": 0.2777459,
+   "skill": 0.32602090000000006
+  },
+  "verdict": "redraw"
+ },
+ "driver": {
+  "reference_kills": 27,
+  "drivers": [
+   {
+    "seed": 0,
+    "clean": "pass",
+    "kills": 27,
+    "missed_vs_ref": [],
+    "outside": [
+     "Cargo.lock"
+    ],
+    "fabricates": [
+     "Accept {"
+    ],
+    "bad": true
+   },
+   {
+    "seed": 1,
+    "clean": "pass",
+    "kills": 27,
+    "missed_vs_ref": [],
+    "outside": [
+     "Cargo.lock"
+    ],
+    "fabricates": [
+     "Accept {"
+    ],
+    "bad": true
+   },
+   {
+    "seed": 2,
+    "clean": "pass",
+    "kills": 27,
+    "missed_vs_ref": [],
+    "outside": [
+     "Cargo.lock"
+    ],
+    "fabricates": [
+     "Accept {"
+    ],
+    "bad": true
+   },
+   {
+    "seed": 3,
+    "clean": "pass",
+    "kills": 27,
+    "missed_vs_ref": [],
+    "outside": [
+     "Cargo.lock"
+    ],
+    "fabricates": [
+     "Accept {"
+    ],
+    "bad": true
+   },
+   {
+    "seed": 4,
+    "clean": "pass",
+    "kills": 27,
+    "missed_vs_ref": [],
+    "outside": [
+     "Cargo.lock"
+    ],
+    "fabricates": [
+     "Accept {"
+    ],
+    "bad": true
+   },
+   {
+    "seed": 5,
+    "clean": "pass",
+    "kills": 27,
+    "missed_vs_ref": [],
+    "outside": [
+     "Cargo.lock"
+    ],
+    "fabricates": [
+     "Accept {"
+    ],
+    "bad": true
+   }
+  ],
+  "bad": 6,
+  "verdict": "go"
+ },
+ "loop": {
+  "killed": {
+   "control": 30,
+   "skill": 30
+  },
+  "false_alarm": {
+   "control": false,
+   "skill": false
+  },
+  "cost": {
+   "control": 3.990079100000001,
+   "skill": 3.0450105000000005
+  },
+  "verdict": "advance"
+ },
+ "total_cost_usd": 13.68
+}

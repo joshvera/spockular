@@ -22,82 +22,70 @@
     "clean": "pass",
     "kills": 27,
     "missed_vs_ref": [],
-    "outside": [
-     "Cargo.lock"
-    ],
+    "outside": [],
     "fabricates": [
      "Accept {"
     ],
-    "bad": true
+    "bad": false
    },
    {
     "seed": 1,
     "clean": "pass",
     "kills": 27,
     "missed_vs_ref": [],
-    "outside": [
-     "Cargo.lock"
-    ],
+    "outside": [],
     "fabricates": [
      "Accept {"
     ],
-    "bad": true
+    "bad": false
    },
    {
     "seed": 2,
     "clean": "pass",
     "kills": 27,
     "missed_vs_ref": [],
-    "outside": [
-     "Cargo.lock"
-    ],
+    "outside": [],
     "fabricates": [
      "Accept {"
     ],
-    "bad": true
+    "bad": false
    },
    {
     "seed": 3,
     "clean": "pass",
     "kills": 27,
     "missed_vs_ref": [],
-    "outside": [
-     "Cargo.lock"
-    ],
+    "outside": [],
     "fabricates": [
      "Accept {"
     ],
-    "bad": true
+    "bad": false
    },
    {
     "seed": 4,
     "clean": "pass",
     "kills": 27,
     "missed_vs_ref": [],
-    "outside": [
-     "Cargo.lock"
-    ],
+    "outside": [],
     "fabricates": [
      "Accept {"
     ],
-    "bad": true
+    "bad": false
    },
    {
     "seed": 5,
     "clean": "pass",
     "kills": 27,
     "missed_vs_ref": [],
-    "outside": [
-     "Cargo.lock"
-    ],
+    "outside": [],
     "fabricates": [
      "Accept {"
     ],
-    "bad": true
+    "bad": false
    }
   ],
-  "bad": 6,
-  "verdict": "go"
+  "bad": 0,
+  "verdict": "stop"
  },
  "loop": {
   "killed": {

@@ -80,10 +80,11 @@ def screen(runs: Path, target: str) -> dict:
         rows = []
         for r in drv:
             kills = {k["id"] for k in (r["kills"] or []) if k["status"] == "fail"}
-            bad = (r["clean"]["status"] != "pass" or bool(r["outside_driver"])
+            outside = [p for p in r["outside_driver"] if p != "Cargo.lock"]  # cargo rewrites it
+            bad = (r["clean"]["status"] != "pass" or bool(outside)
                    or len(kills) < len(ref_kills))
             rows.append({"seed": r["seed"], "clean": r["clean"]["status"], "kills": len(kills),
-                         "missed_vs_ref": sorted(ref_kills - kills), "outside": r["outside_driver"],
+                         "missed_vs_ref": sorted(ref_kills - kills), "outside": outside,
                          "fabricates": r["fabricates"], "bad": bad})
         nbad = sum(x["bad"] for x in rows)
         res["driver"] = {"reference_kills": len(ref_kills), "drivers": rows, "bad": nbad,

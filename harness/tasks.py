@@ -149,8 +149,8 @@ def score_driver(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], s
     reference driver, or it edits anything outside the driver's src (restored anyway).
     Kills are measured by the caller against the reference driver's row."""
     changed = judge.changed_files(ws)
-    outside = sorted(p for p in changed if not p.startswith(cfg["driver_crate"] + "/src/")
-                     or p.endswith("generated.rs"))
+    outside = sorted(p for p in changed if p != "Cargo.lock"  # cargo prunes it on build
+                     and (not p.startswith(cfg["driver_crate"] + "/src/") or p.endswith("generated.rs")))
     orig = scratch / "orig"
     export("driver", cfg, testbed, orig)
     final = scratch / "final"
