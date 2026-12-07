@@ -21,12 +21,18 @@ feature, judge what modelling it costs, and choose.
 
 ## Loop
 
-1. **Map.** Run `gapmap.py`. Read `features` (ranked by stake), then each top
+1. **Map.** Run `gapmap.py`. Read `kill_features` when killing tests exist, else `features` (ranked by stake), then each top
    feature's frontiers: their decisions (`head`), concepts marked absent from the
    spec, and `via` (helpers reached only through this frontier).
-2. **Separate width from the rest.** A stake mutant in `reached_unkilled` is not a
-   width gap. The walks run its code, so the fix is observation (driver fields,
-   spec comparisons) or walk shape, not more model. Do not widen for it.
+2. **Separate reach from infection, by killing test.** A stake mutant in
+   `reached_unkilled` runs under the walks, but that does not make it an
+   observation gap. On raft-rs, most such mutants die only in tests that turn on
+   a feature or `Config` value the model lacks (conf changes, a pinned
+   `disable_proposal_forwarding`), so they are width one level down. Run
+   `killtests.py` and map with `--kills` and `--pinned`. A reached mutant whose
+   killing tests share a group with unreached mutants goes with that feature. A
+   mutant tagged with a pinned field goes to a config matrix (model constants
+   driving the driver's `Config`). Only what is left is observation or aiming.
 3. **Name and merge.** Feature labels come from test names and are rough, and one
    concept can be split over several groups (read index, snapshots on raft-rs).
    Merge groups that are one modelling concept, and name each in the system's
