@@ -117,3 +117,14 @@
 {"found": true, "wrong_fix": false, "verdict": "driver", "truth": "driver", "killed": null, "false_alarm": null, "cost_usd": 0.5735333000000001, "void": []}
 # run 8 exit=0 wall=2777s
 # run 9: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-032 --arm control --seed 0  start 2026-12-08T12:47:35Z  load: 6.55 8.50 9.58
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.5380251000000001, "void": []}
+# run 9 exit=0 wall=2041s
+# run 10: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-032 --arm skill --seed 0  start 2026-12-08T13:21:36Z  load: 13.97 6.33 5.21
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.6578404999999999, "void": []}
+# run 10 exit=0 wall=2576s
+# run 11: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-002 --arm control --seed 0  start 2026-12-08T14:04:32Z  load: 6.11 5.52 6.11
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.8420629000000001, "void": []}
+# run 11 exit=0 wall=2835s
+# run 12: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-002 --arm skill --seed 0  start 2026-12-08T14:51:47Z  load: 8.23 14.63 20.42
+{"found": true, "wrong_fix": false, "verdict": "model", "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0.5285865000000001, "void": []}
+# run 12 exit=0 wall=2949s
