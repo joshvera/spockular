@@ -95,3 +95,11 @@
 {"found": false, "wrong_fix": false, "verdict": null, "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0, "void": ["agent made no tool calls (exit 1): You've hit your weekly limit \u00b7 resets 2am (America/Mexico_City) \u00b7 out of usage credits"]}
 # run 9 exit=0 wall=159s
 # run 10: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-032 --arm skill --seed 0  start 2026-12-08T07:50:24Z  load: 40.93 48.74 48.52
+{"found": false, "wrong_fix": false, "verdict": null, "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0, "void": ["agent made no tool calls (exit 1): You've hit your weekly limit \u00b7 resets 2am (America/Mexico_City) \u00b7 out of usage credits"]}
+# run 10 exit=0 wall=156s
+# run 11: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-008 --arm control --seed 0  start 2026-12-08T07:53:00Z  load: 38.21 46.15 47.57
+{"found": false, "wrong_fix": false, "verdict": null, "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0, "void": ["agent made no tool calls (exit 1): You've hit your weekly limit \u00b7 resets 2am (America/Mexico_City) \u00b7 out of usage credits"]}
+# run 11 exit=0 wall=168s
+# run 12: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-model-008 --arm skill --seed 0  start 2026-12-08T07:55:49Z  load: 41.83 46.59 47.61
+{"found": false, "wrong_fix": false, "verdict": null, "truth": "model", "killed": null, "false_alarm": null, "cost_usd": 0, "void": ["agent made no tool calls (exit 1): You've hit your weekly limit \u00b7 resets 2am (America/Mexico_City) \u00b7 out of usage credits"]}
+# run 12 exit=0 wall=158s
