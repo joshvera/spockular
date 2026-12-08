@@ -53,3 +53,7 @@
 {"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 35, "false_alarm": false, "cost_usd": 2.0611474000000003, "void": []}
 # run 24 exit=0 wall=3484s
 # run 25: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm control --seed 1  start 2026-12-07T23:41:39Z  load: 118.31 129.60 132.00
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 35, "false_alarm": false, "cost_usd": 2.4415157, "void": []}
+# run 25 exit=0 wall=8299s
+# run 26: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm skill --seed 1  start 2026-12-08T01:59:58Z  load: 39.80 84.18 120.99
+# 2026-12-08T02:19:40Z: killed 2 orphaned test binaries (pids 55002, 70602; ~3h50m at ~300% CPU each) from finished run 23's kill table (.scratch/inbox-control-s0/kills): the kill-table timeout killed cargo but not the test binary. They overlapped runs 24-26, so those runs' wall times are inflated.
