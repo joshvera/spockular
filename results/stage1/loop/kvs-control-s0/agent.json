@@ -1,0 +1,118 @@
+{
+ "cost_usd": 1.6235216999999997,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 89098,
+  "cache_read_input_tokens": 1770548,
+  "output_tokens": 27813,
+  "output_tokens_details": {
+   "thinking_tokens": 8643
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 89098,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1083,
+    "cache_read_input_tokens": 100872,
+    "cache_creation_input_tokens": 455,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 455
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 34,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  },
+  {
+   "name": "cc-plugin-easel",
+   "path": "builtin",
+   "source": "cc-plugin-easel@builtin"
+  }
+ ],
+ "tool_calls": 33,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": " because shrinking a failing run takes extra time. I couldn't use git in the sandbox, so I confirmed `kvs.rs` is back to its original by spot-checking its contents and re-running the suite clean.\n\n**How the model works (`specs/kvs.spock`)**\n- Every call is a step in the model, whether it succeeds or fails. A `last` field records the result (`Done`, `NotOpen`, `Conflict`, \u2026), so the exact error returned is checked.\n- The model's state matches the store's observers field for field: `get`, `is_open`, `read`, `written` and `missed`. Every logged step is checked against all of them.\n- It also states DESCRIPTION.md's rules as properties:\n  - a transaction reads its snapshot;\n  - a closed transaction shows nothing;\n  - a failed call changes nothing;\n  - first committer wins;\n  - every commit shows up in other open transactions' `missed`.\n- `spock check` passes with 2 transactions, 2 keys and 2 values (152k states, about 1.5 s). I made sure the properties can fail: with the conflict check or the `missed` bookkeeping removed from the model, the check reports a violation.\n- A second size with 3 of each is used only for checking runs.\n\n**Tests (`crates/suite/tests/conformance.rs`, driver in `crates/suite/src/lib.rs`)**\n- `the_model_holds`: `spock check` on the small size.\n- `generated_witnesses`: Spock's own generated cases (the shortest run for each action, plus 53 cases each aimed at one plausible wrong write) are replayed against the store through the harness.\n- `walks_small` and `walks_wide`: long random runs, 160 \u00d7 1500 calls on the small size and 48 \u00d7 1500 on the wide one. Each step prefers a call not yet tried from the current state, and every run is checked whole by `spock trace`. When a run fails, the test cuts it down to a shorter failing run and prints it line by line.\n\nRuns use a fixed seed, so every run of the suite makes the same calls. The driver gives keys, values and transaction ids nonzero numbers, so a stray `unwrap_or(0)` can't be mistaken for a real value.",
+ "status": "done",
+ "wall_secs": 608.5,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/loop/kvs-control-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence"
+ ]
+}

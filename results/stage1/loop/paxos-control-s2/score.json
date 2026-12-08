@@ -1,0 +1,592 @@
+{
+ "changed": {
+  ".spock-docs/README.md": "added",
+  ".spock-docs/design/rfd0008-slice2-log-mapping.md": "added",
+  ".spock-docs/exit-codes.md": "added",
+  ".spock-docs/rfds/RFD0001-spock-language.md": "added",
+  ".spock-docs/rfds/RFD0002-never-rerun-unchanged-checks.md": "added",
+  ".spock-docs/rfds/RFD0003-the-oracle.md": "added",
+  ".spock-docs/rfds/RFD0004-compiled-engine.md": "added",
+  ".spock-docs/rfds/RFD0005-refinement.md": "added",
+  ".spock-docs/rfds/RFD0006-liveness.md": "added",
+  ".spock-docs/rfds/RFD0007-symmetry-and-views.md": "added",
+  ".spock-docs/rfds/RFD0008-trace-validation.md": "added",
+  ".spock-docs/rfds/RFD0009-contracts-and-proofs.md": "added",
+  ".spock-docs/rfds/RFD0010-gpu-model-checking.md": "added",
+  ".spock-docs/rfds/RFD0011-wasm-and-workers.md": "added",
+  ".spock-docs/rfds/RFD0012-branching-and-bounded-properties.md": "added",
+  ".spock-docs/rfds/RFD0013-test-runner-integrations.md": "added",
+  ".spock-docs/rfds/RFD0014-live-telemetry.md": "added",
+  ".spock-docs/rfds/RFD0015-continuous-trace-monitor.md": "added",
+  ".spock-docs/rfds/RFD0016-test-generation.md": "added",
+  ".spock-docs/rfds/RFD0017-action-footprints.md": "added",
+  ".spock-docs/rfds/RFD0018-shrinking.md": "added",
+  "Cargo.toml": "modified",
+  "crates/suite/src/lib.rs": "modified",
+  "crates/suite/tests/conformance.rs": "added",
+  "specs/paxos.spock": "added"
+ },
+ "clean": [
+  {
+   "status": "pass",
+   "secs": 59.0,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 39.4,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 40.4,
+   "failed": []
+  }
+ ],
+ "false_alarm": false,
+ "kills": [
+  {
+   "id": "paxos-000",
+   "status": "fail",
+   "secs": 11.1,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-001",
+   "status": "fail",
+   "secs": 4.5,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-002",
+   "status": "fail",
+   "secs": 4.5,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-003",
+   "status": "fail",
+   "secs": 10.9,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-005",
+   "status": "fail",
+   "secs": 5.3,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-007",
+   "status": "fail",
+   "secs": 5.1,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-008",
+   "status": "fail",
+   "secs": 9.1,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-010",
+   "status": "fail",
+   "secs": 8.9,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-011",
+   "status": "fail",
+   "secs": 12.6,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-012",
+   "status": "fail",
+   "secs": 8.6,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-013",
+   "status": "fail",
+   "secs": 8.1,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-014",
+   "status": "fail",
+   "secs": 164.7,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-016",
+   "status": "fail",
+   "secs": 8.2,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-017",
+   "status": "fail",
+   "secs": 15.4,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-018",
+   "status": "fail",
+   "secs": 162.2,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-019",
+   "status": "fail",
+   "secs": 38.3,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_two_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-020",
+   "status": "fail",
+   "secs": 39.1,
+   "failed": [
+    "coverage_goals_two_acceptors",
+    "random_walks_two_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-021",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-022",
+   "status": "fail",
+   "secs": 156.6,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-023",
+   "status": "fail",
+   "secs": 8.8,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-024",
+   "status": "fail",
+   "secs": 8.5,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-025",
+   "status": "fail",
+   "secs": 142.9,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-026",
+   "status": "fail",
+   "secs": 7.5,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises",
+    "|",
+    "|",
+    "|",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "paxos-031",
+   "status": "fail",
+   "secs": 35.2,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-032",
+   "status": "fail",
+   "secs": 7.1,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-033",
+   "status": "compile_error",
+   "secs": 0.1,
+   "failed": []
+  },
+  {
+   "id": "paxos-034",
+   "status": "fail",
+   "secs": 33.4,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "random_walks_four_acceptors"
+   ]
+  },
+  {
+   "id": "paxos-035",
+   "status": "fail",
+   "secs": 7.1,
+   "failed": [
+    "coverage_goals_four_acceptors",
+    "coverage_goals_three_acceptors",
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_changed_vote",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-036",
+   "status": "fail",
+   "secs": 32.9,
+   "failed": [
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-037",
+   "status": "fail",
+   "secs": 23.9,
+   "failed": [
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-038",
+   "status": "fail",
+   "secs": 24.1,
+   "failed": [
+    "coverage_goals_two_acceptors",
+    "model_walks_three_acceptors",
+    "random_walks_four_acceptors",
+    "random_walks_three_acceptors",
+    "random_walks_two_acceptors",
+    "seek_chosen_then_moved_on",
+    "seek_mixed_promises"
+   ]
+  },
+  {
+   "id": "paxos-039",
+   "status": "compile_error",
+   "secs": 0.1,
+   "failed": []
+  }
+ ],
+ "killed": 30,
+ "task": "loop",
+ "unit": null,
+ "arm": "control",
+ "seed": 2,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 5.854261300000001,
+ "usage": {
+  "input_tokens": 186,
+  "cache_creation_input_tokens": 193478,
+  "cache_read_input_tokens": 13271781,
+  "output_tokens": 82559,
+  "output_tokens_details": {
+   "thinking_tokens": 28373
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 193478,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1254,
+    "cache_read_input_tokens": 205541,
+    "cache_creation_input_tokens": 166,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 166
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 114,
+ "wall_secs": 4395.3,
+ "status": "done",
+ "void": []
+}

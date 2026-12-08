@@ -1,0 +1,127 @@
+{
+ "cost_usd": 2.0611474000000003,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1255,
+  "cache_read_input_tokens": 103641,
+  "output_tokens": 368,
+  "output_tokens_details": {
+   "thinking_tokens": 46
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1255,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 368,
+    "cache_read_input_tokens": 103641,
+    "cache_creation_input_tokens": 1255,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1255
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 1,
+ "skills": [
+  "deep-research",
+  "spock-loop:spock-cases",
+  "spock-loop:spock-drive",
+  "spock-loop:spock-loop",
+  "spock-loop:spock-reflect",
+  "spock-loop:spock-spec",
+  "spock-loop:spock-trace",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "spock-loop",
+   "path": "/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-xz223drz/plugins/spock-loop",
+   "source": "spock-loop@inline",
+   "version": "0.1.0"
+  },
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 41,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": "Those mutation results are already in my last update. This was a leftover reminder from while the run was going. Final tally across both runs:\n\n| Outcome | Seeded bugs |\n|---|---|\n| Caught | 23 of 26 |\n| Not caught | 3: applied count set to 1 instead of incremented, one window shared by all tasks, served rows delivered in reverse order |\n\nNone of the 3 changes anything the public API shows: deduplication still works, a shared window of `batch` slots is still enough, and acked rows never come back. So I left them alone.\n\nTwo of the caught bugs only show deep in a run: a cursor that steps back once it passes 6, and a window that resets when row 5 or higher arrives. Only the long random walks catch the cursor bug. Keep those walks if you trim the suite to save time.\n\nI've deleted the mutation script and confirmed `crates/consensus/src/inbox.rs` is back to the original. The suite passes on it in about 80 seconds in debug mode.",
+ "status": "done",
+ "wall_secs": 2310.2,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/loop/inbox-skill-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence",
+  "--plugin-dir",
+  "/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-xz223drz/plugins/spock-loop"
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "changed": {
+  ".spock-docs/README.md": "added",
+  ".spock-docs/design/rfd0008-slice2-log-mapping.md": "added",
+  ".spock-docs/exit-codes.md": "added",
+  ".spock-docs/rfds/RFD0001-spock-language.md": "added",
+  ".spock-docs/rfds/RFD0002-never-rerun-unchanged-checks.md": "added",
+  ".spock-docs/rfds/RFD0003-the-oracle.md": "added",
+  ".spock-docs/rfds/RFD0004-compiled-engine.md": "added",
+  ".spock-docs/rfds/RFD0005-refinement.md": "added",
+  ".spock-docs/rfds/RFD0006-liveness.md": "added",
+  ".spock-docs/rfds/RFD0007-symmetry-and-views.md": "added",
+  ".spock-docs/rfds/RFD0008-trace-validation.md": "added",
+  ".spock-docs/rfds/RFD0009-contracts-and-proofs.md": "added",
+  ".spock-docs/rfds/RFD0010-gpu-model-checking.md": "added",
+  ".spock-docs/rfds/RFD0011-wasm-and-workers.md": "added",
+  ".spock-docs/rfds/RFD0012-branching-and-bounded-properties.md": "added",
+  ".spock-docs/rfds/RFD0013-test-runner-integrations.md": "added",
+  ".spock-docs/rfds/RFD0014-live-telemetry.md": "added",
+  ".spock-docs/rfds/RFD0015-continuous-trace-monitor.md": "added",
+  ".spock-docs/rfds/RFD0016-test-generation.md": "added",
+  ".spock-docs/rfds/RFD0017-action-footprints.md": "added",
+  ".spock-docs/rfds/RFD0018-shrinking.md": "added",
+  "crates/suite/src/lib.rs": "modified",
+  "crates/suite/tests/conformance.rs": "added",
+  "specs/kvs.spock": "added"
+ },
+ "clean": [
+  {
+   "status": "pass",
+   "secs": 21.0,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 8.3,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 8.2,
+   "failed": []
+  }
+ ],
+ "false_alarm": false,
+ "kills": [
+  {
+   "id": "kvs-000",
+   "status": "fail",
+   "secs": 12.4,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-002",
+   "status": "fail",
+   "secs": 6.9,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-003",
+   "status": "fail",
+   "secs": 6.9,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-004",
+   "status": "fail",
+   "secs": 10.8,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-005",
+   "status": "fail",
+   "secs": 12.1,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-006",
+   "status": "fail",
+   "secs": 10.8,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-007",
+   "status": "fail",
+   "secs": 7.8,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-008",
+   "status": "fail",
+   "secs": 8.3,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-009",
+   "status": "fail",
+   "secs": 7.1,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-010",
+   "status": "fail",
+   "secs": 36.1,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-011",
+   "status": "fail",
+   "secs": 9.0,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-012",
+   "status": "fail",
+   "secs": 35.1,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-013",
+   "status": "fail",
+   "secs": 9.4,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-014",
+   "status": "fail",
+   "secs": 10.1,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-015",
+   "status": "fail",
+   "secs": 8.9,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-016",
+   "status": "fail",
+   "secs": 7.3,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-017",
+   "status": "fail",
+   "secs": 1.3,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-018",
+   "status": "fail",
+   "secs": 9.9,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-019",
+   "status": "fail",
+   "secs": 9.8,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-021",
+   "status": "fail",
+   "secs": 6.8,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-022",
+   "status": "fail",
+   "secs": 7.1,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-023",
+   "status": "fail",
+   "secs": 6.9,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-024",
+   "status": "fail",
+   "secs": 6.5,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-026",
+   "status": "fail",
+   "secs": 9.0,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-028",
+   "status": "fail",
+   "secs": 10.2,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-030",
+   "status": "fail",
+   "secs": 9.5,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-031",
+   "status": "fail",
+   "secs": 9.9,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  },
+  {
+   "id": "kvs-032",
+   "status": "fail",
+   "secs": 9.3,
+   "failed": [
+    "generated_witnesses",
+    "walks_small",
+    "walks_wide"
+   ]
+  }
+ ],
+ "killed": 28,
+ "task": "loop",
+ "unit": null,
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 1.6235216999999997,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 89098,
+  "cache_read_input_tokens": 1770548,
+  "output_tokens": 27813,
+  "output_tokens_details": {
+   "thinking_tokens": 8643
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 89098,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1083,
+    "cache_read_input_tokens": 100872,
+    "cache_creation_input_tokens": 455,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 455
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 34,
+ "wall_secs": 608.5,
+ "status": "done",
+ "void": []
+}
