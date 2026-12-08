@@ -143,10 +143,10 @@ serde_json.workspace = true
 
 def _copy(src: Path, dst: Path) -> None:
     if src.is_dir():
-        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("target", ".git"))
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("target", ".git"), copy_function=shutil.copy)
     else:
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
+        shutil.copy(src, dst)
 
 
 def _drop_test(path: Path, name: str) -> None:

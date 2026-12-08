@@ -87,10 +87,10 @@ def restore(ws: Path, original: Path, rels: list[str]) -> None:
             dst.unlink()
         src = original / rel
         if src.is_dir():
-            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("target", ".git"))
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("target", ".git"), copy_function=shutil.copy)
         elif src.exists():
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+            shutil.copy(src, dst)
 
 
 def kill_table(ws: Path, package: str, mutants: list[dict], spock_bin: str, clean_secs: float,
@@ -104,7 +104,7 @@ def kill_table(ws: Path, package: str, mutants: list[dict], spock_bin: str, clea
         copy = scratch / "ws"
         if copy.exists():
             shutil.rmtree(copy)
-        shutil.copytree(ws, copy, ignore=shutil.ignore_patterns("target", ".git"))
+        shutil.copytree(ws, copy, ignore=shutil.ignore_patterns("target", ".git"), copy_function=shutil.copy)
         try:
             apply_diff(copy / m["file"], m["diff"])
         except ValueError as e:

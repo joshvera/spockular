@@ -134,7 +134,7 @@ def score_triage(cfg: dict, testbed: Path, ws: Path, mutant: dict, sentinel_muta
     final = scratch / "final"
     if final.exists():
         shutil.rmtree(final)
-    shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools"))
+    shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools"), copy_function=shutil.copy)
     judge.restore(final, orig, [cfg["driver_crate"] + "/tests", cfg["driver_crate"] + "/src/generated.rs"])
     suite = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target", cfg=cfg)
     green = suite["status"] == "pass"
@@ -171,7 +171,7 @@ def score_driver(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], s
     final = scratch / "final"
     if final.exists():
         shutil.rmtree(final)
-    shutil.copytree(orig, final, ignore=shutil.ignore_patterns("target", ".git"))
+    shutil.copytree(orig, final, ignore=shutil.ignore_patterns("target", ".git"), copy_function=shutil.copy)
     judge.restore(final, ws, [cfg["driver_crate"] + "/src"])
     judge.restore(final, orig, [cfg["driver_crate"] + "/src/generated.rs"])
     clean = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target", cfg=cfg)
@@ -198,7 +198,7 @@ def score_loop(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], spo
     final = scratch / "final"
     if final.exists():
         shutil.rmtree(final)
-    shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools", ".spock-docs"))
+    shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools", ".spock-docs"), copy_function=shutil.copy)
     judge.restore(final, orig, ["crates/consensus", "crates/harness"])
     cleans = [judge.run_suite(final, "suite", spock_bin, timeout=1800, target_dir=scratch / "target", cfg=cfg)
               for _ in range(clean_repeats)]

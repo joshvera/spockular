@@ -17,7 +17,7 @@
    "kind": "implementation"
   },
   {
-   "id": "raftrs-driver-017",
+   "id": "raftrs-driver-004",
    "kind": "driver"
   },
   {
@@ -29,7 +29,7 @@
    "kind": "model"
   },
   {
-   "id": "raftrs-model-008",
+   "id": "raftrs-model-002",
    "kind": "model"
   }
  ],
@@ -279,5 +279,13 @@
     "secs": 25.2
    }
   ]
+ },
+ "replaced": {
+  "why": "The first draw reused one cargo target dir across candidates and copied files with their old mtimes, so a candidate drawn after a raft.rs mutant could run that mutant's stale build. driver-017 and model-008 pass the suite on a clean build. Replacements are the next qualifying mutants in the same seeded order, checked on a clean build (driver-043/033 compile errors, driver-022 and model-011 pass). Fix: harness copies files with fresh mtimes.",
+  "map": {
+   "raftrs-driver-017": "raftrs-driver-004",
+   "raftrs-model-008": "raftrs-model-002"
+  },
+  "date": "2026-12-08"
  }
 }
