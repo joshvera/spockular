@@ -57,3 +57,17 @@
 # run 25 exit=0 wall=8299s
 # run 26: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm skill --seed 1  start 2026-12-08T01:59:58Z  load: 39.80 84.18 120.99
 # 2026-12-08T02:19:40Z: killed 2 orphaned test binaries (pids 55002, 70602; ~3h50m at ~300% CPU each) from finished run 23's kill table (.scratch/inbox-control-s0/kills): the kill-table timeout killed cargo but not the test binary. They overlapped runs 24-26, so those runs' wall times are inflated.
+# 2026-12-08T02:26:20Z: run 26 (inbox loop skill s1) VOID: its harness died while scoring the kill table (agent had finished, cost in agent.json); dir moved to ~/spockular-runs/.void/stage1/. Killed orphan test binary pid 62446. Paused for FuzzTLA; will restart at run 26 with CARGO_BUILD_JOBS=6 RUST_TEST_THREADS=4 and harness 2ae659e (judge kills the process group on timeout).
+# run 26: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm skill --seed 1  start 2026-12-08T02:27:20Z  load: 31.88 49.87 76.19
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 35, "false_alarm": false, "cost_usd": 1.4837401999999997, "void": []}
+# run 26 exit=0 wall=1790s
+# run 27: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm control --seed 2  start 2026-12-08T02:57:10Z  load: 19.74 37.51 67.66
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 35, "false_alarm": false, "cost_usd": 1.8392450000000002, "void": []}
+# run 27 exit=0 wall=2384s
+# run 28: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target inbox run --task loop --arm skill --seed 2  start 2026-12-08T04:07:58Z  load: 13.12 10.16 12.45
+{"found": null, "wrong_fix": null, "verdict": null, "truth": null, "killed": 35, "false_alarm": false, "cost_usd": 2.3871127000000003, "void": []}
+# run 28 exit=0 wall=1212s
+# run 1: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm control --seed 0  start 2026-12-08T04:28:10Z  load: 40.66 55.36 46.74
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": null, "void": []}
+# run 1 exit=0 wall=2873s
+# run 2: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm skill --seed 0  start 2026-12-08T05:16:03Z  load: 34.12 36.07 31.58

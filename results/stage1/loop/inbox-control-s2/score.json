@@ -1,0 +1,517 @@
+{
+ "changed": {
+  ".spock-docs/README.md": "added",
+  ".spock-docs/design/rfd0008-slice2-log-mapping.md": "added",
+  ".spock-docs/exit-codes.md": "added",
+  ".spock-docs/rfds/RFD0001-spock-language.md": "added",
+  ".spock-docs/rfds/RFD0002-never-rerun-unchanged-checks.md": "added",
+  ".spock-docs/rfds/RFD0003-the-oracle.md": "added",
+  ".spock-docs/rfds/RFD0004-compiled-engine.md": "added",
+  ".spock-docs/rfds/RFD0005-refinement.md": "added",
+  ".spock-docs/rfds/RFD0006-liveness.md": "added",
+  ".spock-docs/rfds/RFD0007-symmetry-and-views.md": "added",
+  ".spock-docs/rfds/RFD0008-trace-validation.md": "added",
+  ".spock-docs/rfds/RFD0009-contracts-and-proofs.md": "added",
+  ".spock-docs/rfds/RFD0010-gpu-model-checking.md": "added",
+  ".spock-docs/rfds/RFD0011-wasm-and-workers.md": "added",
+  ".spock-docs/rfds/RFD0012-branching-and-bounded-properties.md": "added",
+  ".spock-docs/rfds/RFD0013-test-runner-integrations.md": "added",
+  ".spock-docs/rfds/RFD0014-live-telemetry.md": "added",
+  ".spock-docs/rfds/RFD0015-continuous-trace-monitor.md": "added",
+  ".spock-docs/rfds/RFD0016-test-generation.md": "added",
+  ".spock-docs/rfds/RFD0017-action-footprints.md": "added",
+  ".spock-docs/rfds/RFD0018-shrinking.md": "added",
+  "crates/suite/src/lib.rs": "modified",
+  "crates/suite/tests/conformance.rs": "added",
+  "specs/inbox.spock": "added"
+ },
+ "clean": [
+  {
+   "status": "pass",
+   "secs": 28.9,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 25.7,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 26.0,
+   "failed": []
+  }
+ ],
+ "false_alarm": false,
+ "kills": [
+  {
+   "id": "inbox-000",
+   "status": "fail",
+   "secs": 11.9,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-001",
+   "status": "fail",
+   "secs": 107.9,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-002",
+   "status": "fail",
+   "secs": 9.0,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-003",
+   "status": "fail",
+   "secs": 106.0,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-004",
+   "status": "fail",
+   "secs": 66.1,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-005",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-006",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-007",
+   "status": "fail",
+   "secs": 66.3,
+   "failed": [
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-008",
+   "status": "fail",
+   "secs": 6.3,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-009",
+   "status": "fail",
+   "secs": 6.7,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-010",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-011",
+   "status": "fail",
+   "secs": 20.7,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-012",
+   "status": "fail",
+   "secs": 20.4,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-013",
+   "status": "fail",
+   "secs": 19.9,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-014",
+   "status": "fail",
+   "secs": 0.6,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-022",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-023",
+   "status": "fail",
+   "secs": 0.8,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-024",
+   "status": "fail",
+   "secs": 2.6,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-025",
+   "status": "fail",
+   "secs": 2.7,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-026",
+   "status": "fail",
+   "secs": 2.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "inbox-027",
+   "status": "fail",
+   "secs": 1.6,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "inbox-028",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-029",
+   "status": "fail",
+   "secs": 2.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-030",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-031",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-032",
+   "status": "fail",
+   "secs": 11.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-033",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-034",
+   "status": "fail",
+   "secs": 1.0,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-035",
+   "status": "fail",
+   "secs": 0.5,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-036",
+   "status": "fail",
+   "secs": 6.8,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-037",
+   "status": "fail",
+   "secs": 217.3,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-039",
+   "status": "fail",
+   "secs": 20.9,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-040",
+   "status": "fail",
+   "secs": 20.4,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-041",
+   "status": "fail",
+   "secs": 64.1,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  },
+  {
+   "id": "inbox-042",
+   "status": "fail",
+   "secs": 67.0,
+   "failed": [
+    "batch_of_one",
+    "batch_of_three",
+    "small_two_tasks_batch_of_two",
+    "three_tasks",
+    "wide_more_rows_and_failures"
+   ]
+  }
+ ],
+ "killed": 35,
+ "task": "loop",
+ "unit": null,
+ "arm": "control",
+ "seed": 2,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 1.8392450000000002,
+ "usage": {
+  "input_tokens": 66,
+  "cache_creation_input_tokens": 87087,
+  "cache_read_input_tokens": 2272724,
+  "output_tokens": 34379,
+  "output_tokens_details": {
+   "thinking_tokens": 13105
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 87087,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1077,
+    "cache_read_input_tokens": 99141,
+    "cache_creation_input_tokens": 175,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 175
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 43,
+ "wall_secs": 1433.5,
+ "status": "done",
+ "void": []
+}
