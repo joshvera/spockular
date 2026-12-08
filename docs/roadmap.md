@@ -59,6 +59,18 @@ any scoring (the full table and reasons are in the project report
    Build loose-model units (one `require` deleted, gold invariant held out) and
    run Ablation 4 in [ablation.md](ablation.md) only if at least 16 exist.
 
+5. **History requirements: ghost fields or past operators**, gated, not
+   scheduled. Spock's F0009 keeps `spock trace` without a past monitor and
+   documents ghost-field idioms instead; its third condition for reopening is
+   this study. At least 10 authors per arm write the same history requirements
+   as past properties and as ghost fields, graded by verdict equivalence
+   against a verified reference on a model with merged paths. Run it only once
+   F0009's first two conditions hold (binders and constraints admitted in
+   history predicates, and past properties used in two non-example specs). If
+   ghosts are wrong materially more often, that reopens the monitor in Spock;
+   if not, a "write history requirements" section in the `spock-spec` skill is
+   the candidate, and it gets an ablation like any other skill.
+
 ## Guidance (unevidenced)
 
 - [`playbooks/logging.md`](../playbooks/logging.md): the 12 logging rules,
