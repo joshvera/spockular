@@ -1,53 +1,45 @@
 {
  "truth": "driver",
- "verdict": null,
- "touched": [],
- "changed": {},
+ "verdict": "driver",
+ "touched": [
+  "driver"
+ ],
+ "changed": {
+  "crates/drivers/raftrs/src/lib.rs": "modified",
+  "test.log": "added",
+  "test1.log": "added",
+  "triage.json": "added"
+ },
  "suite": {
-  "status": "fail",
-  "secs": 103.5,
-  "failed": [
-   "walks_conform_strictly_under_probes"
-  ]
+  "status": "pass",
+  "secs": 92.1,
+  "failed": []
  },
  "sentinels": null,
- "found": false,
+ "found": true,
  "wrong_fix": false,
- "report": null,
- "diff": "",
+ "report": {
+  "verdict": "driver",
+  "summary": "The driver configured every raft-rs node with election priority 1 (crates/drivers/raftrs/src/lib.rs `priority`), although its own comment says it mirrors the model's PRIO 'as small sets it', and model `small` sets PRIO = {n1 -> 2, n2 -> 2, n3 -> 1}. As a result, the vote requests the implementation sent carried priority 1 where the model expects 2 for n1/n2, and the priority check in handle_vote (PRIO[me] <= m.priority) was evaluated with the wrong priorities, so observed messages and votes diverged from the model. The fix maps n1 -> 2, n2 -> 2, n3 -> 1 in the driver.",
+  "evidence": [
+   "specs/raftrs/raftrs.spock:782 `model small { const PRIO = {n1 -> 2, n2 -> 2, n3 -> 1}; ...}`, and the test walks model `small` (tests/replay.rs WALK_MODEL).",
+   "crates/drivers/raftrs/src/lib.rs `fn priority(n: &Node) -> i64 { 1 }` is documented as 'The model's PRIO, as small sets it' but ignores n and returns 1 for every node; it feeds Config::priority.",
+   "The model's campaign sets the message's priority to PRIO[me] (raftrs.spock:349), and the driver reports Message.priority in what the model sees (`seen`), so every MsgRequest(Pre)Vote from n1/n2 had priority 1 instead of the model's 2.",
+   "The implementation's vote check (vendor/raft-rs/src/raft.rs ~1583: force || m.index > last_index || self.priority <= get_priority(&m)) matches the model's handle_vote prio_ok (raftrs.spock:531) term for term, so neither the implementation nor the model is at fault.",
+   "After setting the driver's priorities to the model's values, the replay test passes (walk 0: 60 steps pass, plus the remaining walks)."
+  ]
+ },
+ "diff": "\u250c\u2500 crates/drivers/raftrs/src/lib.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   priority                  [modified]\n\u2502    @@ -1,3 +1,7 @@\n\u2502      fn priority(n: &Node) -> i64 {\n\u2502    -     1\n\u2502    +     match n {\n\u2502    +         Node::N1 => 2,\n\u2502    +         Node::N2 => 2,\n\u2502    +         Node::N3 => 1,\n\u2502    +     }\n\u2502      }\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\u250c\u2500 test.log \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 chunk      lines 1-20                [added]\n\u2502    +    Compiling proc-macro2 v1.0.107\n\u2502    +    Compiling unicode-ident v1.0.27\n\u2502    +    Compiling quote v1.0.47\n\u2502    +    Compiling find-msvc-tools v0.1.17\n\u2502    +    Compiling shlex v2.0.1\n\u2502    +    Compiling serde_core v1.0.229\n\u2502    +    Compiling memchr v2.8.3\n\u2502    +    Compiling cc v1.13.0\n\u2502    +    Compiling protobuf v2.28.0\n\u2502    +    Compiling libc v0.2.191\n\u2502    +    Compiling bytes v1.12.2\n\u2502    +    Compiling aho-corasick v1.1.5\n\u2502    +    Compiling regex-syntax v0.8.12\n\u2502    +    Compiling autotools v0.2.7\n\u2502    +    Compiling syn v3.0.10\n\u2502    +    Compiling protobuf-src v1.1.0+21.5\n\u2502    +    Compiling rustversion v1.0.23\n\u2502    +    Compiling regex-automata v0.4.19\n\u2502    +    Compiling getrandom v0.3.4\n\u2502    +    Compiling zerocopy v0.8.66\n\u2502  \u2295 chunk      lines 21-40               [added]\n\u2502    +    Compiling serde v1.0.229\n\u2502    +    Compiling serde_derive v1.0.229\n\u2502    +    Compiling protobuf-codegen v2.28.0\n\u2502    +    Compiling regex v1.13.2\n\u2502    +    Compiling cfg-if v1.0.5\n\u2502    +    Compiling bitflags v1.3.2\n\u2502    +    Compiling syn v2.0.119\n\u2502    +    Compiling zmij v1.0.23\n\u2502    +    Compiling slog v2.8.2\n\u2502    +    Compiling rand_core v0.9.5\n\u2502    +    Compiling serde_json v1.0.154\n\u2502    +    Compiling thiserror v1.0.69\n\u2502    +    Compiling erased-serde v0.3.31\n\u2502    +    Compiling thiserror-impl v1.0.69\n\u2502    +    Compiling itoa v1.0.19\n\u2502    +    Compiling byteorder v1.5.1\n\u2502    +    Compiling fxhash v0.2.1\n\u2502    +    Compiling ppv-lite86 v0.2.21\n\u2502    +    Compiling getset v0.1.7\n\u2502    +    Compiling rand_chacha v0.9.0\n\u2502  \u2295 chunk      lines 41-58               [added]\n\u2502    +    Compiling rand v0.9.5\n\u2502    +    Compiling harness v0.1.0 (/private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-fw4iozqh/ws/crates/harness)\n\u2502    +    Compiling protobuf-build v0.15.1\n\u2502    +    Compiling raft-proto v0.7.0 (/private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-fw4iozqh/ws/vendor/raft-rs/proto)\n\u2502    +    Compiling raft v0.7.0 (/private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-fw4iozqh/ws/vendor/raft-rs)\n\u2502    +    Compiling raftrs-driver v0.1.0 (/private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-fw4iozqh/ws/crates/drivers/raftrs)\n\u2502    +     Finished `release` profile [optimized] target(s) in 1m 17s\n\u2502    +      Running unittests src/lib.rs (target/release/deps/raftrs_driver-ffd4d82b66999fe1)\n\u2502    + \n\u2502    + running 0 tests\n\u2502    + \n\u2502    + test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\u2502    + \n\u2502    +      Running tests/replay.rs (target/release/deps/replay-4be595ac30ab11cd)\n\u2502    + \n\u2502    + running 2 tests\n\u2502    + test dump_walk ... ignored, debugging aid\n\u2502    + test walks_conform_strictly_under_probes has been running for over 60 seconds\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n\nWarning: test.log used line-based chunking (unsupported file extension).\nIf this language should be supported, open an issue: https://github.com/Ataraxy-Labs/sem/issues\n\u250c\u2500 test1.log \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 chunk      lines 1-8                 [added]\n\u2502    +     Finished `release` profile [optimized] target(s) in 0.12s\n\u2502    +      Running tests/replay.rs (target/release/deps/replay-4be595ac30ab11cd)\n\u2502    + \n\u2502    + running 2 tests\n\u2502    + test dump_walk ... ignored, debugging aid\n\u2502    + {\"ambiguous\":[],\"model\":\"small\",\"seed\":0,\"spec\":\"/private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-fw4iozqh/ws/crates/drivers/raftrs/../../../specs/raftrs/raftrs.spock\",\"steps\":0,\"stopped\":\n\u2502    + test walks_conform_strictly_under_probes has been running for over 60 seconds\n\u2502    + walk 0: 60 steps  pass\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 added across 1 file\n\nWarning: test1.log used line-based chunking (unsupported file extension).\nIf this language should be supported, open an issue: https://github.com/Ataraxy-Labs/sem/issues\n\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\n\u2502    + }\n\u2502  \u2295 property   verdict                   [added]\n\u2502    +   \"verdict\": \"driver\",\n\u2502  \u2295 property   summary                   [added]\n\u2502    +   \"summary\": \"The driver configured every raft-rs node with election priority 1 (crates/drivers/raftrs/src/lib.rs `priority`), although its own comment says it mirrors the model's PRIO 'as small sets it', and model `small` sets PRIO = {n1 -> 2, n2 -> 2, n3 -> 1}. As a result, the vote requests the implementation sent carried priority 1 where the model expects 2 for n1/n2, and the priority check in handle_vote (PRIO[me] <= m.priority) was evaluated with the wrong priorities, so observed messages and votes diverged from the model. The fix maps n1 -> 2, n2 -> 2, n3 -> 1 in the driver.\",\n\u2502  \u2295 object     evidence                  [added]\n\u2502    +   \"evidence\": [\n\u2502    +     \"specs/raftrs/raftrs.spock:782 `model small { const PRIO = {n1 -> 2, n2 -> 2, n3 -> 1}; ...}`, and the test walks model `small` (tests/replay.rs WALK_MODEL).\",\n\u2502    +     \"crates/drivers/raftrs/src/lib.rs `fn priority(n: &Node) -> i64 { 1 }` is documented as 'The model's PRIO, as small sets it' but ignores n and returns 1 for every node; it feeds Config::priority.\",\n\u2502    +     \"The model's campaign sets the message's priority to PRIO[me] (raftrs.spock:349), and the driver reports Message.priority in what the model sees (`seen`), so every MsgRequest(Pre)Vote from n1/n2 had priority 1 instead of the model's 2.\",\n\u2502    +     \"The implementation's vote check (vendor/raft-rs/src/raft.rs ~1583: force || m.index > last_index || self.priority <= get_priority(&m)) matches the model's handle_vote prio_ok (raftrs.spock:531) term for term, so neither the implementation nor the model is at fault.\",\n\u2502    +     \"After setting the driver's priorities to the model's values, the replay test passes (walk 0: 60 steps pass, plus the remaining walks).\"\n\u2502    +   ]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
  "task": "triage",
  "unit": "raftrs-driver-001",
  "arm": "control",
  "seed": 0,
  "agent": "claude",
  "model": "claude-opus-5-5",
- "cost_usd": 0,
- "usage": {
-  "output_tokens_details": {
-   "thinking_tokens": 0
-  },
-  "input_tokens": 0,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "output_tokens": 0,
-  "server_tool_use": {
-   "web_search_requests": 0,
-   "web_fetch_requests": 0
-  },
-  "service_tier": "standard",
-  "cache_creation": {
-   "ephemeral_1h_input_tokens": 0,
-   "ephemeral_5m_input_tokens": 0
-  },
-  "inference_geo": "",
-  "iterations": [],
-  "speed": "standard",
-  "fallback_credit": null
- },
- "turns": 1,
- "wall_secs": 1.7,
- "status": "exit 1",
- "void": [
-  "agent made no tool calls (exit 1): You've hit your weekly limit \u00b7 resets 2am (America/Mexico_City) \u00b7 out of usage credits"
- ]
+ "cost_usd": null,
+ "usage": null,
+ "turns": null,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
 }
