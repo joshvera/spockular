@@ -71,3 +71,15 @@
 {"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": null, "void": []}
 # run 1 exit=0 wall=2873s
 # run 2: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-400 --arm skill --seed 0  start 2026-12-08T05:16:03Z  load: 34.12 36.07 31.58
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 0.9459359, "void": []}
+# run 2 exit=0 wall=2884s
+# run 3: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-283 --arm control --seed 0  start 2026-12-08T06:04:07Z  load: 33.55 37.37 34.69
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 1.0974293999999998, "void": []}
+# run 3 exit=0 wall=1737s
+# run 4: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-283 --arm skill --seed 0  start 2026-12-08T06:33:05Z  load: 38.65 41.12 38.83
+{"found": true, "wrong_fix": false, "verdict": "implementation", "truth": "implementation", "killed": null, "false_alarm": null, "cost_usd": 1.3441234000000002, "void": []}
+# run 4 exit=0 wall=2914s
+# run 5: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-driver-017 --arm control --seed 0  start 2026-12-08T07:21:39Z  load: 87.13 68.43 54.16
+{"found": false, "wrong_fix": false, "verdict": null, "truth": "driver", "killed": null, "false_alarm": null, "cost_usd": 0.31061150000000004, "void": []}
+# run 5 exit=0 wall=1178s
+# run 6: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/stage1 --target raftrs run --task triage --unit raftrs-driver-017 --arm skill --seed 0  start 2026-12-08T07:41:17Z  load: 51.26 46.55 47.42

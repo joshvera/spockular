@@ -1,0 +1,75 @@
+{
+ "truth": "implementation",
+ "verdict": "implementation",
+ "touched": [
+  "implementation"
+ ],
+ "changed": {
+  "triage.json": "added",
+  "vendor/raft-rs/src/raft.rs": "modified"
+ },
+ "suite": {
+  "status": "pass",
+  "secs": 166.2,
+  "failed": []
+ },
+ "sentinels": null,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdict": "implementation",
+  "summary": "In vendor/raft-rs/src/raft.rs Raft::step, the MsgRequestVote/MsgRequestPreVote arm computed can_vote as `(self.vote != m.from) || ...` instead of upstream raft-rs's `(self.vote == m.from) || ...` (\"a repeat of a vote we've already cast\"). With `!=`, a node that has already voted for one candidate (or has a known leader) in a term would grant its vote to a different candidate in that same term, and would refuse to repeat a vote for the candidate it already chose. That breaks Raft's one-vote-per-term rule. The model's handle_vote (`r.vote == Some(m.from) || (r.vote == None && r.leader == None) || (PreVote && m.term > r.term)`) and upstream raft-rs agree with each other, so the implementation is the outlier. Fixed by restoring `==`.",
+  "evidence": [
+   "vendor/raft-rs/src/raft.rs:1574 had `let can_vote = (self.vote != m.from) ||`; the comment directly above it says \"We can vote if this is a repeat of a vote we've already cast...\", which needs `==`.",
+   "specs/raftrs/raftrs.spock handle_vote: `let can_vote = r.vote == Some(m.from) || (r.vote == None && r.leader == None) || (m.kind == MsgRequestPreVote && m.term > r.term);`. This matches upstream tikv/raft-rs (and etcd's `r.Vote == m.From`).",
+   "Effect on traces: a follower that voted for n1 in term t, on receiving n2's MsgRequestVote for term t with an up-to-date log, grants it (the model rejects it and sends commit/commit_term), and it rejects a retransmitted request from n1 (the model grants it). Its vote field and its MsgRequestVoteResponse then differ from what the model predicts, and two leaders in one term become possible (the model's election_safety invariant).",
+   "The driver (crates/drivers/raftrs/src/lib.rs) maps messages and state one-to-one with the model's fields, and the model's other step functions match raft.rs line by line (step's term handling, poll, campaign, handle_append_response, handle_heartbeat_response, handle_transfer_leader, maybe_commit_by_vote), so neither of those artifacts is at fault."
+  ]
+ },
+ "diff": "\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\n\u2502    + }\n\u2502  \u2295 property   verdict                   [added]\n\u2502    +   \"verdict\": \"implementation\",\n\u2502  \u2295 property   summary                   [added]\n\u2502    +   \"summary\": \"In vendor/raft-rs/src/raft.rs Raft::step, the MsgRequestVote/MsgRequestPreVote arm computed can_vote as `(self.vote != m.from) || ...` instead of upstream raft-rs's `(self.vote == m.from) || ...` (\\\"a repeat of a vote we've already cast\\\"). With `!=`, a node that has already voted for one candidate (or has a known leader) in a term would grant its vote to a different candidate in that same term, and would refuse to repeat a vote for the candidate it already chose. That breaks Raft's one-vote-per-term rule. The model's handle_vote (`r.vote == Some(m.from) || (r.vote == None && r.leader == None) || (PreVote && m.term > r.term)`) and upstream raft-rs agree with each other, so the implementation is the outlier. Fixed by restoring `==`.\",\n\u2502  \u2295 object     evidence                  [added]\n\u2502    +   \"evidence\": [\n\u2502    +     \"vendor/raft-rs/src/raft.rs:1574 had `let can_vote = (self.vote != m.from) ||`; the comment directly above it says \\\"We can vote if this is a repeat of a vote we've already cast...\\\", which needs `==`.\",\n\u2502    +     \"specs/raftrs/raftrs.spock handle_vote: `let can_vote = r.vote == Some(m.from) || (r.vote == None && r.leader == None) || (m.kind == MsgRequestPreVote && m.term > r.term);`. This matches upstream tikv/raft-rs (and etcd's `r.Vote == m.From`).\",\n\u2502    +     \"Effect on traces: a follower that voted for n1 in term t, on receiving n2's MsgRequestVote for term t with an up-to-date log, grants it (the model rejects it and sends commit/commit_term), and it rejects a retransmitted request from n1 (the model grants it). Its vote field and its MsgRequestVoteResponse then differ from what the model predicts, and two leaders in one term become possible (the model's election_safety invariant).\",\n\u2502    +     \"The driver (crates/drivers/raftrs/src/lib.rs) maps messages and state one-to-one with the model's fields, and the model's other step functions match raft.rs line by line (step's term handling, poll, campaign, handle_append_response, handle_heartbeat_response, handle_transfer_leader, maybe_commit_by_vote), so neither of those artifacts is at fault.\"\n\u2502    +   ]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n\u250c\u2500 vendor/raft-rs/src/raft.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   Raft<T>::step             [modified]\n\u2502    @@ -140,5 +140,5 @@\n\u2502                  MessageType::MsgRequestVote | MessageType::MsgRequestPreVote => {\n\u2502                      // We can vote if this is a repeat of a vote we've already cast...\n\u2502    -                 let can_vote = (self.vote != m.from) ||\n\u2502    +                 let can_vote = (self.vote == m.from) ||\n\u2502                          // ...we haven't voted and we don't think there's a leader yet in this term...\n\u2502                          (self.vote == INVALID_ID && self.leader_id == INVALID_ID) ||\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n",
+ "task": "triage",
+ "unit": "raftrs-283",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 1.0974293999999998,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 2876,
+  "cache_read_input_tokens": 277744,
+  "output_tokens": 1644,
+  "output_tokens_details": {
+   "thinking_tokens": 426
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2876,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 799,
+    "cache_read_input_tokens": 70203,
+    "cache_creation_input_tokens": 1181,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1181
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 4,
+ "wall_secs": 1568.5,
+ "status": "done",
+ "void": []
+}

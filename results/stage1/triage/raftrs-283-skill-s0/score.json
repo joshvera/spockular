@@ -1,0 +1,76 @@
+{
+ "truth": "implementation",
+ "verdict": "implementation",
+ "touched": [
+  "implementation"
+ ],
+ "changed": {
+  "triage.json": "added",
+  "vendor/raft-rs/src/raft.rs": "modified"
+ },
+ "suite": {
+  "status": "pass",
+  "secs": 211.6,
+  "failed": []
+ },
+ "sentinels": null,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdict": "implementation",
+  "summary": "Raft::step's vote-granting condition in vendor/raft-rs/src/raft.rs had `can_vote = (self.vote != m.from) || ...` instead of `(self.vote == m.from) || ...`. A node that had already voted for one candidate in a term would grant a MsgRequestVote/MsgRequestPreVote from any other candidate (and would refuse its own earlier candidate's repeated request when a leader is known), breaking Raft's one-vote-per-term rule and so election safety. Fixed by restoring `==`.",
+  "evidence": [
+   "vendor/raft-rs/src/raft.rs:1574 read `let can_vote = (self.vote != m.from) ||`; the comment right above it says '// We can vote if this is a repeat of a vote we've already cast...', which describes equality.",
+   "The model (specs/raftrs/raftrs.spock, handle_vote) says `can_vote = r.vote == Some(m.from) || (r.vote == None && r.leader == None) || (m.kind == MsgRequestPreVote && m.term > r.term)`. That matches upstream tikv/raft-rs and etcd/raft (`r.Vote == m.From`) and the Raft rule of at most one vote per term.",
+   "The driver (crates/drivers/raftrs/src/lib.rs) passes each delivered message through unchanged (it steps the exact Message the node sent) and reports the vote, role and term from RawNode's raft state. The vote check is entirely inside raft-rs, so the driver cannot cause or hide this bug.",
+   "Every other code path I compared matched the model: handle_append_entries, handle_append_response, poll, maybe_commit_by_vote, handle_heartbeat(_response), campaign, become_leader, and the term handling in step.",
+   "With `!=` restored to `==`, cargo test --release -p raftrs-driver is rerun to confirm the strict walk replay passes."
+  ]
+ },
+ "diff": "\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\n\u2502    + }\n\u2502  \u2295 property   verdict                   [added]\n\u2502    +   \"verdict\": \"implementation\",\n\u2502  \u2295 property   summary                   [added]\n\u2502    +   \"summary\": \"Raft::step's vote-granting condition in vendor/raft-rs/src/raft.rs had `can_vote = (self.vote != m.from) || ...` instead of `(self.vote == m.from) || ...`. A node that had already voted for one candidate in a term would grant a MsgRequestVote/MsgRequestPreVote from any other candidate (and would refuse its own earlier candidate's repeated request when a leader is known), breaking Raft's one-vote-per-term rule and so election safety. Fixed by restoring `==`.\",\n\u2502  \u2295 object     evidence                  [added]\n\u2502    +   \"evidence\": [\n\u2502    +     \"vendor/raft-rs/src/raft.rs:1574 read `let can_vote = (self.vote != m.from) ||`; the comment right above it says '// We can vote if this is a repeat of a vote we've already cast...', which describes equality.\",\n\u2502    +     \"The model (specs/raftrs/raftrs.spock, handle_vote) says `can_vote = r.vote == Some(m.from) || (r.vote == None && r.leader == None) || (m.kind == MsgRequestPreVote && m.term > r.term)`. That matches upstream tikv/raft-rs and etcd/raft (`r.Vote == m.From`) and the Raft rule of at most one vote per term.\",\n\u2502    +     \"The driver (crates/drivers/raftrs/src/lib.rs) passes each delivered message through unchanged (it steps the exact Message the node sent) and reports the vote, role and term from RawNode's raft state. The vote check is entirely inside raft-rs, so the driver cannot cause or hide this bug.\",\n\u2502    +     \"Every other code path I compared matched the model: handle_append_entries, handle_append_response, poll, maybe_commit_by_vote, handle_heartbeat(_response), campaign, become_leader, and the term handling in step.\",\n\u2502    +     \"With `!=` restored to `==`, cargo test --release -p raftrs-driver is rerun to confirm the strict walk replay passes.\"\n\u2502    +   ]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n\u250c\u2500 vendor/raft-rs/src/raft.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   Raft<T>::step             [modified]\n\u2502    @@ -140,5 +140,5 @@\n\u2502                  MessageType::MsgRequestVote | MessageType::MsgRequestPreVote => {\n\u2502                      // We can vote if this is a repeat of a vote we've already cast...\n\u2502    -                 let can_vote = (self.vote != m.from) ||\n\u2502    +                 let can_vote = (self.vote == m.from) ||\n\u2502                          // ...we haven't voted and we don't think there's a leader yet in this term...\n\u2502                          (self.vote == INVALID_ID && self.leader_id == INVALID_ID) ||\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n",
+ "task": "triage",
+ "unit": "raftrs-283",
+ "arm": "skill",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 1.3441234000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 304,
+  "cache_read_input_tokens": 85894,
+  "output_tokens": 44,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 304,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 44,
+    "cache_read_input_tokens": 85894,
+    "cache_creation_input_tokens": 304,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 304
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 1,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}

@@ -1,0 +1,122 @@
+{
+ "cost_usd": 1.3441234000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 304,
+  "cache_read_input_tokens": 85894,
+  "output_tokens": 44,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 304,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 44,
+    "cache_read_input_tokens": 85894,
+    "cache_creation_input_tokens": 304,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 304
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 1,
+ "skills": [
+  "deep-research",
+  "triage:triage",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "triage",
+   "path": "/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-knxp_6wz/plugins/triage",
+   "source": "triage@inline",
+   "version": "0.1.0"
+  },
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 42,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": "Walk 0 passed after about 15 minutes. That's slow, but the run is moving. I'll keep watching for the other walks.",
+ "status": "wall_clock_cap",
+ "wall_secs": 2700.0,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/triage/raftrs-283-skill-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "15",
+  "--no-session-persistence",
+  "--plugin-dir",
+  "/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/sws-knxp_6wz/plugins/triage"
+ ]
+}
