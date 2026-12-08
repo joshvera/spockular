@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import signal
 import subprocess
 import time
 from pathlib import Path
@@ -31,11 +32,21 @@ def run_suite(ws: Path, package: str, spock_bin: str, timeout: int = 900,
     if build.returncode != 0:
         return {"status": "compile_error", "secs": round(time.time() - t0, 1),
                 "log": build.stderr[-4000:]}
+    # Own process group, so a timeout kills the test binary too, not only cargo (an
+    # orphaned mutant binary can spin for hours after its run is scored).
+    proc = subprocess.Popen(["cargo", "test", *profile, "-q", "-p", package], cwd=ws, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
     try:
-        res = subprocess.run(["cargo", "test", *profile, "-q", "-p", package], cwd=ws, env=env,
-                             capture_output=True, text=True, timeout=timeout)
+        stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.communicate()
         return {"status": "timeout", "secs": round(time.time() - t0, 1)}
+    res = subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
     out = res.stdout + res.stderr
     failed = []
     if "failures:" in out:
