@@ -3,3 +3,8 @@ results/stage1/**/ws
 results/stage1/**/transcript.jsonl
 results/stage1/**/settings.json
 results/stage1/.*
+results/base/**/ws
+results/base/**/transcript.jsonl
+results/base/**/settings.json
+results/base/**/target
+results/base/.*

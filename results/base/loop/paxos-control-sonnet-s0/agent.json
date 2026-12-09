@@ -1,0 +1,113 @@
+{
+ "cost_usd": 0.7113247999999999,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 63652,
+  "cache_read_input_tokens": 1629617,
+  "output_tokens": 29348,
+  "output_tokens_details": {
+   "thinking_tokens": 6158
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 63652,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 910,
+    "cache_read_input_tokens": 75756,
+    "cache_creation_input_tokens": 125,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 125
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 33,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 32,
+ "model": "claude-sonnet-5-5",
+ "result_subtype": "success",
+ "final": "nough to walk exhaustively.\n\n- **Model (`specs/paxos.spock`):**\n  - **What it covers:** the full protocol over 3 acceptors, 2 values and ballots 0\u20132.\n  - **Network:** messages are only ever added to sets, so delay, duplication, reordering and loss are all covered.\n  - **Invariants:** at most one value chosen, no vote above a joined ballot, and promises report a real earlier vote.\n  - **Result:** `spock check` passes on it with 17,153 states. The suite re-runs that check in `model_holds`.\n- **Tests (`crates/suite/tests/paxos.rs`):**\n  - **`exhaustive`:** walks every reachable state of the implementation and checks it against a Rust copy of the model's rules. It calls `on_prepare`, `on_accept` and `propose` with every message the network could hold.\n    - **Compared at each step:** each result, the acceptor fields and the proposer's recorded ballots.\n    - **Refusals:** every refusal must leave state unchanged.\n    - **`propose` inputs:** it also gets partial and mixed-ballot promise sets.\n  - **`majorities_are_majorities`:** `majorities` against the real majorities for 0\u20136 acceptors, plus non-numeric ids given out of order.\n  - **`model_holds`:** runs `spock check` on the spec.\n- **Mutation check:** I seeded 14 bugs by hand in `paxos.rs` and the suite failed on all of them. Examples: `<=` vs `<` in the join and vote checks, wrong promise fields, `all` changed to `any`, `max` changed to `min`, and a missing `proposed` insert. `paxos.rs` is restored byte-for-byte.\n- **Root `Cargo.toml`:** I added `[profile.dev] opt-level = 3`. Without it the exhaustive test took about 108 seconds on a multi-core run, and about 490 seconds when single-threaded. If the root `Cargo.toml` is reset before judging, expect the slower figure on a multi-core machine; the exhaustive test is multithreaded.\n\nThe reference rules in the test are written independently of `paxos.rs`, but they follow the same reading of `DESCRIPTION.md`. A bug that comes from a misreading of the description would pass.",
+ "status": "done",
+ "wall_secs": 925.6,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/base/loop/paxos-control-sonnet-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence"
+ ]
+}
