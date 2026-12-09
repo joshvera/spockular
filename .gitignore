@@ -1,1 +1,5 @@
 __pycache__/
+results/stage1/**/ws
+results/stage1/**/transcript.jsonl
+results/stage1/**/settings.json
+results/stage1/.*
