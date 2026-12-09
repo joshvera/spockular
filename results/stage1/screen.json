@@ -1,0 +1,38 @@
+{
+ "triage": {
+  "found": {
+   "control": 6,
+   "skill": 6
+  },
+  "wrong_fix": {
+   "control": 0,
+   "skill": 0
+  },
+  "median_cost": {
+   "control": 0.6900440000000001,
+   "skill": 0.6156869
+  },
+  "verdict": "redraw"
+ },
+ "driver": {
+  "scored": 0,
+  "reference": false,
+  "verdict": "incomplete"
+ },
+ "loop": {
+  "killed": {
+   "control": 30,
+   "skill": 29
+  },
+  "false_alarm": {
+   "control": false,
+   "skill": false
+  },
+  "cost": {
+   "control": 5.854261300000001,
+   "skill": 4.0326788
+  },
+  "verdict": "advance"
+ },
+ "total_cost_usd": 49.28
+}
