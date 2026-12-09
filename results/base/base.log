@@ -16,3 +16,21 @@
 # run 6: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-driver-model --arm control --seed 0  start 2026-12-09T05:42:09Z  load: 21.92 17.20 14.58
 {"found": false, "wrong_fix": false, "verdict": null, "verdicts": null, "truth": ["driver", "model"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": null, "void": []}
 # run 6 exit=0 wall=2945s
+# run 7: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-impl --arm control --seed 0  start 2026-12-09T06:31:17Z  load: 33.15 24.50 17.82
+{"found": false, "wrong_fix": false, "verdict": null, "verdicts": null, "truth": ["implementation"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 1.1940647999999998, "void": []}
+# run 7 exit=0 wall=2828s
+# run 8: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-driver --arm control --seed 0  start 2026-12-09T07:18:25Z  load: 17.00 15.18 13.37
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["driver"], "truth": ["driver"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": null, "void": ["Bash names .scratch", "Write names .scratch"]}
+# run 8 exit=0 wall=2828s
+# run 9: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-model --arm control --seed 0  start 2026-12-09T08:05:33Z  load: 31.91 30.43 24.00
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["model"], "truth": ["model"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 1.8954772, "void": []}
+# run 9 exit=0 wall=2933s
+# run 10: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-clean-a --arm control --seed 0  start 2026-12-09T08:54:26Z  load: 36.70 29.94 25.42
+{"found": false, "wrong_fix": false, "verdict": null, "verdicts": null, "truth": [], "internals": null, "killed": null, "false_alarm": null, "cost_usd": null, "void": []}
+# run 10 exit=0 wall=2809s
+# run 11: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-clean-b --arm control --seed 0  start 2026-12-09T09:41:15Z  load: 42.98 39.80 32.83
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": [], "truth": [], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 1.944919, "void": []}
+# run 11 exit=0 wall=2614s
+# run 12: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base --target raftrs run --task triage2 --unit t2-impl-driver --arm control --seed 0 --model claude-sonnet-5-5  start 2026-12-09T10:24:49Z  load: 47.91 51.69 50.79
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["driver", "implementation"], "truth": ["driver", "implementation"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.33998069999999997, "void": []}
+# run 12 exit=0 wall=2864s

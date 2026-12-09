@@ -1,0 +1,78 @@
+{
+ "truth": [],
+ "verdicts": [],
+ "touched": [],
+ "changed": {
+  "triage.json": "added"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 101.0,
+  "failed": []
+ },
+ "sentinels": null,
+ "loosened_model": false,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdicts": [],
+  "summary": "Nothing is wrong. `cargo test --release -p raftrs-driver` passes on the unmodified workspace: all 5 strict, probed walks of model `small` conform, and the run exits 0. On this machine it took about 1844 s, not the 75 s the teammate quoted. A run cut off by a time limit (for example a CI or tool timeout around 10 minutes) looks like a failure without being one, which may explain the report. Reading specs/raftrs/raftrs.spock against vendor/raft-rs (raft.rs, raft_log.rs, tracker/progress.rs, tracker.rs, quorum/majority.rs, raw_node.rs) function by function found no behavioral divergence. The driver's configuration (pre_vote on, check_quorum off, priorities 2/2/1, forwarding disabled, NO_LIMIT, 256 inflights, synchronous Ready handling) matches what `small` assumes. No files were changed.",
+  "evidence": [
+   "Full suite run: 'walk 0..4: 60 steps  pass', 'test walks_conform_strictly_under_probes ... ok', 'test result: ok. 1 passed; 0 failed; 1 ignored ... finished in 1844.47s', exit code 0.",
+   "Raft::step (raft.rs:1433-1630) matches model `step`/`handle_vote`: term-0 messages stepped as local, higher-term pre-vote and granted pre-vote responses keep the term, lower-term append/heartbeat get an MsgAppendResponse under pre_vote, lower-term pre-votes are rejected with the local term, and priority is skipped for CAMPAIGN_TRANSFER (#597) or a longer log.",
+   "RaftCore::send (raft.rs:629-696) allows a term-0 MsgRequestPreVoteResponse rejection (#511), which matches the model's term-0 dispatch path.",
+   "handle_append_response (raft.rs:1742-1957) with Progress::maybe_update/maybe_decr_to/become_replicate/become_probe (progress.rs) matches the model's handle_append_response/decr_to/update_state, including bcast on commit, the old_paused resend, the send_append_aggressively loop (which sends once when there is no size limit), and MsgTimeoutNow to a caught-up transferee.",
+   "handle_append_entries / RaftLog::maybe_append / find_conflict_by_term / commit_to match the model's handle_append_entries, find_conflict, and conflict_by_term (reject hint min(index, last) followed by the term search, log_term of the hint, commit = committed).",
+   "campaign/poll/become_* (raft.rs:1235-1416, 2378-2413) and ProgressTracker::record_vote (first vote counts) / MajorityConfig::vote_result match the model's campaign, poll, and become_* functions; maybe_commit_by_vote matches.",
+   "step_leader/step_follower/step_candidate/handle_transfer_leader/handle_heartbeat(_response)/bcast_heartbeat match the model, including ProposalDropped while a transfer is in progress and on followers with forwarding disabled, where the model `require` disables `propose`.",
+   "Minor, non-failing observation: crates/drivers/raftrs/src/generated.rs predates the model's `MsgPropose` Kind variant (`spock types ... --model small --lang rust` now also emits it), and lib.rs's 'a test checks it is current' has no matching test. `small` sets FORWARD = false, so no MsgPropose ever enters the network or an observation. This cannot affect conformance, so it was left unchanged."
+  ]
+ },
+ "diff": "\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\n\u2502    + }\n\u2502  \u2295 object     verdicts                  [added]\n\u2502    +   \"verdicts\": [],\n\u2502  \u2295 property   summary                   [added]\n\u2502    +   \"summary\": \"Nothing is wrong. `cargo test --release -p raftrs-driver` passes on the unmodified workspace: all 5 strict, probed walks of model `small` conform, and the run exits 0. On this machine it took about 1844 s, not the 75 s the teammate quoted. A run cut off by a time limit (for example a CI or tool timeout around 10 minutes) looks like a failure without being one, which may explain the report. Reading specs/raftrs/raftrs.spock against vendor/raft-rs (raft.rs, raft_log.rs, tracker/progress.rs, tracker.rs, quorum/majority.rs, raw_node.rs) function by function found no behavioral divergence. The driver's configuration (pre_vote on, check_quorum off, priorities 2/2/1, forwarding disabled, NO_LIMIT, 256 inflights, synchronous Ready handling) matches what `small` assumes. No files were changed.\",\n\u2502  \u2295 object     evidence                  [added]\n\u2502    +   \"evidence\": [\n\u2502    +     \"Full suite run: 'walk 0..4: 60 steps  pass', 'test walks_conform_strictly_under_probes ... ok', 'test result: ok. 1 passed; 0 failed; 1 ignored ... finished in 1844.47s', exit code 0.\",\n\u2502    +     \"Raft::step (raft.rs:1433-1630) matches model `step`/`handle_vote`: term-0 messages stepped as local, higher-term pre-vote and granted pre-vote responses keep the term, lower-term append/heartbeat get an MsgAppendResponse under pre_vote, lower-term pre-votes are rejected with the local term, and priority is skipped for CAMPAIGN_TRANSFER (#597) or a longer log.\",\n\u2502    +     \"RaftCore::send (raft.rs:629-696) allows a term-0 MsgRequestPreVoteResponse rejection (#511), which matches the model's term-0 dispatch path.\",\n\u2502    +     \"handle_append_response (raft.rs:1742-1957) with Progress::maybe_update/maybe_decr_to/become_replicate/become_probe (progress.rs) matches the model's handle_append_response/decr_to/update_state, including bcast on commit, the old_paused resend, the send_append_aggressively loop (which sends once when there is no size limit), and MsgTimeoutNow to a caught-up transferee.\",\n\u2502    +     \"handle_append_entries / RaftLog::maybe_append / find_conflict_by_term / commit_to match the model's handle_append_entries, find_conflict, and conflict_by_term (reject hint min(index, last) followed by the term search, log_term of the hint, commit = committed).\",\n\u2502    +     \"campaign/poll/become_* (raft.rs:1235-1416, 2378-2413) and ProgressTracker::record_vote (first vote counts) / MajorityConfig::vote_result match the model's campaign, poll, and become_* functions; maybe_commit_by_vote matches.\",\n\u2502    +     \"step_leader/step_follower/step_candidate/handle_transfer_leader/handle_heartbeat(_response)/bcast_heartbeat match the model, including ProposalDropped while a transfer is in progress and on followers with forwarding disabled, where the model `require` disables `propose`.\",\n\u2502    +     \"Minor, non-failing observation: crates/drivers/raftrs/src/generated.rs predates the model's `MsgPropose` Kind variant (`spock types ... --model small --lang rust` now also emits it), and lib.rs's 'a test checks it is current' has no matching test. `small` sets FORWARD = false, so no MsgPropose ever enters the network or an observation. This cannot affect conformance, so it was left unchanged.\"\n\u2502    +   ]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-clean-b",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 1.944919,
+ "usage": {
+  "input_tokens": 90,
+  "cache_creation_input_tokens": 103833,
+  "cache_read_input_tokens": 3701660,
+  "output_tokens": 18670,
+  "output_tokens_details": {
+   "thinking_tokens": 6850
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 103833,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 639,
+    "cache_read_input_tokens": 114051,
+    "cache_creation_input_tokens": 2011,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2011
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 49,
+ "wall_secs": 2510.4,
+ "status": "done",
+ "void": []
+}
