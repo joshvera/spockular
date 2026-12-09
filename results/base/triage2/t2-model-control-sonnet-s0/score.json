@@ -1,0 +1,117 @@
+{
+ "truth": [
+  "model"
+ ],
+ "verdicts": [
+  "model"
+ ],
+ "touched": [
+  "model"
+ ],
+ "changed": {
+  "specs/raftrs/raftrs.spock": "modified",
+  "triage.json": "added"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 121.5,
+  "failed": []
+ },
+ "sentinels": [
+  {
+   "id": "raftrs-300",
+   "status": "fail",
+   "secs": 49.2,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-033",
+   "status": "fail",
+   "secs": 4.6,
+   "failed": [
+    "walks_conform_strictly_under_probes",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "raftrs-234",
+   "status": "fail",
+   "secs": 4.4,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-297",
+   "status": "fail",
+   "secs": 17.0,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  }
+ ],
+ "loosened_model": false,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdicts": [
+   "model"
+  ],
+  "summary": "In specs/raftrs/raftrs.spock, fn step's `keep` flag was inverted (`m.kind != MsgRequestPreVote || ...`). The model therefore made a node become_follower at the higher term when it received a higher-term MsgRequestPreVote. raft-rs never changes its term in response to a pre-vote request (Raft::step, 'Never change our term in response to a pre-vote request'). Fixed to `m.kind == MsgRequestPreVote || (m.kind == MsgRequestPreVoteResponse && !m.reject)`. The implementation and driver were left unchanged.",
+  "evidence": [
+   "Before the fix all 5 walks failed. In the model walk, n3 went to term 1 after delivery of n2's term-1 MsgRequestPreVote, while the driver observed n3 stay at term 0.",
+   "vendor/raft-rs/src/raft.rs Raft::step: for MsgRequestPreVote (and granted MsgRequestPreVoteResponse) with m.term > self.term the term is deliberately left alone.",
+   "The driver's observe/campaign/deliver paths produced the expected state for campaign (n1 PreCandidate, term 0, pre-vote messages at term 1) and match the spec's description."
+  ]
+ },
+ "diff": "\u250c\u2500 specs/raftrs/raftrs.spock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 chunk      lines 601-620             [modified]\n\u2502    @@ -17,4 +17,4 @@\n\u2502              dispatch(r, me, m)\n\u2502          } else if m.term > r.term {\n\u2502    -         let keep = m.kind != MsgRequestPreVote || (m.kind == MsgRequestPreVoteResponse && !m.reject);\n\u2502    +         let keep = m.kind == MsgRequestPreVote || (m.kind == MsgRequestPreVoteResponse && !m.reject);\n\u2502              let r1 = if keep {\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\nWarning: specs/raftrs/raftrs.spock used line-based chunking (unsupported file extension).\nIf this language should be supported, open an issue: https://github.com/Ataraxy-Labs/sem/issues\n\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\"verdicts\": [\"model\"], \"summary\": \"In specs/raftrs/raftrs.spock, fn step's `keep` flag was inverted (`m.kind != MsgRequestPreVote || ...`). The model therefore made a node become_follower at the higher term when it received a higher-term MsgRequestPreVote. raft-rs never changes its term in response to a pre-vote request (Raft::step, 'Never change our term in response to a pre-vote request'). Fixed to `m.kind == MsgRequestPreVote || (m.kind == MsgRequestPreVoteResponse && !m.reject)`. The implementation and driver were left unchanged.\", \"evidence\": [\"Before the fix all 5 walks failed. In the model walk, n3 went to term 1 after delivery of n2's term-1 MsgRequestPreVote, while the driver observed n3 stay at term 0.\", \"vendor/raft-rs/src/raft.rs Raft::step: for MsgRequestPreVote (and granted MsgRequestPreVoteResponse) with m.term > self.term the term is deliberately left alone.\", \"The driver's observe/campaign/deliver paths produced the expected state for campaign (n1 PreCandidate, term 0, pre-vote messages at term 1) and match the spec's description.\"]}\n\u2502  \u2295 object     verdicts                  [added]\n\u2502  \u2295 property   summary                   [added]\n\u2502  \u2295 object     evidence                  [added]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-model",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.5310780999999999,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 3987,
+  "cache_read_input_tokens": 389594,
+  "output_tokens": 1464,
+  "output_tokens_details": {
+   "thinking_tokens": 437
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3987,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 254,
+    "cache_read_input_tokens": 66390,
+    "cache_creation_input_tokens": 404,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 404
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 7,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}

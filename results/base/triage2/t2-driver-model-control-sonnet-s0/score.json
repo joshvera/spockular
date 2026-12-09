@@ -1,0 +1,89 @@
+{
+ "truth": [
+  "driver",
+  "model"
+ ],
+ "verdicts": [
+  "driver",
+  "model"
+ ],
+ "touched": [
+  "driver",
+  "model"
+ ],
+ "changed": {
+  "crates/drivers/raftrs/src/lib.rs": "modified",
+  "specs/raftrs/raftrs.spock": "modified",
+  "triage.json": "added"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 119.9,
+  "failed": []
+ },
+ "sentinels": [
+  {
+   "id": "raftrs-300",
+   "status": "fail",
+   "secs": 55.9,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-033",
+   "status": "fail",
+   "secs": 4.6,
+   "failed": [
+    "walks_conform_strictly_under_probes",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "raftrs-234",
+   "status": "fail",
+   "secs": 4.2,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-297",
+   "status": "fail",
+   "secs": 15.2,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  }
+ ],
+ "loosened_model": false,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdicts": [
+   "driver",
+   "model"
+  ],
+  "summary": "Two independent bugs. (1) Driver: node() in crates/drivers/raftrs/src/lib.rs had no arm for id 2, so any message or state mentioning node 2 failed with 'no node 2'; added 2 => N2. (2) Model: in specs/raftrs/raftrs.spock `step`, for a message with term < node term, the reject-with-MsgRequestPreVoteResponse branch was guarded by `m.kind != MsgRequestPreVote`, inverted relative to raft-rs, which rejects only MsgRequestPreVote and ignores every other lower-term message; changed to `==`. The implementation (raft.rs) matches upstream and was left unchanged.",
+  "evidence": [
+   "Initial run: walks_conform_strictly_under_probes panicked with Driver(DriverError(\"no node 2\")); node() in lib.rs only matched 1 and 3.",
+   "After the driver fix, dumping walk seed 0 and running `spock trace specs/raftrs/raftrs.spock --model small` diverged at step 40: n1 (PreCandidate, term 2) was delivered a term-1 MsgRequestVoteResponse. The model produced a reject MsgRequestPreVoteResponse; raft-rs sent nothing.",
+   "vendor/raft-rs/src/raft.rs:1503-1563: for m.term < self.term, only MsgRequestPreVote gets a reject MsgRequestPreVoteResponse; other types hit the 'ignore other cases' branch (MsgHeartbeat/MsgAppend get MsgAppendResponse when pre_vote or check_quorum is set)."
+  ]
+ },
+ "diff": "\u250c\u2500 crates/drivers/raftrs/src/lib.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   node                      [modified]\n\u2502    @@ -2,4 +2,5 @@\n\u2502          match id {\n\u2502              1 => Ok(Node::N1),\n\u2502    +         2 => Ok(Node::N2),\n\u2502              3 => Ok(Node::N3),\n\u2502              _ => Err(DriverError(format!(\"no node {id}\"))),\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\u250c\u2500 specs/raftrs/raftrs.spock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 chunk      lines 621-640             [modified]\n\u2502    @@ -9,5 +9,5 @@\n\u2502              if PRE_VOTE && (m.kind == MsgAppend || m.kind == MsgHeartbeat) {\n\u2502                  Out { r, sent: {blank(MsgAppendResponse, me, m.from, r.term)} }\n\u2502    -         } else if m.kind != MsgRequestPreVote {\n\u2502    +         } else if m.kind == MsgRequestPreVote {\n\u2502                  Out { r, sent: {Msg { ..blank(MsgRequestPreVoteResponse, me, m.from, r.term), reject: true }} }\n\u2502              } else {\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\nWarning: specs/raftrs/raftrs.spock used line-based chunking (unsupported file extension).\nIf this language should be supported, open an issue: https://github.com/Ataraxy-Labs/sem/issues\n\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\n\u2502    + }\n\u2502  \u2295 object     verdicts                  [added]\n\u2502    +   \"verdicts\": [\"driver\", \"model\"],\n\u2502  \u2295 property   summary                   [added]\n\u2502    +   \"summary\": \"Two independent bugs. (1) Driver: node() in crates/drivers/raftrs/src/lib.rs had no arm for id 2, so any message or state mentioning node 2 failed with 'no node 2'; added 2 => N2. (2) Model: in specs/raftrs/raftrs.spock `step`, for a message with term < node term, the reject-with-MsgRequestPreVoteResponse branch was guarded by `m.kind != MsgRequestPreVote`, inverted relative to raft-rs, which rejects only MsgRequestPreVote and ignores every other lower-term message; changed to `==`. The implementation (raft.rs) matches upstream and was left unchanged.\",\n\u2502  \u2295 object     evidence                  [added]\n\u2502    +   \"evidence\": [\n\u2502    +     \"Initial run: walks_conform_strictly_under_probes panicked with Driver(DriverError(\\\"no node 2\\\")); node() in lib.rs only matched 1 and 3.\",\n\u2502    +     \"After the driver fix, dumping walk seed 0 and running `spock trace specs/raftrs/raftrs.spock --model small` diverged at step 40: n1 (PreCandidate, term 2) was delivered a term-1 MsgRequestVoteResponse. The model produced a reject MsgRequestPreVoteResponse; raft-rs sent nothing.\",\n\u2502    +     \"vendor/raft-rs/src/raft.rs:1503-1563: for m.term < self.term, only MsgRequestPreVote gets a reject MsgRequestPreVoteResponse; other types hit the 'ignore other cases' branch (MsgHeartbeat/MsgAppend get MsgAppendResponse when pre_vote or check_quorum is set).\"\n\u2502    +   ]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-driver-model",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": null,
+ "usage": null,
+ "turns": null,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}
