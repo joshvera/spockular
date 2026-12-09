@@ -29,3 +29,7 @@ Caveats:
   `excluded/` and not scored.
 - 8 runs were voided by the subscription's weekly limit and rerun; voids are in
   stage1.log.
+- `screen.json` is `python3 -m harness screen`, which applies the stage-0 rules
+  and reads only one loop run per arm; its "redraw"/"advance" labels are not
+  the stage-1 verdict. The table above applies the stage-1 rules by hand. Total
+  scored cost from it: $49.28.
