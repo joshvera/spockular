@@ -1,0 +1,113 @@
+{
+ "cost_usd": 5.854261300000001,
+ "usage": {
+  "input_tokens": 186,
+  "cache_creation_input_tokens": 193478,
+  "cache_read_input_tokens": 13271781,
+  "output_tokens": 82559,
+  "output_tokens_details": {
+   "thinking_tokens": 28373
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 193478,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1254,
+    "cache_read_input_tokens": 205541,
+    "cache_creation_input_tokens": 166,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 166
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 114,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 113,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": " `harness::replay`, though I use its `Target` trait and `seek`. The driver plays the network. In every state a run reaches, it offers the implementation every message that has been sent:\n- **Refusals** must change nothing the driver can see. Each one is logged as a `{\"refused\": true}` line, so a single `spock trace --strict` call checks every step and every refusal of a whole run.\n- **Refused inputs are applied to the live implementation**, not a copy. A refusal that quietly breaks hidden state, such as the proposer's set of ballots it has proposed in, then shows up later as a valid input being refused.\n- **Inputs the implementation accepts but the run doesn't follow** are each checked as a separate short trace.\n\nEach test runs one source of paths through that loop:\n- random walks where each step is an input the implementation accepts, on all three model sizes;\n- random runs of the model from `spock walk`;\n- Spock's generated coverage cases (`--cover guards,conditions,writes`; guards and writes only on the 3-acceptor model, for time);\n- the three seek paths, each replayed under all 12 renamings of acceptors and values, so bugs that depend on iteration order get hit too.\n\n**Results and costs:**\n- **Seek test is essential.** Three of my proposer bugs (picking the lowest-ballot vote, ignoring which ballot is highest, taking the first vote) were caught only by `seek_mixed_promises`. Random walks alone missed them.\n- **CPU cost.** The run takes about 480 CPU-seconds spread over every core, so a machine with 2\u20134 cores will take longer than 52 s. The limits are set in `tests/conformance.rs` if they need lowering.\n- **Root `Cargo.toml` changed.** I turned on optimization for the test build of `suite`, `consensus` and `serde_json`, which halved the run time; overflow checks and debug assertions are still on. Without it the suite still passes, but takes about twice as long.\n- **Cache.** Spock's generated cases are cached in the system temp directory, keyed by the spec's text.",
+ "status": "done",
+ "wall_secs": 4395.3,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/loop/paxos-control-s2/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence"
+ ]
+}

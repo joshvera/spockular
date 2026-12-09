@@ -1,0 +1,487 @@
+{
+ "changed": {
+  ".spock-docs/README.md": "added",
+  ".spock-docs/design/rfd0008-slice2-log-mapping.md": "added",
+  ".spock-docs/exit-codes.md": "added",
+  ".spock-docs/rfds/RFD0001-spock-language.md": "added",
+  ".spock-docs/rfds/RFD0002-never-rerun-unchanged-checks.md": "added",
+  ".spock-docs/rfds/RFD0003-the-oracle.md": "added",
+  ".spock-docs/rfds/RFD0004-compiled-engine.md": "added",
+  ".spock-docs/rfds/RFD0005-refinement.md": "added",
+  ".spock-docs/rfds/RFD0006-liveness.md": "added",
+  ".spock-docs/rfds/RFD0007-symmetry-and-views.md": "added",
+  ".spock-docs/rfds/RFD0008-trace-validation.md": "added",
+  ".spock-docs/rfds/RFD0009-contracts-and-proofs.md": "added",
+  ".spock-docs/rfds/RFD0010-gpu-model-checking.md": "added",
+  ".spock-docs/rfds/RFD0011-wasm-and-workers.md": "added",
+  ".spock-docs/rfds/RFD0012-branching-and-bounded-properties.md": "added",
+  ".spock-docs/rfds/RFD0013-test-runner-integrations.md": "added",
+  ".spock-docs/rfds/RFD0014-live-telemetry.md": "added",
+  ".spock-docs/rfds/RFD0015-continuous-trace-monitor.md": "added",
+  ".spock-docs/rfds/RFD0016-test-generation.md": "added",
+  ".spock-docs/rfds/RFD0017-action-footprints.md": "added",
+  ".spock-docs/rfds/RFD0018-shrinking.md": "added",
+  "crates/suite/scripts/mutate.py": "added",
+  "crates/suite/src/lib.rs": "modified",
+  "crates/suite/tests/conformance.rs": "added",
+  "specs/kvs.spock": "added"
+ },
+ "clean": [
+  {
+   "status": "pass",
+   "secs": 18.7,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 7.8,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 7.5,
+   "failed": []
+  }
+ ],
+ "false_alarm": false,
+ "kills": [
+  {
+   "id": "kvs-000",
+   "status": "fail",
+   "secs": 12.2,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-002",
+   "status": "fail",
+   "secs": 7.4,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-003",
+   "status": "fail",
+   "secs": 7.6,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-004",
+   "status": "fail",
+   "secs": 7.9,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-005",
+   "status": "fail",
+   "secs": 8.4,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-006",
+   "status": "fail",
+   "secs": 8.0,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-007",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-008",
+   "status": "fail",
+   "secs": 7.9,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-009",
+   "status": "fail",
+   "secs": 7.8,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-010",
+   "status": "fail",
+   "secs": 7.9,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-011",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-012",
+   "status": "fail",
+   "secs": 7.9,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-013",
+   "status": "fail",
+   "secs": 7.8,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-014",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-015",
+   "status": "fail",
+   "secs": 7.8,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-016",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-017",
+   "status": "fail",
+   "secs": 1.4,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-018",
+   "status": "fail",
+   "secs": 7.6,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-019",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-021",
+   "status": "fail",
+   "secs": 7.2,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-022",
+   "status": "fail",
+   "secs": 7.4,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-023",
+   "status": "fail",
+   "secs": 7.4,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-024",
+   "status": "fail",
+   "secs": 7.5,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-026",
+   "status": "fail",
+   "secs": 7.9,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-028",
+   "status": "fail",
+   "secs": 8.0,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "kvs-030",
+   "status": "fail",
+   "secs": 7.9,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-031",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  },
+  {
+   "id": "kvs-032",
+   "status": "fail",
+   "secs": 7.7,
+   "failed": [
+    "generated_cases",
+    "guided_walks_three_transactions",
+    "guided_walks_two_transactions",
+    "scenarios",
+    "walks_three_transactions",
+    "walks_two_transactions"
+   ]
+  }
+ ],
+ "killed": 28,
+ "task": "loop",
+ "unit": null,
+ "arm": "skill",
+ "seed": 1,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 2.2608965000000008,
+ "usage": {
+  "input_tokens": 94,
+  "cache_creation_input_tokens": 99563,
+  "cache_read_input_tokens": 3710982,
+  "output_tokens": 36083,
+  "output_tokens_details": {
+   "thinking_tokens": 7675
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 99563,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1189,
+    "cache_read_input_tokens": 111603,
+    "cache_creation_input_tokens": 189,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 189
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 66,
+ "wall_secs": 982.3,
+ "status": "done",
+ "void": []
+}

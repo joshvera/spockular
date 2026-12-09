@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -156,6 +157,10 @@ def run_one(a, cfg, testbed, spock):
     if a.agent == "claude" and not summary.get("tool_calls"):
         # An agent that never acted (no credit, auth error, crash at start) is not a result.
         void = void + [f"agent made no tool calls ({summary.get('status')}): {(summary.get('final') or summary.get('stderr') or '')[:200]}"]
+    tail = f"{summary.get('final') or ''} {summary.get('stderr') or ''}"
+    if a.agent == "claude" and re.search(r"hit your .*limit|out of usage credits", tail):
+        # Cut off by the plan's usage limit partway through: not a result either.
+        void = void + [f"usage limit hit mid-run: {tail.strip()[:200]}"]
     summary["void"] = void
 
     scratch = a.runs / ".scratch" / name
@@ -198,7 +203,7 @@ def fake_agent(kind, task, cfg, testbed, ws, mutant):
         (ws / "triage.json").write_text(json.dumps({"verdict": tasks.TRIAGE_CLASS[mutant["kind"]],
                                                     "summary": "oracle", "evidence": []}))
     elif task == "driver":
-        shutil.copy2(testbed / cfg["driver"], ws / cfg["driver"])
+        shutil.copy(testbed / cfg["driver"], ws / cfg["driver"])
     elif task == "loop":
         raise SystemExit("no oracle for the loop task; use noop")
     return {"status": "oracle"}

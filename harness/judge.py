@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import signal
 import subprocess
 import time
 from pathlib import Path
@@ -31,11 +32,21 @@ def run_suite(ws: Path, package: str, spock_bin: str, timeout: int = 900,
     if build.returncode != 0:
         return {"status": "compile_error", "secs": round(time.time() - t0, 1),
                 "log": build.stderr[-4000:]}
+    # Own process group, so a timeout kills the test binary too, not only cargo (an
+    # orphaned mutant binary can spin for hours after its run is scored).
+    proc = subprocess.Popen(["cargo", "test", *profile, "-q", "-p", package], cwd=ws, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
     try:
-        res = subprocess.run(["cargo", "test", *profile, "-q", "-p", package], cwd=ws, env=env,
-                             capture_output=True, text=True, timeout=timeout)
+        stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.communicate()
         return {"status": "timeout", "secs": round(time.time() - t0, 1)}
+    res = subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
     out = res.stdout + res.stderr
     failed = []
     if "failures:" in out:
@@ -76,10 +87,10 @@ def restore(ws: Path, original: Path, rels: list[str]) -> None:
             dst.unlink()
         src = original / rel
         if src.is_dir():
-            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("target", ".git"))
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("target", ".git"), copy_function=shutil.copy)
         elif src.exists():
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+            shutil.copy(src, dst)
 
 
 def kill_table(ws: Path, package: str, mutants: list[dict], spock_bin: str, clean_secs: float,
@@ -93,7 +104,7 @@ def kill_table(ws: Path, package: str, mutants: list[dict], spock_bin: str, clea
         copy = scratch / "ws"
         if copy.exists():
             shutil.rmtree(copy)
-        shutil.copytree(ws, copy, ignore=shutil.ignore_patterns("target", ".git"))
+        shutil.copytree(ws, copy, ignore=shutil.ignore_patterns("target", ".git"), copy_function=shutil.copy)
         try:
             apply_diff(copy / m["file"], m["diff"])
         except ValueError as e:

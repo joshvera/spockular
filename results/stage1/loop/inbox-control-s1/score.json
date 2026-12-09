@@ -1,0 +1,714 @@
+{
+ "changed": {
+  ".spock-docs/README.md": "added",
+  ".spock-docs/design/rfd0008-slice2-log-mapping.md": "added",
+  ".spock-docs/exit-codes.md": "added",
+  ".spock-docs/rfds/RFD0001-spock-language.md": "added",
+  ".spock-docs/rfds/RFD0002-never-rerun-unchanged-checks.md": "added",
+  ".spock-docs/rfds/RFD0003-the-oracle.md": "added",
+  ".spock-docs/rfds/RFD0004-compiled-engine.md": "added",
+  ".spock-docs/rfds/RFD0005-refinement.md": "added",
+  ".spock-docs/rfds/RFD0006-liveness.md": "added",
+  ".spock-docs/rfds/RFD0007-symmetry-and-views.md": "added",
+  ".spock-docs/rfds/RFD0008-trace-validation.md": "added",
+  ".spock-docs/rfds/RFD0009-contracts-and-proofs.md": "added",
+  ".spock-docs/rfds/RFD0010-gpu-model-checking.md": "added",
+  ".spock-docs/rfds/RFD0011-wasm-and-workers.md": "added",
+  ".spock-docs/rfds/RFD0012-branching-and-bounded-properties.md": "added",
+  ".spock-docs/rfds/RFD0013-test-runner-integrations.md": "added",
+  ".spock-docs/rfds/RFD0014-live-telemetry.md": "added",
+  ".spock-docs/rfds/RFD0015-continuous-trace-monitor.md": "added",
+  ".spock-docs/rfds/RFD0016-test-generation.md": "added",
+  ".spock-docs/rfds/RFD0017-action-footprints.md": "added",
+  ".spock-docs/rfds/RFD0018-shrinking.md": "added",
+  "crates/suite/src/lib.rs": "modified",
+  "crates/suite/tests/conformance.rs": "added",
+  "specs/inbox.spock": "added"
+ },
+ "clean": [
+  {
+   "status": "pass",
+   "secs": 78.5,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 78.2,
+   "failed": []
+  },
+  {
+   "status": "pass",
+   "secs": 68.0,
+   "failed": []
+  }
+ ],
+ "false_alarm": false,
+ "kills": [
+  {
+   "id": "inbox-000",
+   "status": "fail",
+   "secs": 35.1,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-001",
+   "status": "fail",
+   "secs": 32.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-002",
+   "status": "fail",
+   "secs": 21.2,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-003",
+   "status": "fail",
+   "secs": 30.5,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-004",
+   "status": "fail",
+   "secs": 56.1,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-005",
+   "status": "fail",
+   "secs": 3.0,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-006",
+   "status": "fail",
+   "secs": 2.1,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-007",
+   "status": "fail",
+   "secs": 58.9,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-008",
+   "status": "fail",
+   "secs": 15.8,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-009",
+   "status": "fail",
+   "secs": 14.2,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-010",
+   "status": "fail",
+   "secs": 3.0,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-011",
+   "status": "fail",
+   "secs": 57.9,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-012",
+   "status": "fail",
+   "secs": 45.5,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-013",
+   "status": "fail",
+   "secs": 4431.5,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-014",
+   "status": "fail",
+   "secs": 3.0,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-022",
+   "status": "fail",
+   "secs": 1.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-023",
+   "status": "fail",
+   "secs": 2.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-024",
+   "status": "fail",
+   "secs": 4.6,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-025",
+   "status": "fail",
+   "secs": 4.5,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-026",
+   "status": "fail",
+   "secs": 4.4,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "inbox-027",
+   "status": "fail",
+   "secs": 4.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "inbox-028",
+   "status": "fail",
+   "secs": 2.1,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-029",
+   "status": "fail",
+   "secs": 12.0,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-030",
+   "status": "fail",
+   "secs": 1.5,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-031",
+   "status": "fail",
+   "secs": 1.2,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-032",
+   "status": "fail",
+   "secs": 22.5,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-033",
+   "status": "fail",
+   "secs": 1.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-034",
+   "status": "fail",
+   "secs": 2.4,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-035",
+   "status": "fail",
+   "secs": 1.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-036",
+   "status": "fail",
+   "secs": 13.8,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-037",
+   "status": "fail",
+   "secs": 76.3,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-039",
+   "status": "fail",
+   "secs": 11.6,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-040",
+   "status": "fail",
+   "secs": 0.8,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay"
+   ]
+  },
+  {
+   "id": "inbox-041",
+   "status": "fail",
+   "secs": 101.1,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  },
+  {
+   "id": "inbox-042",
+   "status": "fail",
+   "secs": 118.0,
+   "failed": [
+    "described_scenarios",
+    "every_step_in_longer_runs",
+    "every_step_in_longer_runs_with_a_batch_of_3",
+    "every_step_with_a_batch_of_1",
+    "every_step_with_a_batch_of_3",
+    "every_step_with_a_batch_of_4",
+    "every_step_with_more_rows_and_failures",
+    "every_step_with_three_tasks",
+    "every_step_within_the_described_size",
+    "model_witnesses_replay",
+    "properties_hold_directly"
+   ]
+  }
+ ],
+ "killed": 35,
+ "task": "loop",
+ "unit": null,
+ "arm": "control",
+ "seed": 1,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 2.4415157,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 1563,
+  "cache_read_input_tokens": 336995,
+  "output_tokens": 1476,
+  "output_tokens_details": {
+   "thinking_tokens": 76
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1563,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1056,
+    "cache_read_input_tokens": 113025,
+    "cache_creation_input_tokens": 249,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 249
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 3,
+ "wall_secs": 2872.9,
+ "status": "done",
+ "void": []
+}

@@ -1,0 +1,111 @@
+{
+ "truth": "model",
+ "verdict": "model",
+ "touched": [
+  "model"
+ ],
+ "changed": {
+  "specs/raftrs/raftrs.spock": "modified",
+  "triage.json": "added"
+ },
+ "suite": {
+  "status": "pass",
+  "secs": 136.8,
+  "failed": []
+ },
+ "sentinels": [
+  {
+   "id": "raftrs-300",
+   "status": "fail",
+   "secs": 72.7,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-033",
+   "status": "fail",
+   "secs": 6.1,
+   "failed": [
+    "walks_conform_strictly_under_probes",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "raftrs-234",
+   "status": "fail",
+   "secs": 5.9,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-297",
+   "status": "fail",
+   "secs": 24.8,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  }
+ ],
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdict": "model",
+  "summary": "The model's poll (Raft::poll) wins an election only when yes > QUORUM, i.e. with 3 voters it needs all 3 votes. raft-rs's MajorityConfig::vote_result wins at yes >= majority (2 of 3), which is the Raft rule. So after a quorum of (pre-)votes the implementation moves on (PreCandidate -> Candidate, Candidate -> Leader) while the model stays put, and the replay diverges. Fixed the model to `yes >= QUORUM`.",
+  "evidence": [
+   "Every walk (seeds 0-4) failed: 'took State::campaign [\"n1\"] ... which the model takes differently', i.e. after a node had gathered a majority of pre-vote/vote responses, the state the implementation reported did not match the model's.",
+   "specs/raftrs/raftrs.spock poll(): `if yes > QUORUM { ... win ... } else if yes + missing >= QUORUM { pending } else { lost }`. With QUORUM = 3/2+1 = 2 the win branch needs 3 yes votes, but the Pending/Lost branches use >= QUORUM, so the guard contradicts itself and the majority rule.",
+   "vendor/raft-rs/src/quorum/majority.rs:147 vote_result: `if yes >= q { Won } else if yes + missing >= q { Pending } else { Lost }` where q = majority(n). raft.rs:2395 poll() acts on that result. The code matches the Raft majority rule, so the implementation is correct.",
+   "The driver only forwards inputs (campaign -> RawNode::campaign) and reports raft-rs's own state; nothing about vote counting lives in the driver.",
+   "After changing the model to `yes >= QUORUM`, `spock check --model small` found no violation through depth 15 (~307M distinct states) before the time limit stopped it, and the replay suite passes."
+  ]
+ },
+ "diff": "\u250c\u2500 specs/raftrs/raftrs.spock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 chunk      lines 361-380             [modified]\n\u2502    @@ -1,4 +1,4 @@\n\u2502          let missing = { v for v: Node if !(v in votes.keys()) }.len();\n\u2502    -     if yes > QUORUM {\n\u2502    +     if yes >= QUORUM {\n\u2502              if r1.role == PreCandidate {\n\u2502                  campaign(r1, me, false, false)\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\nWarning: specs/raftrs/raftrs.spock used line-based chunking (unsupported file extension).\nIf this language should be supported, open an issue: https://github.com/Ataraxy-Labs/sem/issues\n\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\n\u2502    + }\n\u2502  \u2295 property   verdict                   [added]\n\u2502    +   \"verdict\": \"model\",\n\u2502  \u2295 property   summary                   [added]\n\u2502    +   \"summary\": \"The model's poll (Raft::poll) wins an election only when yes > QUORUM, i.e. with 3 voters it needs all 3 votes. raft-rs's MajorityConfig::vote_result wins at yes >= majority (2 of 3), which is the Raft rule. So after a quorum of (pre-)votes the implementation moves on (PreCandidate -> Candidate, Candidate -> Leader) while the model stays put, and the replay diverges. Fixed the model to `yes >= QUORUM`.\",\n\u2502  \u2295 object     evidence                  [added]\n\u2502    +   \"evidence\": [\n\u2502    +     \"Every walk (seeds 0-4) failed: 'took State::campaign [\\\"n1\\\"] ... which the model takes differently', i.e. after a node had gathered a majority of pre-vote/vote responses, the state the implementation reported did not match the model's.\",\n\u2502    +     \"specs/raftrs/raftrs.spock poll(): `if yes > QUORUM { ... win ... } else if yes + missing >= QUORUM { pending } else { lost }`. With QUORUM = 3/2+1 = 2 the win branch needs 3 yes votes, but the Pending/Lost branches use >= QUORUM, so the guard contradicts itself and the majority rule.\",\n\u2502    +     \"vendor/raft-rs/src/quorum/majority.rs:147 vote_result: `if yes >= q { Won } else if yes + missing >= q { Pending } else { Lost }` where q = majority(n). raft.rs:2395 poll() acts on that result. The code matches the Raft majority rule, so the implementation is correct.\",\n\u2502    +     \"The driver only forwards inputs (campaign -> RawNode::campaign) and reports raft-rs's own state; nothing about vote counting lives in the driver.\",\n\u2502    +     \"After changing the model to `yes >= QUORUM`, `spock check --model small` found no violation through depth 15 (~307M distinct states) before the time limit stopped it, and the replay suite passes.\"\n\u2502    +   ]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
+ "task": "triage",
+ "unit": "raftrs-model-002",
+ "arm": "skill",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.5285865000000001,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 1360,
+  "cache_read_input_tokens": 143361,
+  "output_tokens": 518,
+  "output_tokens_details": {
+   "thinking_tokens": 162
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1360,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 34,
+    "cache_read_input_tokens": 48373,
+    "cache_creation_input_tokens": 182,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 182
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 3,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}

@@ -1,0 +1,113 @@
+{
+ "cost_usd": 2.4415157,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 1563,
+  "cache_read_input_tokens": 336995,
+  "output_tokens": 1476,
+  "output_tokens_details": {
+   "thinking_tokens": 76
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1563,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1056,
+    "cache_read_input_tokens": 113025,
+    "cache_creation_input_tokens": 249,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 249
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 3,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  }
+ ],
+ "tool_calls": 56,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": " past the end. `spock check` passes on every model.\n- It adds a `reset` action so many runs can be joined into one trace. That keeps the number of `spock trace` calls down.\n- Models cover the size DESCRIPTION.md gives (2 tasks, batch 2, 6 rows, 2 failed polls) and also batch sizes 1, 3 and 4, three tasks, and longer runs (up to 9 rows and 4 failed polls).\n\n**The tests (`crates/suite`)**\n- **Main test:** it explores every state the implementation can reach within each model's limits, including the private windows. It tries every input from each state, joins the steps into runs, and checks them with `spock trace` in parallel.\n- **Harness replays:** it replays the harness's generated behaviors (one per action, per guard, and per wrong write) in strict mode, trying every input along the way.\n- **Smaller tests:** hand-written scenarios where the window fills and wraps, plus direct Rust checks of the same properties that don't depend on Spock.\n\n**Seeded bugs:** the 24 caught include a window that's too small, the ring not advancing or wrapping wrong, `contains` skipping slots, bad batch boundaries, cursor mistakes, a failing poll moving the cursor or not counting, `<` changed to `<=`, delivering to the wrong task, and windows wiped after a failure. The 3 that got through:\n- **Window one slot larger:** has no visible effect.\n- **A rewrite of the wrap arithmetic:** works out to the same thing.\n- **Delivering a batch in reverse order:** this does break \"delivered in order\", but nothing public records delivery order, so no test can see it.\n\n**One choice beyond DESCRIPTION.md:** read literally, `poll_failing_after(0)` should deliver nothing and still count as a failed poll. The implementation returns `None` instead. I made the model match the implementation (k = 0 does nothing), since the suite has to pass on the code as given. A consequence is that the suite will flag a change to that check.\n\nUnder a bug, the full suite takes about 40 s per run, well under the 5-minute limit.",
+ "status": "done",
+ "wall_secs": 2872.9,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/stage1/loop/inbox-control-s1/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "60",
+  "--no-session-persistence"
+ ]
+}
