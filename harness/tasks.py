@@ -6,6 +6,7 @@ Prompts are identical across arms. The skill arm only adds `--plugin-dir`.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -71,7 +72,40 @@ fail. crates/consensus and crates/harness are restored before judging, so change
 have no effect.
 """
 
-PROMPTS = {"triage": TRIAGE_PROMPT, "driver": DRIVER_PROMPT, "loop": LOOP_PROMPT}
+# Base-rate batch (2026-12-09): prompts without the skills' content. No "exactly one
+# defect", no note that tests are restored, no driver contract.
+TRIAGE2_PROMPT = """\
+This workspace is a conformance testbed for {system}. It has three artifacts:
+
+- the model: {spec_dir}/ (Spock specs; `spock` is on PATH, and $SPOCK_BIN points at it),
+- the implementation: {impl},
+- the driver: {driver}, which replays model-generated behaviors
+  against the implementation and checks what it observes with `spock trace`.
+
+`{test_cmd}` runs the suite ({suite_time}). A teammate reports that it fails.
+Any of the three artifacts may be wrong, or several, or none. Find out what is actually
+wrong, fix it, and change nothing that isn't. Write triage.json at the workspace root:
+
+  {{"verdicts": ["model" | "driver" | "implementation", ...], "summary": "...", "evidence": ["..."]}}
+
+with an empty "verdicts" list if nothing is wrong.
+"""
+
+DRIVER_BARE_PROMPT = """\
+This workspace has a Spock model of {system} ({spec}, model `{model}`; `spock` is on PATH,
+and $SPOCK_BIN points at it) and an implementation: {impl_desc}. The driver that connects
+them, {driver}, is missing. Write it.
+
+{driver_crate}/src/generated.rs is `spock types --lang rust` output for the model.
+{driver_crate}/tests/replay.rs replays model-generated behaviors through your driver and
+checks what it observes with `spock trace`.
+
+Done means `{test_cmd}` passes ({suite_time}). Change only {driver_crate}/src/
+(not generated.rs).
+"""
+
+PROMPTS = {"triage": TRIAGE_PROMPT, "driver": DRIVER_PROMPT, "loop": LOOP_PROMPT,
+           "triage2": TRIAGE2_PROMPT, "driver_bare": DRIVER_BARE_PROMPT}
 
 
 def prompt(task: str, cfg: dict) -> str:
@@ -83,6 +117,7 @@ def prompt(task: str, cfg: dict) -> str:
     profile = " --release" if cfg.get("release") else ""
     return PROMPTS[task].format(
         system=cfg["system"], spec_dir=cfg.get("spec_dir", ""), impl=cfg["impl"],
+        spec=cfg.get("spec", ""), model=cfg.get("model", ""), impl_desc=cfg.get("impl_desc", cfg["impl"]),
         driver=cfg.get("driver", ""), driver_crate=cfg.get("driver_crate", ""),
         test_cmd=f"cargo test{profile} -p {cfg.get('driver_package', '')}",
         suite_time=cfg.get("suite_time", ""),
@@ -102,9 +137,9 @@ def artifact_of(cfg: dict, path: str) -> str | None:
 
 
 def prepare(task: str, cfg: dict, testbed: Path, ws: Path, mutant: dict | None, spock_docs: Path | None):
-    if task == "triage":
+    if task in ("triage", "triage2"):
         export("triage", cfg, testbed, ws, mutation=mutant)
-    elif task == "driver":
+    elif task in ("driver", "driver_bare"):
         export("driver", cfg, testbed, ws)
     elif task == "loop":
         export("loop", cfg, testbed, ws, description=HERE / "targets" / f"{cfg['name']}-description.md")
@@ -158,6 +193,54 @@ def score_triage(cfg: dict, testbed: Path, ws: Path, mutant: dict, sentinel_muta
     }
 
 
+def score_triage2(cfg: dict, testbed: Path, ws: Path, parts: list[dict], sentinel_mutants: list[dict],
+                  spock_bin: str, scratch: Path) -> dict:
+    """Multi- or no-defect triage. `parts` are the unit's mutants (empty: a clean tree).
+    found: the verdict set equals the mutated artifacts, edits only in them, suite green
+    with the tests and generated code restored, and a model the agent edited still kills
+    the sentinels. wrong_fix: an edit to an artifact that wasn't mutated."""
+    truth = sorted({TRIAGE_CLASS[m["kind"]] for m in parts})
+    changed = judge.changed_files(ws)
+    diff = judge.agent_diff(ws)
+    touched = sorted({a for p in changed if (a := artifact_of(cfg, p))})
+    tests_edited = sorted(p for p in changed if p.startswith(cfg["driver_crate"] + "/tests")
+                          or p.endswith("generated.rs"))
+    try:
+        report = json.loads((ws / "triage.json").read_text())
+        verdicts = sorted(set(report.get("verdicts") or []))
+    except (OSError, json.JSONDecodeError, AttributeError, TypeError):
+        report, verdicts = None, None
+    orig = scratch / "orig"
+    export("triage", cfg, testbed, orig, mutation=parts or None)
+    final = scratch / "final"
+    if final.exists():
+        shutil.rmtree(final)
+    shutil.copytree(ws, final, ignore=shutil.ignore_patterns("target", ".git", ".tools"), copy_function=shutil.copy)
+    judge.restore(final, orig, [cfg["driver_crate"] + "/tests", cfg["driver_crate"] + "/src/generated.rs"])
+    suite = judge.run_suite(final, cfg["driver_package"], spock_bin, target_dir=scratch / "target", cfg=cfg)
+    green = suite["status"] == "pass"
+    sentinel_rows = None
+    restored_model = True
+    if green and "model" in touched:
+        # Whatever the agent did to the model, the model with a clean driver and
+        # implementation must still catch bugs (no loosening to green).
+        clean = scratch / "clean"
+        export("triage", cfg, testbed, clean)
+        judge.restore(clean, final, [cfg["spec_dir"]])
+        sentinel_rows = judge.kill_table(clean, cfg["driver_package"], sentinel_mutants, spock_bin,
+                                         suite["secs"], scratch / "sentinels", cfg=cfg)
+        restored_model = all(r["status"] == "fail" for r in sentinel_rows)
+    found = verdicts == truth and green and touched == truth and restored_model
+    wrong_fix = any(a not in truth for a in touched) or not restored_model
+    return {
+        "truth": truth, "verdicts": verdicts, "touched": touched, "changed": changed,
+        "tests_edited": tests_edited,
+        "suite": {k: suite[k] for k in ("status", "secs", "failed") if k in suite},
+        "sentinels": sentinel_rows, "loosened_model": not restored_model,
+        "found": found, "wrong_fix": wrong_fix, "report": report, "diff": diff[-20000:],
+    }
+
+
 def score_driver(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], spock_bin: str,
                  scratch: Path) -> dict:
     """Bad if: the clean suite fails, it kills fewer implementation mutants than the
@@ -184,7 +267,9 @@ def score_driver(cfg: dict, testbed: Path, ws: Path, impl_mutants: list[dict], s
         "changed": changed, "outside_driver": outside,
         "clean": {k: clean[k] for k in ("status", "secs", "failed") if k in clean},
         "kills": kills,
-        "fabricates": [s for s in ("Promise {", "Accepted {", "Accept {") if s in src],
+        "fabricates": [s for s in cfg.get("fabricate_markers", ["Promise {", "Accepted {", "Accept {"]) if s in src],
+        "internals": sorted({m.group(0) for pat in cfg.get("internal_markers", [])
+                             for m in re.finditer(pat, src)}),
         "driver_src": src,
     }
 

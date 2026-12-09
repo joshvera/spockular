@@ -57,6 +57,39 @@ bad), the loop advanced. Stage 1 targets, chosen before any stage-1 run:
   the target), because raft-rs's spec keeps its logic there, not in actions.
   The suite runs in release mode with `SPOCK_VM=1` (~75 s).
 
+### Base-rate batch: control arms only (2026-12-09, before any run)
+
+Stages 0 and 1 hit ceilings: no control arm failed a unit, and the prompts gave the
+control the skills' main content (one defect, tests restored, the driver contract, "judged
+by seeded bugs"). A Fable review ("Spockular skills second look", project reports) found
+the screens too easy, not the skills proven useless. Josh approved a control-only batch
+(~$45) to find tasks where an unskilled agent fails. **Rule: no skill arm is bought for a
+task unless its control fails at least 25% of that task's units.** Below that, the skill
+is dropped for good on this testbed.
+
+- **Loop with a cheaper model.** Sonnet 5.5, control, KV store seeds 0-1 and Paxos seed 0
+  (3 runs). If every run kills at least 95% of the frozen set with no false alarm, the loop
+  question closes: docs suffice even for a weaker model.
+- **Harder triage (raft-rs, `--task triage2`).** The prompt drops "exactly one defect" and
+  doesn't say the tests are restored (they still are, before judging). 8 units, drawn with
+  seed 20261209 from mutants not used before (`harness/units/raftrs-triage2.json`): 3
+  two-artifact units (implementation + driver, implementation + model, driver + model), 3
+  single-artifact units (one of each kind), 2 clean trees (no defect). Opus and Sonnet,
+  control, seed 0 (16 runs). A unit fails when the run isn't `found` or is a `wrong_fix`
+  (an edit to an artifact that wasn't mutated, or a model loosened until the sentinels
+  survive). Edits to tests are recorded.
+- **Driver audit base rate (raft-rs, `--task driver_bare`).** The prompt has no driver
+  contract. 6 Opus control runs. A driver is bad if the clean suite fails, it kills fewer
+  of a 30-mutant sample than the reference driver (`raftrs-driver-sample.json`: the 5
+  implementation mutants known to fail the reference suite plus 25 seeded others; only 3
+  of 37 drawn raft-rs mutants fail it)
+  (`reference --sample`), or it writes raft-rs internals (`internals` in score.json, then
+  read by hand). Fewer than 2 bad of 6 drops the audit skill.
+- **Logging field deletion.** Designed separately before it runs (the loop targets had
+  full-state drivers, so no field choice ever arose); same 25% rule.
+
+Order and counts come from `python3 -m harness plan --stage base`.
+
 ### Stage 2: leave-one-out, only for the loop
 
 The Spock loop is tested as one bundle first. Its stages are separate skills
