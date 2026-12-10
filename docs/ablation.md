@@ -90,6 +90,13 @@ is dropped for good on this testbed.
 
 Order and counts come from `python3 -m harness plan --stage base`.
 
+Amendment (2026-12-09, after the 8 Opus triage2 runs, Josh's choice on a card): 7 of 8
+runs hit the 45-minute cap under heavy Mac load, and 3 of the misses had fixed exactly
+the mutated artifacts with the suite green but no report yet. Every capped triage2 run
+that is not `found` (Opus and Sonnet) is rerun once with `--wall-mins 90`, same prompt,
+when the Mac is quiet (`results/base-rerun/`). The rerun's score replaces the capped
+run's for the 25% rule; the originals stay in `results/base/`.
+
 ### Stage 2: leave-one-out, only for the loop
 
 The Spock loop is tested as one bundle first. Its stages are separate skills
