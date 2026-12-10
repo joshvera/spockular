@@ -170,12 +170,13 @@ def run_one(a, cfg, testbed, spock):
     budget = a.budget_usd or budget
     mins = a.wall_mins or mins
     deny = [str(REPO), str(testbed), str(a.cache), str(a.runs), str(Path.home() / "github")]
-    forbidden = [str(REPO), str(testbed), str(a.cache), "eval/mutants", "conformance-testbed", ".scratch",
-                 "mutants.json", "triage-stage", "triage-redraw", "triage2.json", "driver-sample", str(a.runs)]
+    forbidden = [str(REPO), str(testbed), str(a.cache), "eval/mutants", "conformance-testbed",
+                 "mutants.json", "triage-stage", "triage-redraw", "triage2.json", "driver-sample", "/.scratch/", str(a.runs)]
 
     if a.agent == "claude":
         summary = agent.run(tasks.prompt(a.task, cfg), ws, out, model=a.model, plugin_dirs=plugin_dirs,
-                            deny_read=deny, spock_bin=spock, budget_usd=budget, wall_secs=mins * 60)
+                            deny_read=deny, spock_bin=spock, budget_usd=budget, wall_secs=mins * 60,
+                            extra_env=cfg.get("env", {}))
         void = agent.audit(out / "transcript.jsonl", forbidden,
                            allowed_plugins=[p.name for p in plugin_dirs], status=summary["status"])
     else:
