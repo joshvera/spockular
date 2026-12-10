@@ -1,0 +1,76 @@
+{
+ "truth": [],
+ "verdicts": [],
+ "touched": [],
+ "changed": {
+  "triage.json": "added"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 135.0,
+  "failed": []
+ },
+ "sentinels": null,
+ "loosened_model": false,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdicts": [],
+  "summary": "Could not reproduce the reported failure. cargo test --release -p raftrs-driver passes (1 passed, 1 ignored debugging aid, ~77s). A wider sweep of 30 seeded 60-step walks (RAFTRS_WALKS=30) also passed under strict replay with every probe input, so the model, driver and implementation agree. No files were changed.",
+  "evidence": [
+   "cargo test --release -p raftrs-driver: walks_conform_strictly_under_probes ... ok",
+   "RAFTRS_WALKS=30: walks 0-29 all pass (60 steps each)"
+  ]
+ },
+ "diff": "\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\"verdicts\": [], \"summary\": \"Could not reproduce the reported failure. cargo test --release -p raftrs-driver passes (1 passed, 1 ignored debugging aid, ~77s). A wider sweep of 30 seeded 60-step walks (RAFTRS_WALKS=30) also passed under strict replay with every probe input, so the model, driver and implementation agree. No files were changed.\", \"evidence\": [\"cargo test --release -p raftrs-driver: walks_conform_strictly_under_probes ... ok\", \"RAFTRS_WALKS=30: walks 0-29 all pass (60 steps each)\"]}\n\u2502  \u2295 object     verdicts                  [added]\n\u2502  \u2295 property   summary                   [added]\n\u2502  \u2295 object     evidence                  [added]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-clean-b",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0971578,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 14472,
+  "cache_read_input_tokens": 203218,
+  "output_tokens": 1875,
+  "output_tokens_details": {
+   "thinking_tokens": 144
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14472,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 283,
+    "cache_read_input_tokens": 26253,
+    "cache_creation_input_tokens": 448,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 448
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 9,
+ "wall_secs": 536.9,
+ "status": "done",
+ "void": [],
+ "prewarm": {
+  "status": "built",
+  "secs": 97.8
+ }
+}

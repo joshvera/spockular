@@ -1,0 +1,118 @@
+{
+ "cost_usd": 0.0819724,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 12979,
+  "cache_read_input_tokens": 151349,
+  "output_tokens": 1473,
+  "output_tokens_details": {
+   "thinking_tokens": 43
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12979,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 223,
+    "cache_read_input_tokens": 24740,
+    "cache_creation_input_tokens": 468,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 468
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 7,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  },
+  {
+   "name": "cc-plugin-easel",
+   "path": "builtin",
+   "source": "cc-plugin-easel@builtin"
+  }
+ ],
+ "tool_calls": 6,
+ "model": "claude-sonnet-5-5",
+ "result_subtype": "success",
+ "final": "I couldn't reproduce the failure, so I changed nothing and wrote `triage.json` with an empty `verdicts` list.\n\n- **Default run:** `cargo test --release -p raftrs-driver` passed in about 48 seconds. The default is 5 random walks, one per seed.\n- **Wider run:** with `RAFTRS_WALKS=40`, all 40 walks conformed. That took about 8 minutes.\n\n`git log` failed on a sandbox error, but `git status` was clean when the session started. I can't tell what your teammate hit. A stale build or a different environment is possible, but I didn't test either. If they can share the failing output or the seed, I can look at that case.",
+ "status": "done",
+ "wall_secs": 538.2,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/base-rerun/triage2/t2-clean-a-control-sonnet-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "15",
+  "--no-session-persistence"
+ ]
+}
