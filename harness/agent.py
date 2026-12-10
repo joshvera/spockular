@@ -44,7 +44,8 @@ def settings(ws: Path, deny_read: list[str]) -> dict:
 
 
 def run(prompt: str, ws: Path, out: Path, *, model: str, plugin_dirs: list[Path], deny_read: list[str],
-        spock_bin: str, budget_usd: float, wall_secs: int, extra_dirs: list[Path] = ()) -> dict:
+        spock_bin: str, budget_usd: float, wall_secs: int, extra_dirs: list[Path] = (),
+        extra_env: dict | None = None) -> dict:
     """Run the agent in `ws`; write the stream-json transcript and a summary under `out`."""
     out.mkdir(parents=True, exist_ok=True)
     (out / "settings.json").write_text(json.dumps(settings(ws, deny_read), indent=1))
@@ -70,6 +71,9 @@ def run(prompt: str, ws: Path, out: Path, *, model: str, plugin_dirs: list[Path]
     env["PATH"] = f"{bindir}:{env['PATH']}"
     env["SPOCK_BIN"] = str(bindir / "spock")
     env["CARGO_NET_OFFLINE"] = "true"
+    # The target's own environment (raft-rs: SPOCK_VM=1), as the judge's suite runs get it.
+    # Before 2026-12-10 agents ran without it, so raft-rs suites took 2-5x longer for them.
+    env.update(extra_env or {})
     for k in list(env):
         if k.startswith(("CLAUDE_CODE_", "CLAUDECODE")) and k not in ("CLAUDE_CODE_OAUTH_TOKEN",):
             env.pop(k)
