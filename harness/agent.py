@@ -43,15 +43,49 @@ def settings(ws: Path, deny_read: list[str]) -> dict:
     }
 
 
+def install_tools(ws: Path, spock_bin: str) -> Path:
+    """Put the pinned spock in the workspace's `.tools`, which the agent has on PATH."""
+    bindir = ws / ".tools"
+    bindir.mkdir(exist_ok=True)
+    shutil.copy2(spock_bin, bindir / "spock")
+    return bindir
+
+
+def agent_env(ws: Path, extra_env: dict | None = None) -> dict[str, str]:
+    """The environment the agent (and anything it runs, cargo included) sees."""
+    bindir = ws / ".tools"
+    env = dict(os.environ)
+    env["PATH"] = f"{bindir}:{env['PATH']}"
+    env["SPOCK_BIN"] = str(bindir / "spock")
+    env["CARGO_NET_OFFLINE"] = "true"
+    # The target's own environment (raft-rs: SPOCK_VM=1), as the judge's suite runs get it.
+    # Before 2026-12-10 agents ran without it, so raft-rs suites took 2-5x longer for them.
+    env.update(extra_env or {})
+    for k in list(env):
+        if k.startswith(("CLAUDE_CODE_", "CLAUDECODE")) and k not in ("CLAUDE_CODE_OAUTH_TOKEN",):
+            env.pop(k)
+    return env
+
+
+def prewarm(ws: Path, cfg: dict, package: str, spock_bin: str) -> dict:
+    """Build `package`'s tests in `ws` with the agent's own environment and profile, before
+    the clock starts, so the agent pays only for rebuilding what it edits. A failed build
+    (the driver task's stub doesn't compile) still leaves every dependency built."""
+    install_tools(ws, spock_bin)
+    profile = ["--release"] if cfg.get("release") else []
+    t0 = time.time()
+    res = subprocess.run(["cargo", "test", *profile, "--no-run", "-q", "-p", package], cwd=ws,
+                         env=agent_env(ws, cfg.get("env")), capture_output=True, text=True)
+    return {"status": "built" if res.returncode == 0 else "failed", "secs": round(time.time() - t0, 1)}
+
+
 def run(prompt: str, ws: Path, out: Path, *, model: str, plugin_dirs: list[Path], deny_read: list[str],
         spock_bin: str, budget_usd: float, wall_secs: int, extra_dirs: list[Path] = (),
         extra_env: dict | None = None) -> dict:
     """Run the agent in `ws`; write the stream-json transcript and a summary under `out`."""
     out.mkdir(parents=True, exist_ok=True)
     (out / "settings.json").write_text(json.dumps(settings(ws, deny_read), indent=1))
-    bindir = ws / ".tools"
-    bindir.mkdir(exist_ok=True)
-    shutil.copy2(spock_bin, bindir / "spock")
+    install_tools(ws, spock_bin)
     cmd = [
         "claude", "-p", prompt,
         "--model", model,
@@ -67,16 +101,7 @@ def run(prompt: str, ws: Path, out: Path, *, model: str, plugin_dirs: list[Path]
         cmd += ["--plugin-dir", str(d)]
     for d in extra_dirs:
         cmd += ["--add-dir", str(d)]
-    env = dict(os.environ)
-    env["PATH"] = f"{bindir}:{env['PATH']}"
-    env["SPOCK_BIN"] = str(bindir / "spock")
-    env["CARGO_NET_OFFLINE"] = "true"
-    # The target's own environment (raft-rs: SPOCK_VM=1), as the judge's suite runs get it.
-    # Before 2026-12-10 agents ran without it, so raft-rs suites took 2-5x longer for them.
-    env.update(extra_env or {})
-    for k in list(env):
-        if k.startswith(("CLAUDE_CODE_", "CLAUDECODE")) and k not in ("CLAUDE_CODE_OAUTH_TOKEN",):
-            env.pop(k)
+    env = agent_env(ws, extra_env)
     t0 = time.time()
     with open(out / "transcript.jsonl", "w") as f:
         try:
