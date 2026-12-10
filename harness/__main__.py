@@ -57,6 +57,8 @@ def main(argv=None):
     r.add_argument("--budget-usd", type=float)
     r.add_argument("--wall-mins", type=int)
     r.add_argument("--keep", action="store_true", help="keep the scratch copies")
+    r.add_argument("--prewarm", action="store_true",
+                   help="build the suite before the clock starts (not comparable with cold runs)")
     rf = sub.add_parser("reference")
     rf.add_argument("--sample", action="store_true", help="only the driver base-rate mutant sample")
     sub.add_parser("screen")
@@ -161,6 +163,9 @@ def run_one(a, cfg, testbed, spock):
                 shutil.copytree(REPO / "playbooks", dst / "playbooks")
             plugin_dirs.append(dst)
 
+    warm = None
+    if a.prewarm:
+        warm = agent.prewarm(ws, cfg, "suite" if a.task == "loop" else cfg["driver_package"], spock)
     budget, mins = CAPS[a.task]
     budget = a.budget_usd or budget
     mins = a.wall_mins or mins
@@ -211,7 +216,8 @@ def run_one(a, cfg, testbed, spock):
     shutil.rmtree(ws.parent, ignore_errors=True)
     sc.update(task=a.task, unit=a.unit, arm=a.arm, seed=a.seed, agent=a.agent, model=a.model,
               cost_usd=summary.get("cost_usd"), usage=summary.get("usage"), turns=summary.get("turns"),
-              wall_secs=summary.get("wall_secs"), status=summary.get("status"), void=void)
+              wall_secs=summary.get("wall_secs"), status=summary.get("status"), void=void,
+              prewarm=warm)
     (out / "score.json").write_text(json.dumps(sc, indent=1))
     keys = ("found", "wrong_fix", "verdict", "verdicts", "truth", "internals", "killed", "false_alarm", "cost_usd", "void")
     print(json.dumps({k: sc.get(k) for k in keys}))

@@ -97,6 +97,12 @@ that is not `found` (Opus and Sonnet) is rerun once with `--wall-mins 90`, same 
 when the Mac is quiet (`results/base-rerun/`). The rerun's score replaces the capped
 run's for the 25% rule; the originals stay in `results/base/`.
 
+Next batch (Josh, 2026-12-10): raft-rs runs are dominated by builds, not reasoning.
+Agents ran the release suite 4-14 times per triage2 run, and every workspace started
+with no `target/`, so the first build compiled raft-rs, protobuf and all dependencies on
+the clock. Later raft-rs runs use `run --prewarm` (the suite is built before the clock
+starts). They are a new condition: not pooled with `results/base` or `results/base-rerun`.
+
 ### Stage 2: leave-one-out, only for the loop
 
 The Spock loop is tested as one bundle first. Its stages are separate skills
