@@ -8,3 +8,8 @@ results/base/**/transcript.jsonl
 results/base/**/settings.json
 results/base/**/target
 results/base/.*
+results/base-rerun/**/ws
+results/base-rerun/**/transcript.jsonl
+results/base-rerun/**/settings.json
+results/base-rerun/**/target
+results/base-rerun/.*
