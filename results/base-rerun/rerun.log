@@ -18,3 +18,12 @@
 # run 3: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-clean-b --arm control --seed 0 --model claude-sonnet-5-5 --wall-mins 90 --prewarm  start 2026-12-10T21:40:33Z  load: 14.45 37.46 48.65
 {"found": true, "wrong_fix": false, "verdict": null, "verdicts": [], "truth": [], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.0971578, "void": []}
 # run 3 exit=0 wall=772s
+# run 4: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-driver --arm control --seed 0 --model claude-sonnet-5-5 --wall-mins 90 --prewarm  start 2026-12-10T22:17:29Z  load: 15.30 36.48 45.31
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["driver"], "truth": ["driver"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.14667570000000002, "void": []}
+# run 4 exit=0 wall=383s
+# run 5: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-driver-model --arm control --seed 0 --wall-mins 90 --prewarm  start 2026-12-10T22:23:52Z  load: 84.28 68.93 58.81
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["driver", "model"], "truth": ["driver", "model"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.8629824, "void": []}
+# run 5 exit=0 wall=625s
+# run 6: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-impl --arm control --seed 0 --wall-mins 90 --prewarm  start 2026-12-10T22:34:17Z  load: 49.08 66.73 63.48
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["implementation"], "truth": ["implementation"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.6303506999999999, "void": []}
+# run 6 exit=0 wall=744s
