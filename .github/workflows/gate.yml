@@ -1,0 +1,60 @@
+# Every pull request into main runs this workflow, and its last job, `required`, is the one
+# status check the main ruleset requires. The harness has no unit tests yet: `check` compiles
+# every Python file, parses every JSON file (units, targets, results, plugin manifests), and
+# prints the stage-0 run plan, which reads the units and clones the pinned testbed. Agent runs
+# need a spock build and a model budget, so they stay off CI.
+name: Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: compile every Python file
+        run: python -m compileall -q harness d2b experiments
+      - name: parse every JSON file
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          bad = 0
+          files = [p for p in pathlib.Path(".").rglob("*.json") if ".git" not in p.parts]
+          for p in files:
+              try:
+                  json.loads(p.read_text())
+              except ValueError as e:
+                  bad += 1
+                  print(f"::error file={p}::{e}")
+          print(f"{len(files)} JSON files, {bad} unparsable")
+          sys.exit(1 if bad or not files else 0)
+          PY
+      - name: stage-0 plan for paxos
+        run: python -m harness --target paxos --cache "$RUNNER_TEMP/spockular" plan --stage 0
+
+  required:
+    if: always()
+    needs: [check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: every job passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null
