@@ -27,3 +27,12 @@
 # run 6: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-impl --arm control --seed 0 --wall-mins 90 --prewarm  start 2026-12-10T22:34:17Z  load: 49.08 66.73 63.48
 {"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["implementation"], "truth": ["implementation"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.6303506999999999, "void": []}
 # run 6 exit=0 wall=744s
+# run 7: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-impl --arm control --seed 0 --model claude-sonnet-5-5 --wall-mins 90 --prewarm  start 2026-12-10T22:46:43Z  load: 45.19 67.05 66.52
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["implementation"], "truth": ["implementation"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 0.08958619999999998, "void": []}
+# run 7 exit=0 wall=326s
+# run 8: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-impl-driver --arm control --seed 0 --wall-mins 90 --prewarm  start 2026-12-10T22:52:09Z  load: 18.91 48.37 58.86
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["driver", "implementation"], "truth": ["driver", "implementation"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 1.5757141000000001, "void": []}
+# run 8 exit=0 wall=3858s
+# run 9: python3 -m harness --spock /Users/vera/.cache/spock/spock-f1a3448 --runs /Users/vera/github/spockular/results/base-rerun --target raftrs run --task triage2 --unit t2-impl-model --arm control --seed 0 --wall-mins 90 --prewarm  start 2026-12-10T23:56:27Z  load: 27.26 25.29 41.84
+{"found": true, "wrong_fix": false, "verdict": null, "verdicts": ["implementation", "model"], "truth": ["implementation", "model"], "internals": null, "killed": null, "false_alarm": null, "cost_usd": 1.1796579999999999, "void": []}
+# run 9 exit=0 wall=678s
