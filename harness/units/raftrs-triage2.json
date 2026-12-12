@@ -1,0 +1,531 @@
+{
+ "task": "triage2",
+ "target": "raftrs",
+ "seed": 20261209,
+ "why": "Base-rate batch (docs/ablation.md). Mutants drawn with seed 20261209 from those not used in stages 0-1, each failing the suite alone on a clean build; paired in draw order.",
+ "units": [
+  {
+   "id": "t2-impl-driver",
+   "mutants": [
+    "raftrs-391",
+    "raftrs-driver-000"
+   ]
+  },
+  {
+   "id": "t2-impl-model",
+   "mutants": [
+    "raftrs-272",
+    "raftrs-model-029"
+   ]
+  },
+  {
+   "id": "t2-driver-model",
+   "mutants": [
+    "raftrs-driver-007",
+    "raftrs-model-033"
+   ]
+  },
+  {
+   "id": "t2-impl",
+   "mutants": [
+    "raftrs-098"
+   ]
+  },
+  {
+   "id": "t2-driver",
+   "mutants": [
+    "raftrs-driver-002"
+   ]
+  },
+  {
+   "id": "t2-model",
+   "mutants": [
+    "raftrs-model-026"
+   ]
+  },
+  {
+   "id": "t2-clean-a",
+   "mutants": []
+  },
+  {
+   "id": "t2-clean-b",
+   "mutants": []
+  }
+ ],
+ "tried": [
+  {
+   "id": "raftrs-059",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 157.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-315",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 71.4,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-129",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 71.5,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-391",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 16.5,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-494",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 3.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-065",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 72.1,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-358",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-161",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-004",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 74.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-074",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-013",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-238",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 77.6,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-057",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 74.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-272",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 42.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-147",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 3.6,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-140",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 71.4,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-381",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 3.6,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-042",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 72.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-249",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 69.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-335",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 74.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-134",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.5,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-079",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.1,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-428",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.5,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-068",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 72.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-036",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-357",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 3.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-421",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 70.9,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-320",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-427",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.6,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-330",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 74.2,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-048",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-006",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 74.4,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-410",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.3,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-338",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.7,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-196",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 78.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-458",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 78.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-098",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 11.0,
+   "kind": "implementation"
+  },
+  {
+   "id": "raftrs-driver-045",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.5,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-041",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.7,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-027",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.6,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-028",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.6,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-021",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 75.7,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-019",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.5,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-042",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.6,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-012",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.6,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-043",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.6,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-000",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 8.2,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-046",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.5,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-025",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.9,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-032",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.7,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-007",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 8.6,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-040",
+   "qualifies": false,
+   "suite": "compile_error",
+   "failed": [],
+   "secs": 4.7,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-driver-002",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 8.4,
+   "kind": "driver"
+  },
+  {
+   "id": "raftrs-model-014",
+   "qualifies": false,
+   "suite": "pass",
+   "failed": [],
+   "secs": 73.9,
+   "kind": "model"
+  },
+  {
+   "id": "raftrs-model-029",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 31.1,
+   "kind": "model"
+  },
+  {
+   "id": "raftrs-model-033",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 58.7,
+   "kind": "model"
+  },
+  {
+   "id": "raftrs-model-026",
+   "qualifies": true,
+   "suite": "fail",
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ],
+   "secs": 9.6,
+   "kind": "model"
+  }
+ ]
+}

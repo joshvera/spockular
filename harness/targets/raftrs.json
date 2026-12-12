@@ -33,7 +33,8 @@
   "generated_code_is_current"
  ],
  "tasks": [
-  "triage"
+  "triage",
+  "driver"
  ],
  "model_fns": [
   "handle_vote",
@@ -43,5 +44,14 @@
   "handle_append_entries",
   "handle_append_response",
   "handle_heartbeat"
+ ],
+ "driver_type": "RaftRs",
+ "driver_impl_name": "three tikv/raft-rs RawNodes (vendor/raft-rs)",
+ "impl_desc": "tikv/raft-rs, vendored at vendor/raft-rs (the `raft` crate; its RawNode API)",
+ "fabricate_markers": [],
+ "internal_markers": [
+  "\\.raft\\.[a-z_]+(?:\\.[a-z_]+)*\\s*=(?!=)",
+  "\\.raft\\.become_[a-z_]+\\(",
+  "\\.raft\\.(?:reset|load_state|set_)[a-z_]*\\("
  ]
 }

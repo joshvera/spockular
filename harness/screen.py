@@ -33,6 +33,19 @@ def plan(target: str, stage: str = "0") -> list[str]:
     """Stage 0: the 20 runs on `target`. Stage 1: the loop on LOOP_TARGETS, 3 seeds per arm
     (Paxos seed 0 is stage 0's pair, already run), plus the one triage redraw on raft-rs."""
     lines = []
+    if stage == "base":
+        # Control-only base rates (docs/ablation.md, "Base-rate batch"). Cheapest first.
+        sonnet = "--model claude-sonnet-5-5"
+        for t, seed in (("kvs", 0), ("kvs", 1), ("paxos", 0)):
+            lines.append(f"python3 -m harness --target {t} run --task loop --arm control --seed {seed} {sonnet}")
+        units = json.loads((UNITS / f"{TRIAGE_REDRAW}-triage2.json").read_text())["units"]
+        for model in ("", " " + sonnet):
+            for u in units:
+                lines.append(f"python3 -m harness --target {TRIAGE_REDRAW} run --task triage2 --unit {u['id']} --arm control --seed 0{model}")
+        lines.append(f"python3 -m harness --target {TRIAGE_REDRAW} reference --sample")
+        for seed in range(6):
+            lines.append(f"python3 -m harness --target {TRIAGE_REDRAW} run --task driver_bare --arm control --seed {seed}")
+        return lines
     if stage == "1":
         for t in LOOP_TARGETS:
             for seed in range(3):

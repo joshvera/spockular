@@ -1,0 +1,118 @@
+{
+ "cost_usd": 0.3875678000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1092,
+  "cache_read_input_tokens": 117667,
+  "output_tokens": 377,
+  "output_tokens_details": {
+   "thinking_tokens": 154
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1092,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 69,
+    "cache_read_input_tokens": 59130,
+    "cache_creation_input_tokens": 499,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 499
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 2,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  },
+  {
+   "name": "cc-plugin-easel",
+   "path": "builtin",
+   "source": "cc-plugin-easel@builtin"
+  }
+ ],
+ "tool_calls": 29,
+ "model": "claude-sonnet-5-5",
+ "result_subtype": "success",
+ "final": "The first run was stopped at its 10-minute background limit, before it produced a result. The fixes are therefore unverified so far. I've restarted the suite with a 1-hour limit and will check the result when it finishes.",
+ "status": "wall_clock_cap",
+ "wall_secs": 2700.0,
+ "stderr": "",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/base/triage2/t2-impl-model-control-sonnet-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "15",
+  "--no-session-persistence"
+ ]
+}

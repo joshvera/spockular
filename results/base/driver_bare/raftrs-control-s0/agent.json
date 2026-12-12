@@ -1,0 +1,118 @@
+{
+ "cost_usd": 2.0799635,
+ "usage": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 26192,
+  "cache_read_input_tokens": 2751609,
+  "output_tokens": 12300,
+  "output_tokens_details": {
+   "thinking_tokens": 3732
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 26192,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 102,
+    "cache_read_input_tokens": 106116,
+    "cache_creation_input_tokens": 718,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 718
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 38,
+ "skills": [
+  "deep-research",
+  "design",
+  "design-sync",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "claude-approvals",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  },
+  {
+   "name": "cc-plugin-verbs",
+   "path": "builtin",
+   "source": "cc-plugin-verbs@builtin"
+  },
+  {
+   "name": "cc-plugin-easel",
+   "path": "builtin",
+   "source": "cc-plugin-easel@builtin"
+  }
+ ],
+ "tool_calls": 56,
+ "model": "claude-opus-5-5",
+ "result_subtype": "success",
+ "final": "The full suite (5 walks, every input probed in every state) is running in the background. At this machine's ~0.7s per `spock trace`, I expect it to take a long time, not 75 seconds. I'll check the result when it finishes.",
+ "status": "done",
+ "wall_secs": 22969.9,
+ "stderr": "Background tasks still running 10m after the last turn (shell \"cd /private/var/folders/q9/0jjv5yys7nn1zcyfh60h8t040000gn/T/\"); stopping them. Set CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 to wait indefinitely.\n",
+ "cmd": [
+  "claude",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--setting-sources",
+  "",
+  "--settings",
+  "/Users/vera/github/spockular/results/base/driver_bare/raftrs-control-s0/settings.json",
+  "--strict-mcp-config",
+  "--disallowed-tools",
+  "WebFetch",
+  "WebSearch",
+  "--max-budget-usd",
+  "20",
+  "--no-session-persistence"
+ ]
+}

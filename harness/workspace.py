@@ -119,8 +119,8 @@ consensus = {{ path = "crates/consensus" }}
 harness = {{ path = "crates/harness" }}
 """
 
-DRIVER_STUB = '''//! The driver for `consensus::paxos` against `specs/paxos/paxos.spock`'s `three_acceptors`.
-//! Write it here: `tests/replay.rs` expects a `Paxos` type that implements
+DRIVER_STUB = '''//! The driver for `{impl}` against `{spec}`'s `{model}`.
+//! Write it here: `tests/replay.rs` expects a `{dtype}` type that implements
 //! `generated::Driver`.
 
 #[rustfmt::skip]
@@ -216,7 +216,10 @@ def export(kind: str, cfg: dict, testbed: Path, ws: Path, mutation: dict | None 
             _drop_test(drv / "tests/replay.rs", t)
         members.append(cfg["driver_crate"])
         if kind == "driver":
-            (ws / cfg["driver"]).write_text(DRIVER_STUB)
+            (ws / cfg["driver"]).write_text(DRIVER_STUB.format(
+                impl=cfg.get("driver_impl_name", "consensus::paxos"),
+                spec=cfg.get("spec", "specs/paxos/paxos.spock"),
+                model=cfg.get("model", "three_acceptors"), dtype=cfg.get("driver_type", "Paxos")))
     elif kind == "loop":
         (ws / "crates/suite/src").mkdir(parents=True)
         (ws / "crates/suite/Cargo.toml").write_text(SUITE_TOML)
@@ -228,8 +231,9 @@ def export(kind: str, cfg: dict, testbed: Path, ws: Path, mutation: dict | None 
     else:
         raise ValueError(kind)
 
-    if mutation:
-        apply_diff(ws / mutation["file"], mutation["diff"])
+    # One mutant, or a list of them (a multi-defect unit), applied in order.
+    for m in ([] if mutation is None else mutation if isinstance(mutation, list) else [mutation]):
+        apply_diff(ws / m["file"], m["diff"])
     for rel, pairs in cfg.get("scrub", {}).items():
         p = ws / rel
         text = p.read_text()

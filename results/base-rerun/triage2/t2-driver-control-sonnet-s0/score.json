@@ -1,0 +1,87 @@
+{
+ "truth": [
+  "driver"
+ ],
+ "verdicts": [
+  "driver"
+ ],
+ "touched": [
+  "driver"
+ ],
+ "changed": {
+  "crates/drivers/raftrs/src/lib.rs": "modified",
+  "triage.json": "added"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 167.3,
+  "failed": []
+ },
+ "sentinels": null,
+ "loosened_model": false,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdicts": [
+   "driver"
+  ],
+  "summary": "The driver's priority() helper, which should mirror the model's PRIO for the `small` model (n1->2, n2->2, n3->1), ignored its argument and returned -1. Nodes were configured with priority -1, so the vote requests they sent carried priority -1. The model sends priority 2 or 1, so every walk diverged on the `net` field at the first campaign step. Fixed priority() to return the model's values. The model and implementation were not changed.",
+  "evidence": [
+   "Before the fix all 5 walks failed at the first `State::campaign [\"n1\"]` step, diverging on `net` (the observed request-vote message differs).",
+   "crates/drivers/raftrs/src/lib.rs: `fn priority(n: &Node) -> i64 { -1 }` (compiler warned of unused variable `n`); specs/raftrs/raftrs.spock `small` has PRIO = {n1 -> 2, n2 -> 2, n3 -> 1}.",
+   "vendor/raft-rs/src/raft.rs send() copies self.priority into MsgRequestVote/PreVote, matching the model's campaign() semantics.",
+   "After the fix `cargo test --release -p raftrs-driver` passes (walks_conform_strictly_under_probes ok)."
+  ]
+ },
+ "diff": "\u250c\u2500 crates/drivers/raftrs/src/lib.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   priority                  [modified]\n\u2502    @@ -1,3 +1,6 @@\n\u2502      fn priority(n: &Node) -> i64 {\n\u2502    -     -1\n\u2502    +     match n {\n\u2502    +         Node::N1 | Node::N2 => 2,\n\u2502    +         Node::N3 => 1,\n\u2502    +     }\n\u2502      }\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\"verdicts\": [\"driver\"], \"summary\": \"The driver's priority() helper, which should mirror the model's PRIO for the `small` model (n1->2, n2->2, n3->1), ignored its argument and returned -1. Nodes were configured with priority -1, so the vote requests they sent carried priority -1. The model sends priority 2 or 1, so every walk diverged on the `net` field at the first campaign step. Fixed priority() to return the model's values. The model and implementation were not changed.\", \"evidence\": [\"Before the fix all 5 walks failed at the first `State::campaign [\\\"n1\\\"]` step, diverging on `net` (the observed request-vote message differs).\", \"crates/drivers/raftrs/src/lib.rs: `fn priority(n: &Node) -> i64 { -1 }` (compiler warned of unused variable `n`); specs/raftrs/raftrs.spock `small` has PRIO = {n1 -> 2, n2 -> 2, n3 -> 1}.\", \"vendor/raft-rs/src/raft.rs send() copies self.priority into MsgRequestVote/PreVote, matching the model's campaign() semantics.\", \"After the fix `cargo test --release -p raftrs-driver` passes (walks_conform_strictly_under_probes ok).\"]}\n\u2502  \u2295 object     verdicts                  [added]\n\u2502  \u2295 property   summary                   [added]\n\u2502  \u2295 object     evidence                  [added]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-driver",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.14667570000000002,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 22497,
+  "cache_read_input_tokens": 306202,
+  "output_tokens": 2586,
+  "output_tokens_details": {
+   "thinking_tokens": 190
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 22497,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 290,
+    "cache_read_input_tokens": 34057,
+    "cache_creation_input_tokens": 669,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 669
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 12,
+ "wall_secs": 88.8,
+ "status": "done",
+ "void": [],
+ "prewarm": {
+  "status": "built",
+  "secs": 125.3
+ }
+}

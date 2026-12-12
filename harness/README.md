@@ -28,6 +28,11 @@ judge at no cost: an oracle triage run must score `found`, a no-op run must not.
 Both arms get the same prompt (`tasks.py`), model, tools, caps (`CAPS` in
 `__main__.py`) and sandbox. The skill arm adds `--plugin-dir plugins/<skill>`.
 
+`run --prewarm` builds the suite's tests in the workspace (`cargo test --no-run`, with
+the agent's environment and the target's profile) before the clock starts, so the agent
+pays only for rebuilding what it edits. Its time and status go in `score.json` as
+`prewarm`. Prewarmed runs aren't comparable with cold ones: don't pool them.
+
 ## Isolation
 
 - Workspaces are copies of the testbed at a pinned commit, cut to what the task needs,

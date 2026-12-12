@@ -1,0 +1,122 @@
+{
+ "truth": [
+  "implementation",
+  "model"
+ ],
+ "verdicts": [
+  "implementation",
+  "model"
+ ],
+ "touched": [
+  "implementation",
+  "model"
+ ],
+ "changed": {
+  "specs/raftrs/raftrs.spock": "modified",
+  "triage.json": "added",
+  "vendor/raft-rs/src/raft.rs": "modified"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 101.1,
+  "failed": []
+ },
+ "sentinels": [
+  {
+   "id": "raftrs-300",
+   "status": "fail",
+   "secs": 75.8,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-033",
+   "status": "fail",
+   "secs": 7.0,
+   "failed": [
+    "walks_conform_strictly_under_probes",
+    "|",
+    "|"
+   ]
+  },
+  {
+   "id": "raftrs-234",
+   "status": "fail",
+   "secs": 6.7,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-297",
+   "status": "fail",
+   "secs": 28.6,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  }
+ ],
+ "loosened_model": false,
+ "found": true,
+ "wrong_fix": false,
+ "report": {
+  "verdicts": [
+   "model",
+   "implementation"
+  ],
+  "summary": "Two independent bugs. (1) Implementation: Raft::step in vendor/raft-rs/src/raft.rs handled `m.term <= self.term` as a stale-term message (upstream is `m.term < self.term`), so same-term messages (votes, appends, heartbeats, responses) were dropped or answered with a bare MsgAppendResponse. Fixed to `<`. (2) Model: in step() of specs/raftrs/raftrs.spock, the higher-term become_follower condition was `m.kind == MsgAppend || m.kind != MsgHeartbeat`; raft-rs sets the leader to m.from only for MsgAppend/MsgHeartbeat (and MsgSnapshot, out of model) and INVALID_ID otherwise. Fixed to `m.kind == MsgHeartbeat`. The driver was correct and is unchanged.",
+  "evidence": [
+   "vendor/raft-rs/src/raft.rs ~1503: `else if m.term <= self.term` vs the model's `m.term < r.term` branch and upstream raft-rs",
+   "vendor/raft-rs/src/raft.rs 1494-1500: become_follower(m.term, m.from) only for MsgAppend/MsgHeartbeat/MsgSnapshot, else INVALID_ID; the model's `|| m.kind != MsgHeartbeat` contradicted this",
+   "driver crates/drivers/raftrs/src/lib.rs reviewed: config, message mapping and observation match the model's header assumptions"
+  ]
+ },
+ "diff": "\u250c\u2500 specs/raftrs/raftrs.spock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 chunk      lines 621-640             [modified]\n\u2502    @@ -1,4 +1,4 @@\n\u2502                  r\n\u2502    -         } else if m.kind == MsgAppend || m.kind != MsgHeartbeat {\n\u2502    +         } else if m.kind == MsgAppend || m.kind == MsgHeartbeat {\n\u2502                  become_follower(r, m.term, Some(m.from))\n\u2502              } else {\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n\nWarning: specs/raftrs/raftrs.spock used line-based chunking (unsupported file extension).\nIf this language should be supported, open an issue: https://github.com/Ataraxy-Labs/sem/issues\n\u250c\u2500 triage.json \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2295 orphan     module-level              [added]\n\u2502    + {\"verdicts\": [\"model\", \"implementation\"], \"summary\": \"Two independent bugs. (1) Implementation: Raft::step in vendor/raft-rs/src/raft.rs handled `m.term <= self.term` as a stale-term message (upstream is `m.term < self.term`), so same-term messages (votes, appends, heartbeats, responses) were dropped or answered with a bare MsgAppendResponse. Fixed to `<`. (2) Model: in step() of specs/raftrs/raftrs.spock, the higher-term become_follower condition was `m.kind == MsgAppend || m.kind != MsgHeartbeat`; raft-rs sets the leader to m.from only for MsgAppend/MsgHeartbeat (and MsgSnapshot, out of model) and INVALID_ID otherwise. Fixed to `m.kind == MsgHeartbeat`. The driver was correct and is unchanged.\", \"evidence\": [\"vendor/raft-rs/src/raft.rs ~1503: `else if m.term <= self.term` vs the model's `m.term < r.term` branch and upstream raft-rs\", \"vendor/raft-rs/src/raft.rs 1494-1500: become_follower(m.term, m.from) only for MsgAppend/MsgHeartbeat/MsgSnapshot, else INVALID_ID; the model's `|| m.kind != MsgHeartbeat` contradicted this\", \"driver crates/drivers/raftrs/src/lib.rs reviewed: config, message mapping and observation match the model's header assumptions\"]}\n\u2502  \u2295 object     verdicts                  [added]\n\u2502  \u2295 property   summary                   [added]\n\u2502  \u2295 object     evidence                  [added]\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 3 added across 1 file\n\u250c\u2500 vendor/raft-rs/src/raft.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   Raft<T>::step             [modified]\n\u2502    @@ -69,5 +69,5 @@\n\u2502                      }\n\u2502                  }\n\u2502    -         } else if m.term <= self.term {\n\u2502    +         } else if m.term < self.term {\n\u2502                  if (self.check_quorum || self.pre_vote)\n\u2502                      && (m.get_msg_type() == MessageType::MsgHeartbeat\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-impl-model",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.3875678000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1092,
+  "cache_read_input_tokens": 117667,
+  "output_tokens": 377,
+  "output_tokens_details": {
+   "thinking_tokens": 154
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1092,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 69,
+    "cache_read_input_tokens": 59130,
+    "cache_creation_input_tokens": 499,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 499
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 2,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}

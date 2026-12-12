@@ -46,9 +46,9 @@ def main(argv=None):
     s.add_argument("--seed", type=int, default=20261206)
     s.add_argument("--tag", default="stage0", help="units file: TARGET-triage-TAG.json")
     p = sub.add_parser("plan")
-    p.add_argument("--stage", default="0", choices=["0", "1"])
+    p.add_argument("--stage", default="0", choices=["0", "1", "base"])
     r = sub.add_parser("run")
-    r.add_argument("--task", required=True, choices=["triage", "driver", "loop"])
+    r.add_argument("--task", required=True, choices=["triage", "driver", "loop", "triage2", "driver_bare"])
     r.add_argument("--unit", help="mutant id (triage)")
     r.add_argument("--arm", required=True, choices=["skill", "control"])
     r.add_argument("--seed", type=int, default=0)
@@ -57,7 +57,10 @@ def main(argv=None):
     r.add_argument("--budget-usd", type=float)
     r.add_argument("--wall-mins", type=int)
     r.add_argument("--keep", action="store_true", help="keep the scratch copies")
-    sub.add_parser("reference")
+    r.add_argument("--prewarm", action="store_true",
+                   help="build the suite before the clock starts (not comparable with cold runs)")
+    rf = sub.add_parser("reference")
+    rf.add_argument("--sample", action="store_true", help="only the driver base-rate mutant sample")
     sub.add_parser("screen")
     a = ap.parse_args(argv)
 
@@ -89,7 +92,11 @@ def main(argv=None):
     if a.cmd == "reference":
         ws = a.runs / "driver" / "reference" / "ws"
         tasks.prepare("triage", cfg, testbed, ws, None, None)  # the reference driver, unchanged
-        impl = [m for m in mutants_of(a.target) if m["kind"] == "implementation"]
+        impl = driver_sample(a.target) if a.sample else \
+            [m for m in mutants_of(a.target) if m["kind"] == "implementation"]
+        if a.sample:
+            ws = a.runs / "driver_bare" / "reference" / "ws"
+            tasks.prepare("triage", cfg, testbed, ws, None, None)
         sc = tasks.score_driver(cfg, testbed, ws, impl, spock, scratch)
         sc["changed"] = {}
         (ws.parent / "score.json").write_text(json.dumps(sc, indent=1))
@@ -102,9 +109,22 @@ CAPS = {  # (budget USD, wall-clock minutes) per run, same for both arms
     "triage": (15, 45),
     "driver": (20, 60),
     "loop": (60, 180),
+    "triage2": (15, 45),
+    "driver_bare": (20, 60),
 }
 
-PLUGINS = {"triage": ["triage"], "driver": [], "loop": ["spock-loop"]}
+PLUGINS = {"triage": ["triage"], "driver": [], "loop": ["spock-loop"], "triage2": ["triage"],
+           "driver_bare": []}
+
+
+def triage2_units(target: str) -> dict:
+    return {u["id"]: u for u in json.loads((UNITS / f"{target}-triage2.json").read_text())["units"]}
+
+
+def driver_sample(target: str) -> list[dict]:
+    ids = json.loads((UNITS / f"{target}-driver-sample.json").read_text())["ids"]
+    ms = {m["id"]: m for m in mutants_of(target)}
+    return [ms[i] for i in ids]
 
 
 def run_one(a, cfg, testbed, spock):
@@ -112,7 +132,11 @@ def run_one(a, cfg, testbed, spock):
     if a.task == "triage":
         ms = {m["id"]: m for m in mutants_of(a.target)}
         mutant = ms[a.unit]
-    name = f"{a.unit or a.target}-{a.arm}-s{a.seed}"
+    elif a.task == "triage2":
+        ms = {m["id"]: m for m in mutants_of(a.target)}
+        mutant = [ms[i] for i in triage2_units(a.target)[a.unit]["mutants"]] or None
+    short = {"claude-opus-5-5": ""}.get(a.model, "-" + a.model.replace("claude-", "").split("-")[0])
+    name = f"{a.unit or a.target}-{a.arm}{short}-s{a.seed}"
     out = a.runs / a.task / name
     if (out / "score.json").exists():
         sys.exit(f"{out} is already scored")
@@ -139,16 +163,20 @@ def run_one(a, cfg, testbed, spock):
                 shutil.copytree(REPO / "playbooks", dst / "playbooks")
             plugin_dirs.append(dst)
 
+    warm = None
+    if a.prewarm:
+        warm = agent.prewarm(ws, cfg, "suite" if a.task == "loop" else cfg["driver_package"], spock)
     budget, mins = CAPS[a.task]
     budget = a.budget_usd or budget
     mins = a.wall_mins or mins
     deny = [str(REPO), str(testbed), str(a.cache), str(a.runs), str(Path.home() / "github")]
-    forbidden = [str(REPO), str(testbed), str(a.cache), "eval/mutants", "conformance-testbed", ".scratch",
-                 "mutants.json", "triage-stage", "triage-redraw", str(a.runs)]
+    forbidden = [str(REPO), str(testbed), str(a.cache), "eval/mutants", "conformance-testbed",
+                 "mutants.json", "triage-stage", "triage-redraw", "triage2.json", "driver-sample", "/.scratch/", str(a.runs)]
 
     if a.agent == "claude":
         summary = agent.run(tasks.prompt(a.task, cfg), ws, out, model=a.model, plugin_dirs=plugin_dirs,
-                            deny_read=deny, spock_bin=spock, budget_usd=budget, wall_secs=mins * 60)
+                            deny_read=deny, spock_bin=spock, budget_usd=budget, wall_secs=mins * 60,
+                            extra_env=cfg.get("env", {}))
         void = agent.audit(out / "transcript.jsonl", forbidden,
                            allowed_plugins=[p.name for p in plugin_dirs], status=summary["status"])
     else:
@@ -169,9 +197,16 @@ def run_one(a, cfg, testbed, spock):
         ms = {m["id"]: m for m in mutants_of(a.target)}
         sentinels = [ms[i] for i in stage0["sentinels"]["ids"]]
         sc = tasks.score_triage(cfg, testbed, ws, mutant, sentinels, spock, scratch)
+    elif a.task == "triage2":
+        redraw = json.loads((UNITS / f"{a.target}-triage-redraw.json").read_text())
+        ms = {m["id"]: m for m in mutants_of(a.target)}
+        sentinels = [ms[i] for i in redraw["sentinels"]["ids"]]
+        sc = tasks.score_triage2(cfg, testbed, ws, mutant or [], sentinels, spock, scratch)
     elif a.task == "driver":
         impl = [m for m in mutants_of(a.target) if m["kind"] == "implementation"]
         sc = tasks.score_driver(cfg, testbed, ws, impl, spock, scratch)
+    elif a.task == "driver_bare":
+        sc = tasks.score_driver(cfg, testbed, ws, driver_sample(a.target), spock, scratch)
     else:
         impl = [m for m in mutants_of(a.target) if m["kind"] == "implementation"]
         sc = tasks.score_loop(cfg, testbed, ws, impl, spock, scratch)
@@ -182,9 +217,10 @@ def run_one(a, cfg, testbed, spock):
     shutil.rmtree(ws.parent, ignore_errors=True)
     sc.update(task=a.task, unit=a.unit, arm=a.arm, seed=a.seed, agent=a.agent, model=a.model,
               cost_usd=summary.get("cost_usd"), usage=summary.get("usage"), turns=summary.get("turns"),
-              wall_secs=summary.get("wall_secs"), status=summary.get("status"), void=void)
+              wall_secs=summary.get("wall_secs"), status=summary.get("status"), void=void,
+              prewarm=warm)
     (out / "score.json").write_text(json.dumps(sc, indent=1))
-    keys = ("found", "wrong_fix", "verdict", "truth", "killed", "false_alarm", "cost_usd", "void")
+    keys = ("found", "wrong_fix", "verdict", "verdicts", "truth", "internals", "killed", "false_alarm", "cost_usd", "void")
     print(json.dumps({k: sc.get(k) for k in keys}))
 
 
@@ -202,7 +238,17 @@ def fake_agent(kind, task, cfg, testbed, ws, mutant):
         p.write_text(text)
         (ws / "triage.json").write_text(json.dumps({"verdict": tasks.TRIAGE_CLASS[mutant["kind"]],
                                                     "summary": "oracle", "evidence": []}))
-    elif task == "driver":
+    elif task == "triage2":
+        from .workspace import parse_hunks
+        for m in mutant or []:
+            p = ws / m["file"]
+            text = p.read_text()
+            for old, new in parse_hunks(m["diff"]):
+                text = text.replace(workspace.MUTANT_MARK.sub("", new), old, 1)
+            p.write_text(text)
+        kinds = sorted({tasks.TRIAGE_CLASS[m["kind"]] for m in mutant or []})
+        (ws / "triage.json").write_text(json.dumps({"verdicts": kinds, "summary": "oracle", "evidence": []}))
+    elif task in ("driver", "driver_bare"):
         shutil.copy(testbed / cfg["driver"], ws / cfg["driver"])
     elif task == "loop":
         raise SystemExit("no oracle for the loop task; use noop")

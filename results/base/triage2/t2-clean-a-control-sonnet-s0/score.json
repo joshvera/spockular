@@ -1,0 +1,30 @@
+{
+ "truth": [],
+ "verdicts": null,
+ "touched": [],
+ "changed": {},
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 173.6,
+  "failed": []
+ },
+ "sentinels": null,
+ "loosened_model": false,
+ "found": false,
+ "wrong_fix": false,
+ "report": null,
+ "diff": "",
+ "task": "triage2",
+ "unit": "t2-clean-a",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": null,
+ "usage": null,
+ "turns": null,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}

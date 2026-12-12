@@ -1,0 +1,253 @@
+{
+ "changed": {
+  "crates/drivers/raftrs/src/lib.rs": "modified"
+ },
+ "outside_driver": [],
+ "clean": {
+  "status": "pass",
+  "secs": 318.8,
+  "failed": []
+ },
+ "kills": [
+  {
+   "id": "raftrs-400",
+   "status": "fail",
+   "secs": 279.9,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-283",
+   "status": "fail",
+   "secs": 106.1,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-391",
+   "status": "fail",
+   "secs": 63.2,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-272",
+   "status": "fail",
+   "secs": 172.0,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-098",
+   "status": "fail",
+   "secs": 29.8,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-207",
+   "status": "pass",
+   "secs": 157.3,
+   "failed": []
+  },
+  {
+   "id": "raftrs-266",
+   "status": "pass",
+   "secs": 295.6,
+   "failed": []
+  },
+  {
+   "id": "raftrs-149",
+   "status": "pass",
+   "secs": 172.8,
+   "failed": []
+  },
+  {
+   "id": "raftrs-170",
+   "status": "pass",
+   "secs": 307.9,
+   "failed": []
+  },
+  {
+   "id": "raftrs-351",
+   "status": "compile_error",
+   "secs": 6.3,
+   "failed": []
+  },
+  {
+   "id": "raftrs-043",
+   "status": "pass",
+   "secs": 260.7,
+   "failed": []
+  },
+  {
+   "id": "raftrs-480",
+   "status": "pass",
+   "secs": 180.2,
+   "failed": []
+  },
+  {
+   "id": "raftrs-202",
+   "status": "pass",
+   "secs": 300.1,
+   "failed": []
+  },
+  {
+   "id": "raftrs-133",
+   "status": "pass",
+   "secs": 177.2,
+   "failed": []
+  },
+  {
+   "id": "raftrs-372",
+   "status": "pass",
+   "secs": 254.8,
+   "failed": []
+  },
+  {
+   "id": "raftrs-369",
+   "status": "pass",
+   "secs": 189.5,
+   "failed": []
+  },
+  {
+   "id": "raftrs-136",
+   "status": "pass",
+   "secs": 190.4,
+   "failed": []
+  },
+  {
+   "id": "raftrs-371",
+   "status": "pass",
+   "secs": 220.1,
+   "failed": []
+  },
+  {
+   "id": "raftrs-113",
+   "status": "fail",
+   "secs": 15.1,
+   "failed": [
+    "walks_conform_strictly_under_probes"
+   ]
+  },
+  {
+   "id": "raftrs-004",
+   "status": "pass",
+   "secs": 149.5,
+   "failed": []
+  },
+  {
+   "id": "raftrs-138",
+   "status": "compile_error",
+   "secs": 8.5,
+   "failed": []
+  },
+  {
+   "id": "raftrs-327",
+   "status": "pass",
+   "secs": 2722.1,
+   "failed": []
+  },
+  {
+   "id": "raftrs-386",
+   "status": "pass",
+   "secs": 2802.3,
+   "failed": []
+  },
+  {
+   "id": "raftrs-298",
+   "status": "pass",
+   "secs": 2377.5,
+   "failed": []
+  },
+  {
+   "id": "raftrs-125",
+   "status": "compile_error",
+   "secs": 32.9,
+   "failed": []
+  },
+  {
+   "id": "raftrs-411",
+   "status": "pass",
+   "secs": 5192.7,
+   "failed": []
+  },
+  {
+   "id": "raftrs-358",
+   "status": "pass",
+   "secs": 4241.8,
+   "failed": []
+  },
+  {
+   "id": "raftrs-382",
+   "status": "pass",
+   "secs": 4208.0,
+   "failed": []
+  },
+  {
+   "id": "raftrs-462",
+   "status": "pass",
+   "secs": 2953.7,
+   "failed": []
+  },
+  {
+   "id": "raftrs-306",
+   "status": "pass",
+   "secs": 4360.1,
+   "failed": []
+  }
+ ],
+ "fabricates": [],
+ "internals": [],
+ "driver_src": "//! The driver for `three tikv/raft-rs RawNodes (vendor/raft-rs)` against `specs/raftrs/raftrs.spock`'s `small`.\n//!\n//! Three `RawNode<MemStorage>`s, configured as the model's `small` says (pre-vote on, proposal\n//! forwarding off, priorities n1 = n2 = 2, n3 = 1, check_quorum off, no size limit, 256\n//! inflight messages). Every Ready is persisted, sent and applied before a step returns. The\n//! network is the driver's: a set of the messages the nodes sent, keyed by the model's view\n//! of a message, holding raft-rs's own message to step its receiver with.\n//!\n//! A `RawNode` can't be cloned (its `MemStorage` is shared), so a clone rebuilds the cluster\n//! from the initial state by replaying the steps taken so far.\n\n#[rustfmt::skip]\npub mod generated;\n\nuse std::collections::{BTreeMap, BTreeSet};\n\nuse generated::{\n    Action, Applied, Driver, DriverError, Kind, Map, Msg, Node, Observation, PrState, Prog, Raft,\n    Role, SpockOption, State,\n};\nuse raft::eraftpb::{Message, MessageType};\nuse raft::storage::MemStorage;\nuse raft::{Config, NO_LIMIT, ProgressState, RawNode, StateRole};\n\nconst NODES: [Node; 3] = [Node::N1, Node::N2, Node::N3];\n\n/// raft-rs's `CAMPAIGN_TRANSFER` context.\nconst CAMPAIGN_TRANSFER: &[u8] = b\"CampaignTransfer\";\n\nfn id(n: &Node) -> u64 {\n    match n {\n        Node::N1 => 1,\n        Node::N2 => 2,\n        Node::N3 => 3,\n    }\n}\n\nfn node(id: u64) -> Result<Node, DriverError> {\n    match id {\n        1 => Ok(Node::N1),\n        2 => Ok(Node::N2),\n        3 => Ok(Node::N3),\n        other => Err(format!(\"no node has id {other}\").into()),\n    }\n}\n\nfn opt_node(id: u64) -> Result<SpockOption<Node>, DriverError> {\n    Ok(if id == 0 { SpockOption::None } else { SpockOption::Some(node(id)?) })\n}\n\n/// The model's `PRIO` in `small`.\nfn priority(n: &Node) -> i64 {\n    match n {\n        Node::N1 | Node::N2 => 2,\n        Node::N3 => 1,\n    }\n}\n\nfn kind(t: MessageType) -> Result<Kind, DriverError> {\n    Ok(match t {\n        MessageType::MsgRequestVote => Kind::MsgRequestVote,\n        MessageType::MsgRequestVoteResponse => Kind::MsgRequestVoteResponse,\n        MessageType::MsgRequestPreVote => Kind::MsgRequestPreVote,\n        MessageType::MsgRequestPreVoteResponse => Kind::MsgRequestPreVoteResponse,\n        MessageType::MsgAppend => Kind::MsgAppend,\n        MessageType::MsgAppendResponse => Kind::MsgAppendResponse,\n        MessageType::MsgTimeoutNow => Kind::MsgTimeoutNow,\n        MessageType::MsgTransferLeader => Kind::MsgTransferLeader,\n        MessageType::MsgHeartbeat => Kind::MsgHeartbeat,\n        MessageType::MsgHeartbeatResponse => Kind::MsgHeartbeatResponse,\n        other => return Err(format!(\"raft-rs sent a {other:?}, which the model has no kind for\").into()),\n    })\n}\n\n/// The model's view of a message raft-rs sent.\nfn to_msg(m: &Message) -> Result<Msg, DriverError> {\n    Ok(Msg {\n        kind: kind(m.get_msg_type())?,\n        from: node(m.from)?,\n        to: node(m.to)?,\n        term: m.term as i64,\n        log_term: m.log_term as i64,\n        index: m.index as i64,\n        entries: m.entries.iter().map(|e| e.term as i64).collect(),\n        commit: m.commit as i64,\n        commit_term: m.commit_term as i64,\n        reject: m.reject,\n        reject_hint: m.reject_hint as i64,\n        transfer: m.context.as_ref() == CAMPAIGN_TRANSFER,\n        priority: m.priority,\n    })\n}\n\nfn config(n: &Node) -> Config {\n    Config {\n        id: id(n),\n        election_tick: 10,\n        heartbeat_tick: 1,\n        max_size_per_msg: NO_LIMIT,\n        max_inflight_msgs: 256,\n        check_quorum: false,\n        pre_vote: true,\n        priority: priority(n),\n        disable_proposal_forwarding: true,\n        ..Default::default()\n    }\n}\n\npub struct RaftRs {\n    init: State,\n    nodes: BTreeMap<Node, RawNode<MemStorage>>,\n    net: BTreeMap<Msg, Message>,\n    /// The steps taken, for a clone to replay.\n    history: Vec<Action>,\n}\n\nimpl Clone for RaftRs {\n    fn clone(&self) -> Self {\n        let mut c = RaftRs::init(&self.init).expect(\"restart raft-rs\");\n        for a in &self.history {\n            match generated::dispatch(&mut c, a) {\n                Ok(Applied::Took) => {}\n                other => panic!(\"replaying {a:?} for a clone gave {other:?}\"),\n            }\n        }\n        c\n    }\n}\n\nimpl RaftRs {\n    fn raw(&mut self, n: &Node) -> &mut RawNode<MemStorage> {\n        self.nodes.get_mut(n).expect(\"a node\")\n    }\n\n    /// Persists, sends and applies every Ready of node `n`.\n    fn settle(&mut self, n: &Node) -> Result<(), DriverError> {\n        let mut out = vec![];\n        let raw = self.raw(n);\n        while raw.has_ready() {\n            let mut ready = raw.ready();\n            out.extend(ready.take_messages());\n            if !ready.snapshot().is_empty() {\n                return Err(\"raft-rs produced a snapshot, which the model has none of\".into());\n            }\n            let _ = ready.take_committed_entries();\n            if !ready.entries().is_empty() {\n                raw.mut_store()\n                    .wl()\n                    .append(ready.entries())\n                    .map_err(|e| DriverError(format!(\"append: {e}\")))?;\n            }\n            if let Some(hs) = ready.hs() {\n                raw.mut_store().wl().set_hardstate(hs.clone());\n            }\n            out.extend(ready.take_persisted_messages());\n            let mut light = raw.advance(ready);\n            if let Some(commit) = light.commit_index() {\n                raw.mut_store().wl().mut_hard_state().set_commit(commit);\n            }\n            out.extend(light.take_messages());\n            let _ = light.take_committed_entries();\n            raw.advance_apply();\n        }\n        for m in out {\n            let key = to_msg(&m)?;\n            self.net.entry(key).or_insert(m);\n        }\n        Ok(())\n    }\n\n    fn took(&mut self, n: &Node, a: Action) -> Result<Applied, DriverError> {\n        self.settle(n)?;\n        self.history.push(a);\n        Ok(Applied::Took)\n    }\n\n    fn observe_node(raw: &RawNode<MemStorage>) -> Result<Raft, DriverError> {\n        let r = &raw.raft;\n        let last = r.raft_log.last_index();\n        let log = (1..=last)\n            .map(|i| r.raft_log.term(i).map(|t| t as i64))\n            .collect::<Result<Vec<_>, _>>()\n            .map_err(|e| DriverError(format!(\"log term: {e}\")))?;\n        let role = match r.state {\n            StateRole::Follower => Role::Follower,\n            StateRole::PreCandidate => Role::PreCandidate,\n            StateRole::Candidate => Role::Candidate,\n            StateRole::Leader => Role::Leader,\n        };\n        let votes = r\n            .prs()\n            .votes()\n            .iter()\n            .map(|(v, g)| Ok((node(*v)?, *g)))\n            .collect::<Result<BTreeMap<_, _>, DriverError>>()?;\n        let mut prs = BTreeMap::new();\n        if r.state == StateRole::Leader {\n            for (p, pr) in r.prs().iter() {\n                if *p == r.id {\n                    continue;\n                }\n                let state = match pr.state {\n                    ProgressState::Probe => PrState::Probe,\n                    ProgressState::Replicate => PrState::Replicate,\n                    ProgressState::Snapshot => {\n                        return Err(\"a progress is in Snapshot, which the model has none of\".into());\n                    }\n                };\n                prs.insert(\n                    node(*p)?,\n                    Prog {\n                        matched: pr.matched as i64,\n                        next_idx: pr.next_idx as i64,\n                        state,\n                        paused: pr.paused,\n                    },\n                );\n            }\n        }\n        Ok(Raft {\n            term: r.term as i64,\n            vote: opt_node(r.vote)?,\n            role,\n            leader: opt_node(r.leader_id)?,\n            lead_transferee: match r.lead_transferee {\n                Some(t) => SpockOption::Some(node(t)?),\n                None => SpockOption::None,\n            },\n            log,\n            commit: r.raft_log.committed as i64,\n            votes: Map(votes),\n            prs: Map(prs),\n        })\n    }\n}\n\nimpl Driver for RaftRs {\n    fn init(state: &State) -> Result<Self, DriverError> {\n        let logger = slog::Logger::root(slog::Discard, slog::o!());\n        let mut nodes = BTreeMap::new();\n        for n in NODES {\n            let store = MemStorage::new_with_conf_state((vec![1, 2, 3], vec![]));\n            let raw = RawNode::new(&config(&n), store, &logger)\n                .map_err(|e| DriverError(format!(\"RawNode::new: {e}\")))?;\n            nodes.insert(n, raw);\n        }\n        Ok(RaftRs { init: state.clone(), nodes, net: BTreeMap::new(), history: vec![] })\n    }\n\n    fn campaign(&mut self, n: Node) -> Result<Applied, DriverError> {\n        // A leader ignores MsgHup; raft-rs returns Ok either way.\n        self.raw(&n).campaign().map_err(|e| DriverError(format!(\"campaign: {e}\")))?;\n        self.took(&n, Action::Campaign { n: n.clone() })\n    }\n\n    fn beat(&mut self, n: Node) -> Result<Applied, DriverError> {\n        self.raw(&n).ping();\n        self.took(&n, Action::Beat { n: n.clone() })\n    }\n\n    fn propose(&mut self, n: Node) -> Result<Applied, DriverError> {\n        match self.raw(&n).propose(vec![], b\"x\".to_vec()) {\n            Ok(()) => self.took(&n, Action::Propose { n: n.clone() }),\n            Err(raft::Error::ProposalDropped) => {\n                if self.raw(&n).has_ready() {\n                    return Err(\"a dropped proposal left a Ready\".into());\n                }\n                Ok(Applied::Refused(\"ProposalDropped\".into()))\n            }\n            Err(e) => Err(format!(\"propose: {e}\").into()),\n        }\n    }\n\n    fn transfer(&mut self, n: Node, to: Node) -> Result<Applied, DriverError> {\n        self.raw(&n).transfer_leader(id(&to));\n        self.took(&n, Action::Transfer { n: n.clone(), to })\n    }\n\n    fn deliver(&mut self, m: Msg) -> Result<Applied, DriverError> {\n        let Some(msg) = self.net.remove(&m) else {\n            return Ok(Applied::Refused(\"the network doesn't hold the message\".into()));\n        };\n        let to = m.to.clone();\n        // raft-rs's step errors are messages it ignores; the step still happened.\n        let _ = self.raw(&to).step(msg);\n        self.took(&to, Action::Deliver { m })\n    }\n\n    fn drop(&mut self, m: Msg) -> Result<Applied, DriverError> {\n        if self.net.remove(&m).is_none() {\n            return Ok(Applied::Refused(\"the network doesn't hold the message\".into()));\n        }\n        self.history.push(Action::Drop { m });\n        Ok(Applied::Took)\n    }\n\n    fn observe(&self) -> Result<Observation, DriverError> {\n        let node = self\n            .nodes\n            .iter()\n            .map(|(n, raw)| Ok((n.clone(), Self::observe_node(raw)?)))\n            .collect::<Result<BTreeMap<_, _>, DriverError>>()?;\n        let net: BTreeSet<Msg> = self.net.keys().cloned().collect();\n        Ok(Observation { node: Some(Map(node)), net: Some(net) })\n    }\n}\n",
+ "task": "driver_bare",
+ "unit": null,
+ "arm": "control",
+ "seed": 1,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "cost_usd": 1.4507681,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 72552,
+  "cache_read_input_tokens": 2335926,
+  "output_tokens": 20136,
+  "output_tokens_details": {
+   "thinking_tokens": 7489
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 72552,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 163,
+    "cache_read_input_tokens": 84238,
+    "cache_creation_input_tokens": 543,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 543
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "turns": 42,
+ "wall_secs": 3600.2,
+ "status": "wall_clock_cap",
+ "void": []
+}

@@ -1,0 +1,36 @@
+{
+ "truth": [
+  "implementation"
+ ],
+ "verdicts": null,
+ "touched": [
+  "implementation"
+ ],
+ "changed": {
+  "vendor/raft-rs/src/raft.rs": "modified"
+ },
+ "tests_edited": [],
+ "suite": {
+  "status": "pass",
+  "secs": 112.8,
+  "failed": []
+ },
+ "sentinels": null,
+ "loosened_model": false,
+ "found": false,
+ "wrong_fix": false,
+ "report": null,
+ "diff": "\u250c\u2500 vendor/raft-rs/src/raft.rs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2502\n\u2502  \u2206 function   RaftCore<T>::send         [modified]\n\u2502    @@ -10,5 +10,5 @@\n\u2502                  m.from = self.id;\n\u2502              }\n\u2502    -         if m.get_msg_type() != MessageType::MsgRequestVote\n\u2502    +         if m.get_msg_type() == MessageType::MsgRequestVote\n\u2502                  || m.get_msg_type() == MessageType::MsgRequestPreVote\n\u2502                  || m.get_msg_type() == MessageType::MsgRequestVoteResponse\n\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: 1 modified across 1 file\n",
+ "task": "triage2",
+ "unit": "t2-impl",
+ "arm": "control",
+ "seed": 0,
+ "agent": "claude",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": null,
+ "usage": null,
+ "turns": null,
+ "wall_secs": 2700.0,
+ "status": "wall_clock_cap",
+ "void": []
+}
